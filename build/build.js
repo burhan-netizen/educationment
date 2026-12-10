@@ -1449,15 +1449,17 @@ if (process.argv.includes('--og')) (async () => {
   const sharp = require(path.join(LB, 'sharp'));
   const opentype = require(path.join(LB, 'opentype.js'));
   const FD = path.join(LB, '@fontsource/plus-jakarta-sans/files');
-  const F800 = opentype.loadSync(path.join(FD, 'plus-jakarta-sans-latin-800-normal.woff'));
-  const F700 = opentype.loadSync(path.join(FD, 'plus-jakarta-sans-latin-700-normal.woff'));
+  const loadFont = f => { const b = fs.readFileSync(path.join(FD, f)); return opentype.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)); };
+  const F800 = loadFont('plus-jakarta-sans-latin-800-normal.woff');
+  const F700 = loadFont('plus-jakarta-sans-latin-700-normal.woff');
   const rd = p => fs.readFileSync(path.join(ROOT, p));
   const wr = (p, b) => { fs.mkdirSync(path.dirname(path.join(ROOT, p)), { recursive: true }); fs.writeFileSync(path.join(ROOT, p), b); };
   const W0 = 1200, H0 = 630;
   const wrap = (text, font, size, max) => { const out = []; let line = ''; for (const w of text.split(' ')) { const t = line ? line + ' ' + w : w; if (font.getAdvanceWidth(t, size) > max && line) { out.push(line); line = w; } else line = t; } if (line) out.push(line); return out; };
   const textPath = (str, font, x, y, size, fill, track = 0) => { if (!track) return `<path d="${font.getPath(str, x, y, size).toPathData(2)}" fill="${fill}"/>`; let d = '', cx = x; for (const ch of str) { d += font.getPath(ch, cx, y, size).toPathData(2); cx += font.getAdvanceWidth(ch, size) + track; } return `<path d="${d}" fill="${fill}"/>`; };
   const logo = await sharp(rd('assets/educationment-logo-horizontal-reversed.svg'), { density: 300 }).resize({ height: 92 }).png().toBuffer();
-  async function card(name, eyebrow, title, photo) {
+  async function card(name, eyebrow, title, photo, cta = 'Free consultation') {
+    const bw = Math.round(F700.getAdvanceWidth(cta, 22) + 68);
     let size = 70, lines = wrap(title, F800, size, 760);
     while (lines.length > 3 && size > 50) { size -= 4; lines = wrap(title, F800, size, 760); }
     const lh = size * 1.08, top = 330 - (lines.length * lh) / 2 + size * 0.8;
@@ -1470,8 +1472,8 @@ if (process.argv.includes('--og')) (async () => {
       ${lines.map((l, i) => textPath(l, F800, 72, top + i * lh, size, '#FFFFFF')).join('')}
       <rect x="72" y="${H0 - 92}" width="300" height="2" fill="rgba(255,255,255,0.15)"/>
       ${textPath('Specialist mentors  ·  1:1 and live  ·  Integrity first', F700, 72, H0 - 54, 22, 'rgba(255,255,255,0.75)')}
-      <rect x="${W0 - 72 - 282}" y="${H0 - 92}" width="282" height="56" rx="28" fill="#F57C1F"/>
-      ${textPath('Free consultation', F700, W0 - 72 - 282 + 34, H0 - 56, 22, '#FFFFFF')}
+      <rect x="${W0 - 72 - bw}" y="${H0 - 92}" width="${bw}" height="56" rx="28" fill="#F57C1F"/>
+      ${textPath(cta, F700, W0 - 72 - bw + 34, H0 - 56, 22, '#FFFFFF')}
     </svg>`;
     const base = photo
       ? await sharp(rd(photo)).resize(W0, H0, { fit: 'cover' }).modulate({ saturation: 0.6, brightness: 0.75 }).toBuffer()
@@ -1487,11 +1489,23 @@ if (process.argv.includes('--og')) (async () => {
   for (const s of SERVICES) await card(`svc-${s.slug}`, s.name, strip(s.h1), `assets/img/${s.img}.webp`);
   await card('partners', 'Partner with us', 'Let\'s help your students succeed, together.', 'assets/img/about-campus.webp');
   await card('tools', 'Software & tools training', `${ALL_TOOLS.length}+ tools, taught by people who use them.`, 'assets/img/subj-computer-science.webp');
+  await card('free-tools', 'Free student tools', 'CGPA, degree and WAM calculators, plus a free reference generator.', 'assets/img/subj-mathematics.webp', 'Use them free');
+  await card('topics', 'Free topic ideas', '400+ dissertation topics and final-year project ideas.', 'assets/img/svc-research-proposals.webp', 'Browse ideas');
+  await card('topic-finder', 'Free topic finder', 'Get 3 topic ideas from a mentor, free.', 'assets/img/svc-research-papers.webp', 'Get my ideas');
+  await card('free-kits', 'Free PDF starter kits', 'Dissertation, final-year project and study abroad kits.', 'assets/img/svc-annotated-bibliography.webp', 'Download free');
+  await card('templates', 'Free Word templates', 'Dissertation, proposal and CV templates, ready to use.', 'assets/img/svc-thesis-dissertation-writing.webp', 'Download free');
+  await card('guides', 'Free study guides', 'Clear, practical guides for every stage of your degree.', 'assets/img/home-library.webp', 'Read free');
+  await card('tutors', 'Online tutors', 'Expert tutors for maths, coding, nursing, law and more.', 'assets/img/svc-live-sessions.webp');
+  await card('courses', 'Software courses', 'Hands-on courses in Python, SQL, Power BI and more.', 'assets/img/subj-computer-science.webp');
+  await card('locations', 'Students worldwide', 'Online mentoring for students in 8 regions.', 'assets/img/about-campus.webp');
+  await card('universities', 'Independent support', 'Mentoring for students at your university or college.', 'assets/img/about-campus.webp');
+  await card('become-a-mentor', 'Teach with us', 'Mentor students in the subject you know best.', 'assets/img/svc-presentations-posters.webp', 'Apply to teach');
   for (const s of SUBJECTS) await card(`subj-${s.slug}`, `${s.disp || s.name} experts`, `${s.disp || s.name} support from real specialists.`, `assets/img/subj-${s.slug}.webp`);
   // app icons from the navy rounded square icon
-  const icon = fs.readFileSync(path.join(ROOT, '../educationment-logos/final/png/educationment-icon-app-1024px.png'));
-  for (const [f, s] of [['icon-512.png', 512], ['icon-192.png', 192], ['apple-touch-icon.png', 180], ['favicon-32.png', 32]]) wr(`assets/icons/${f}`, await sharp(icon).resize(s, s).png().toBuffer());
-  console.log('wrote', 5 + SERVICES.length + SUBJECTS.length, 'social preview images and 4 icons');
+  const iconFile = path.join(ROOT, '../educationment-logos/final/png/educationment-icon-app-1024px.png');
+  const icon = fs.existsSync(iconFile) ? fs.readFileSync(iconFile) : null;
+  if (icon) for (const [f, s] of [['icon-512.png', 512], ['icon-192.png', 192], ['apple-touch-icon.png', 180], ['favicon-32.png', 32]]) wr(`assets/icons/${f}`, await sharp(icon).resize(s, s).png().toBuffer());
+  console.log('wrote', fs.readdirSync(path.join(ROOT, 'assets/og')).length, 'social preview images', icon ? 'and 4 icons' : '(app icons skipped: source not found)');
 })();
 
 /* ======================= cache busting: tag site.css and site.js with a content hash ======================= */

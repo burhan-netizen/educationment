@@ -78,7 +78,7 @@ ${faq(g.faqs)}
   </div>
 </section>
 ${cta(R, 'Rather learn it <span class="serif">with a mentor?</span>', R + 'contact.html#quote')}`;
-    page(`guides/${g.slug}.html`, R, `${g.title} | EducationMent`, g.lead, { path: p, priority: 0.75,
+    page(`guides/${g.slug}.html`, R, `${g.title} | EducationMent`, g.lead, { path: p, og: 'guides', priority: 0.75,
       ld: [articleLD(g, p), crumbLD([['Home', '/'], ['Guides', '/guides'], [shortTitle(g), p]]), faqLD(g.faqs)] }, 'guides', R + 'contact.html#quote', body);
   });
   {
@@ -97,7 +97,7 @@ ${GROUPS.map(([name, slugs], i) => `<section class="sec"${i % 2 ? ' style="backg
   </div>
 </section>
 ${cta(R, 'Stuck even with the guide? <span class="serif">Talk to a mentor.</span>', 'contact.html#quote')}`;
-    page('guides.html', R, 'Free Study Guides: Dissertations, Referencing, Research and Careers | EducationMent', 'Free guides on how to write a dissertation, literature review and research proposal, Harvard and APA referencing, SPSS and thematic analysis, final year project ideas, viva questions, SOPs and ATS resumes.', { path: '/guides', priority: 0.85,
+    page('guides.html', R, 'Free Study Guides: Dissertations, Referencing, Research and Careers | EducationMent', 'Free guides on how to write a dissertation, literature review and research proposal, Harvard and APA referencing, SPSS and thematic analysis, final year project ideas, viva questions, SOPs and ATS resumes.', { path: '/guides', og: 'guides', priority: 0.85,
       ld: [crumbLD([['Home', '/'], ['Guides', '/guides']]), { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'EducationMent free study guides', url: SITE + '/guides', hasPart: GUIDES.map(g => ({ '@type': 'Article', headline: g.title, url: `${SITE}/guides/${g.slug}` })) }] }, 'guides', 'contact.html#quote', body);
   }
 
@@ -156,7 +156,7 @@ ${t.guides.length ? `<section class="sec" style="padding-bottom:0">
   </div>
 </section>
 ${cta(R)}`;
-    page(`tutors/${t.slug}.html`, R, `${t.title} | EducationMent`, t.lead, { path: p, priority: 0.85,
+    page(`tutors/${t.slug}.html`, R, `${t.title} | EducationMent`, t.lead, { path: p, og: 'tutors', priority: 0.85,
       ld: [serviceLD(`Online ${t.name}`, t.lead, p), crumbLD([['Home', '/'], ['Tutors', '/tutors'], [t.name, p]]), faqLD(tFaq)] }, 'subjects', '#quote', body);
   });
   {
@@ -174,7 +174,7 @@ ${STATS}
 ${PROCESS}
 ${faq(GENERAL_FAQ)}
 ${cta(R)}`;
-    page('tutors.html', R, 'Online Tutors for University Students: Math, Statistics, Science, Coding | EducationMent', 'Find an online tutor for university and college: math, statistics, chemistry, physics, economics, finance, law, nursing, academic English, Python and coding. Live 1:1 sessions with specialists.', { path: '/tutors', priority: 0.9,
+    page('tutors.html', R, 'Online Tutors for University Students: Math, Statistics, Science, Coding | EducationMent', 'Find an online tutor for university and college: math, statistics, chemistry, physics, economics, finance, law, nursing, academic English, Python and coding. Live 1:1 sessions with specialists.', { path: '/tutors', og: 'tutors', priority: 0.9,
       ld: [crumbLD([['Home', '/'], ['Tutors', '/tutors']]), faqLD(GENERAL_FAQ)] }, 'subjects', '#quote', body);
   }
 
@@ -219,7 +219,7 @@ ${faq(cFaq)}
   </div>
 </section>
 ${cta(R)}`;
-    page(`courses/${c.slug}.html`, R, `${c.title} | EducationMent`, c.lead, { path: p, priority: 0.85,
+    page(`courses/${c.slug}.html`, R, `${c.title} | EducationMent`, c.lead, { path: p, og: 'courses', priority: 0.85,
       ld: [{ '@context': 'https://schema.org', '@type': 'Course', name: `${c.name} course`, description: c.lead, url: SITE + p, provider: { '@id': SITE + '/#org' }, inLanguage: 'en',
         hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: 'Flexible, one to one' } }, crumbLD([['Home', '/'], ['Courses', '/courses'], [`${c.name} course`, p]]), faqLD(cFaq)] }, 'tools', '#quote', body);
   });
@@ -238,7 +238,7 @@ ${STATS}
 ${PROCESS}
 ${faq([['Are the courses live or recorded?', 'Every course is live and one to one. There are no pre-recorded videos or fixed batches.'], ['Can I start from zero?', 'Yes. Many students start with no experience at all.'], ['Can I combine a course with my coursework or project?', 'Yes. Most students learn on their own data, code or models.'], ...GENERAL_FAQ.slice(2, 4)])}
 ${cta(R)}`;
-    page('courses.html', R, 'Online Software Courses: Data Science, Python, Power BI, AutoCAD and More | EducationMent', 'Live one to one courses in data science, Python, Power BI, machine learning, SQL, Tableau, AutoCAD, SolidWorks, MATLAB, ANSYS, cybersecurity and web development.', { path: '/courses', priority: 0.9,
+    page('courses.html', R, 'Online Software Courses: Data Science, Python, Power BI, AutoCAD and More | EducationMent', 'Live one to one courses in data science, Python, Power BI, machine learning, SQL, Tableau, AutoCAD, SolidWorks, MATLAB, ANSYS, cybersecurity and web development.', { path: '/courses', og: 'courses', priority: 0.9,
       ld: [crumbLD([['Home', '/'], ['Courses', '/courses']])] }, 'tools', '#quote', body);
   }
 
@@ -287,7 +287,7 @@ ${faq(kFaq)}
   </div>
 </section>
 ${cta(R)}`;
-    page(`locations/${k.slug}.html`, R, `${k.title} | EducationMent`, k.lead, { path: p, priority: 0.8,
+    page(`locations/${k.slug}.html`, R, `${k.title} | EducationMent`, k.lead, { path: p, og: 'locations', priority: 0.8,
       ld: [serviceLD(k.title, k.lead, p), crumbLD([['Home', '/'], ['Locations', '/locations'], [k.name, p]]), faqLD(kFaq)] }, '', '#quote', body);
   });
   /* ---------------- cities ---------------- */
@@ -364,7 +364,7 @@ ${faq(cFaq)}
   </div>
 </section>
 ${cta(R)}`;
-    page(`locations/${k.slug}/${slug}.html`, R, `${title} | EducationMent`, `${title}. 1:1 online sessions for ${unis[0]} and other ${city} students.`, { path: p, priority: 0.6,
+    page(`locations/${k.slug}/${slug}.html`, R, `${title} | EducationMent`, `${title}. 1:1 online sessions for ${unis[0]} and other ${city} students.`, { path: p, og: 'locations', priority: 0.6,
       ld: [{ ...serviceLD(title, lead, p), areaServed: { '@type': 'City', name: city, containedInPlace: { '@type': 'Country', name: k.name } } },
         crumbLD([['Home', '/'], ['Locations', '/locations'], [k.name, `/locations/${k.slug}`], [city, p]]), faqLD(cFaq)] }, '', '#quote', body);
   }));
@@ -379,7 +379,7 @@ ${COUNTRIES.map((k, i) => `<section class="sec"${i % 2 ? ' style="background:#ff
   </div>
 </section>`).join('\n')}
 ${cta(R)}`;
-    page('locations.html', R, 'Locations: Online Tutoring and Mentoring by Country and City | EducationMent', 'Find online tutoring, dissertation mentoring, assignment coaching and software training for students in the UK, USA, Australia, Canada, UAE, New Zealand and India, city by city.', { path: '/locations', priority: 0.7,
+    page('locations.html', R, 'Locations: Online Tutoring and Mentoring by Country and City | EducationMent', 'Find online tutoring, dissertation mentoring, assignment coaching and software training for students in the UK, USA, Australia, Canada, UAE, New Zealand and India, city by city.', { path: '/locations', og: 'locations', priority: 0.7,
       ld: [crumbLD([['Home', '/'], ['Locations', '/locations']])] }, '', 'contact.html#quote', body);
   }
   /* ---------------- universities and colleges ---------------- */
@@ -467,7 +467,7 @@ ${faq(iFaq)}
   </div>
 </section>
 ${cta(R)}`;
-    page(`universities/${slug}.html`, R, `${title} | EducationMent`, `1:1 coaching for ${name} students: assignment feedback, dissertation mentoring and tutors. Independent, not affiliated with ${short}.`, { path: p, priority: 0.55,
+    page(`universities/${slug}.html`, R, `${title} | EducationMent`, `1:1 coaching for ${name} students: assignment feedback, dissertation mentoring and tutors. Independent, not affiliated with ${short}.`, { path: p, og: 'universities', priority: 0.55,
       ld: [{ ...serviceLD(title, lead, p), audience: { '@type': 'EducationalAudience', educationalRole: 'student', audienceType: `Students at ${name}` } },
         crumbLD([['Home', '/'], ['Universities', '/universities'], [short, p]]), faqLD(iFaq)] }, '', '#quote', body);
   }));
@@ -481,7 +481,7 @@ ${COUNTRIES.filter(k => (INST[k.slug] || []).length).map((k, i) => `<section cla
   </div>
 </section>`).join('\n')}
 ${cta(R)}`;
-    page('universities.html', R, 'Universities and Colleges We Support: Assignment Coaching and Tutors | EducationMent', 'Independent assignment coaching, dissertation mentoring and tutoring for students at universities and colleges across the UK, Canada, Australia, the USA, the UAE and New Zealand.', { path: '/universities', priority: 0.7,
+    page('universities.html', R, 'Universities and Colleges We Support: Assignment Coaching and Tutors | EducationMent', 'Independent assignment coaching, dissertation mentoring and tutoring for students at universities and colleges across the UK, Canada, Australia, the USA, the UAE and New Zealand.', { path: '/universities', og: 'universities', priority: 0.7,
       ld: [crumbLD([['Home', '/'], ['Universities', '/universities']])] }, '', 'contact.html#quote', body);
   }
   /* ---------------- become a mentor (tutor recruitment) ---------------- */
@@ -569,7 +569,7 @@ ${cta(R)}`;
 </section>
 ${faq(MFAQ, 'Questions from <span class="serif">mentors.</span>')}
 ${cta(R, 'Ready to <span class="serif">mentor online?</span>', '#apply').replace('Book a free consultation with a mentor in your subject. No obligation and no pressure, just a clear plan to help you succeed.', 'Apply in five minutes. Tell us what you teach and when you are available, and we will be in touch if there is a match.').replace('>Book a free consultation <', '>Apply to become a mentor <')}`;
-    page('become-a-mentor.html', R, 'Online Tutoring Jobs: Become an Online Tutor and Mentor | EducationMent', 'Online tutoring jobs for subject experts, researchers and software trainers. Tutor university students part time from home, one to one, in maths, statistics, nursing, coding, Power BI, AutoCAD and more.', { path: '/become-a-mentor', priority: 0.7,
+    page('become-a-mentor.html', R, 'Online Tutoring Jobs: Become an Online Tutor and Mentor | EducationMent', 'Online tutoring jobs for subject experts, researchers and software trainers. Tutor university students part time from home, one to one, in maths, statistics, nursing, coding, Power BI, AutoCAD and more.', { path: '/become-a-mentor', og: 'become-a-mentor', priority: 0.7,
       ld: [crumbLD([['Home', '/'], ['Become a mentor', '/become-a-mentor']]), faqLD(MFAQ)] }, 'mentor', 'contact.html#quote', body);
   }
   require('./resources.js')(x, { page, secHead, guideGrid, G });

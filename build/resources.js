@@ -111,7 +111,7 @@ ${faq(t.faqs, undefined, R)}
 </section>
 ${cta(R, 'Prefer to work it out <span class="serif">with a mentor?</span>', R + 'contact.html#quote')}
 <script>${js}</script>`;
-    page(`student-tools/${t.slug}.html`, R, `${t.title} | EducationMent`, t.desc, { path: p, priority: 0.8,
+    page(`student-tools/${t.slug}.html`, R, `${t.title} | EducationMent`, t.desc, { path: p, og: 'free-tools', priority: 0.8,
       ld: [appLD(t, p), crumbLD([['Home', '/'], ['Free tools', '/student-tools'], [t.name, p]]), faqLD(t.faqs)] }, 'free', R + 'contact.html#quote', body);
   });
 
@@ -160,7 +160,7 @@ ${faq(fq, undefined, R)}
 ${cta(R, 'Picked your idea? <span class="serif">Plan it with a mentor.</span>', R + 'contact.html#quote')}`;
     const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, url: SITE + p, mainEntityOfPage: SITE + p, image: `${SITE}/assets/og/default.jpg`,
       datePublished: '2026-12-10', dateModified: '2026-12-10', inLanguage: 'en', author: { '@type': 'Organization', name: 'EducationMent', url: SITE + '/' }, publisher: { '@id': SITE + '/#org' } };
-    page(`topics/${t.slug}.html`, R, `${title} | EducationMent`, desc, { path: p, priority: 0.8,
+    page(`topics/${t.slug}.html`, R, `${title} | EducationMent`, desc, { path: p, og: 'topics', priority: 0.8,
       ld: [ld, crumbLD([['Home', '/'], ['Topic ideas', '/topics'], [topicH(t), p]]), faqLD(fq)] }, 'free', R + 'contact.html#quote', body);
   });
 
@@ -181,7 +181,7 @@ ${cta(R, 'Picked your idea? <span class="serif">Plan it with a mentor.</span>', 
   </div>
 </section>
 ${cta(R)}`;
-    page('student-tools.html', R, 'Free Student Tools: CGPA, Degree and WAM Calculators, Reference Generator | EducationMent', 'Free student tools: CGPA to percentage, SGPA to CGPA, UK degree classification and WAM calculators, a Harvard and APA reference generator and a dissertation planner.', { path: '/student-tools', priority: 0.85,
+    page('student-tools.html', R, 'Free Student Tools: CGPA, Degree and WAM Calculators, Reference Generator | EducationMent', 'Free student tools: CGPA to percentage, SGPA to CGPA, UK degree classification and WAM calculators, a Harvard and APA reference generator and a dissertation planner.', { path: '/student-tools', og: 'free-tools', priority: 0.85,
       ld: [crumbLD([['Home', '/'], ['Free tools', '/student-tools']]), { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: TOOLS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/student-tools/${t.slug}`, name: t.name })) }] }, 'free', 'contact.html#quote', body);
   }
   {
@@ -201,7 +201,7 @@ ${cta(R)}`;
   </div>
 </section>
 ${cta(R, 'Found an idea? <span class="serif">Plan it with a mentor.</span>')}`;
-    page('topics.html', R, 'Dissertation Topics and Final Year Project Ideas | EducationMent', 'Hundreds of dissertation topics and final year project ideas for business, marketing, HRM, finance, nursing, psychology, education, law, CSE, ECE, mechanical and civil students.', { path: '/topics', priority: 0.85,
+    page('topics.html', R, 'Dissertation Topics and Final Year Project Ideas | EducationMent', 'Hundreds of dissertation topics and final year project ideas for business, marketing, HRM, finance, nursing, psychology, education, law, CSE, ECE, mechanical and civil students.', { path: '/topics', og: 'topics', priority: 0.85,
       ld: [crumbLD([['Home', '/'], ['Topic ideas', '/topics']])] }, 'free', 'contact.html#quote', body);
   }
 
@@ -257,7 +257,7 @@ var data={access_key:K,subject:'Template download: '+n,from_name:'EducationMent 
 if(c.indexOf('@')>0)data.replyto=c;
 if(typeof toSheet==='function')toSheet({type:'Template download',name:n,email:c.indexOf('@')>0?c:'',whatsapp:c.indexOf('@')>0?'':c,level:f.level.value,tips:f.tips.checked?'yes':'no',page:location.pathname});
 fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)}).catch(function(){}).then(show)});})();</script>`;
-    page('templates.html', R, 'Free Dissertation, Research Proposal and CV Templates (Word) | EducationMent', 'Free Word templates: dissertation template with guidance notes, research proposal template, literature review matrix and an ATS-friendly CV template.', { path: '/templates', priority: 0.8,
+    page('templates.html', R, 'Free Dissertation, Research Proposal and CV Templates (Word) | EducationMent', 'Free Word templates: dissertation template with guidance notes, research proposal template, literature review matrix and an ATS-friendly CV template.', { path: '/templates', og: 'templates', priority: 0.8,
       ld: [crumbLD([['Home', '/'], ['Free templates', '/templates']]), faqLD(tfq)] }, 'free', 'contact.html#quote', body);
   }
 
@@ -297,7 +297,7 @@ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':
 </section>
 ${faq(tfFaq)}
 ${cta(R, 'Want a mentor for the <span class="serif">whole project?</span>')}`;
-    page('topic-finder.html', R, 'Free Dissertation Topic Finder: 3 Ideas from a Mentor | EducationMent', 'Free topic finder: tell us your course and interests and a mentor sends 3 tailored dissertation, thesis or final-year project topic ideas, usually within 24 hours.', { path: '/topic-finder', priority: 0.85,
+    page('topic-finder.html', R, 'Free Dissertation Topic Finder: 3 Ideas from a Mentor | EducationMent', 'Free topic finder: tell us your course and interests and a mentor sends 3 tailored dissertation, thesis or final-year project topic ideas, usually within 24 hours.', { path: '/topic-finder', og: 'topic-finder', priority: 0.85,
       ld: [crumbLD([['Home', '/'], ['Free topic finder', '/topic-finder']]), faqLD(tfFaq)] }, 'free', 'contact.html#quote', body);
   }
 
@@ -339,7 +339,7 @@ ${faq(kFaq)}
   </div>
 </section>
 ${cta(R)}`;
-    page('free-kits.html', R, 'Free Dissertation, Final-Year Project and SOP Kits (PDF) | EducationMent', 'Free PDF kits: Dissertation Starter Kit, Final-Year Project Kit with 100 viva questions, and a Study Abroad SOP and CV Pack. Download all three free.', { path: '/free-kits', priority: 0.8,
+    page('free-kits.html', R, 'Free Dissertation, Final-Year Project and SOP Kits (PDF) | EducationMent', 'Free PDF kits: Dissertation Starter Kit, Final-Year Project Kit with 100 viva questions, and a Study Abroad SOP and CV Pack. Download all three free.', { path: '/free-kits', og: 'free-kits', priority: 0.8,
       ld: [crumbLD([['Home', '/'], ['Free starter kits', '/free-kits']]), faqLD(kFaq)] }, 'free', 'contact.html#quote', body);
   }
 
