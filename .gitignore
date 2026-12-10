@@ -3,3 +3,4 @@ build/index.before-split.html
 .DS_Store
 Thumbs.db
 .vercel
+build/.kits/

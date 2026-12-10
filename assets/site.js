@@ -112,7 +112,11 @@ function validate(f){
 
 /* ---------- quote forms: emailed via Web3Forms, with WhatsApp or email as a fallback ---------- */
 // web3key: Web3Forms access key; every quote request is emailed to the inbox automatically
-const CONTACT = { wa:'918849724179', email:'educationment.in@gmail.com', web3key:'f97c0d3a-3ec3-4cf6-b778-f1fac45570f7' };
+// sheet: Google Apps Script web app URL (see build/leads-apps-script.gs). Leave empty until it is set up.
+// When set, every lead is also saved to the Google Sheet and the free tools can email results to students.
+const CONTACT = { wa:'918849724179', email:'educationment.in@gmail.com', web3key:'f97c0d3a-3ec3-4cf6-b778-f1fac45570f7', sheet:'' };
+/* send a lead to the Google Sheet (fire and forget; Apps Script needs a simple text/plain POST) */
+const toSheet=data=>{ if(!CONTACT.sheet) return Promise.resolve(); return fetch(CONTACT.sheet,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).catch(()=>{}); };
 function formSummary(f){
   const lines=[];
   $$('input, select, textarea',f).forEach(el=>{
@@ -173,6 +177,7 @@ async function emailBrief(f, lines){
     botcheck:$('input[name=botcheck]',f)?.checked||false,
   };
   if(/@/.test(contact)) payload.replyto=contact;
+  toSheet({type:ptype?'Partner enquiry':val(/^Applying to teach: /)?'Mentor application':'Consultation request',name:payload.name,contact,page:location.pathname,message:payload.message});
   const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)});
   const j=await r.json().catch(()=>({}));
   if(!r.ok || !j.success) throw new Error(j.message||'send failed');
@@ -190,6 +195,64 @@ $$('form.quote, form.contact-form').forEach(f=>{
     sendModal(lines,'sending');
     try{ await emailBrief(f,lines); sendModal(lines,'sent'); f.reset(); }
     catch(err){ sendModal(lines,'choose'); }
+  });
+});
+/* ---------- lead magnets: topic finder, free kits, email-my-results ---------- */
+const leadVal=(f)=>{
+  const bad=[]; const chk=(el,msg)=>{ setErr(el,msg); if(msg) bad.push(el); };
+  $$('[name]',f).forEach(el=>{
+    if(el.type==='checkbox'||el.type==='hidden'||el.name==='botcheck') return;
+    const v=el.value.trim(), kind=el.dataset.kind, req=el.required;
+    if(req && !v){ chk(el, el.dataset.msg||'Please fill this in.'); return; }
+    if(v && kind==='email') return chk(el, EMAIL_RE.test(v)?'':'That email address looks incomplete.');
+    if(v && kind==='phone'){ const d=v.replace(/\D/g,''); return chk(el, (/^[+()\d\s.-]+$/.test(v)&&d.length>=8&&d.length<=15)?'':'Enter your WhatsApp number with country code, e.g. +91 98765 43210.'); }
+    chk(el,'');
+  });
+  if(bad.length) bad[0].focus();
+  return !bad.length;
+};
+const leadData=f=>{ const o={}; $$('[name]',f).forEach(el=>{ if(el.name==='botcheck') return; if(el.type==='checkbox'){ if(el.checked) o[el.name]=el.value||'yes'; else if(!(el.name in o)) o[el.name]='no'; } else if(el.value.trim()) o[el.name]=el.value.trim(); }); return o; };
+const LABELS={name:'Name',email:'Email',whatsapp:'WhatsApp',country:'Country',level:'Level',university:'University',course:'Course or subject',interests:'Interests',deadline:'Deadline',project_type:'Needs a topic for',tips:'Wants study tips'};
+async function sendLead(f,o,extra){
+  const type=f.dataset.type||'Lead', lines=Object.entries(o).map(([k,v])=>`${LABELS[k]||k}: ${v}`);
+  const payload={access_key:CONTACT.web3key,subject:`${f.dataset.subject||type}: ${o.name||'Website visitor'}`,from_name:'EducationMent website',name:o.name||'Website visitor',email:o.email||'',page:location.pathname,message:lines.join('\n'),botcheck:$('input[name=botcheck]',f)?.checked||false};
+  if(o.email) payload.replyto=o.email;
+  toSheet(Object.assign({type,page:location.pathname},o,extra||{}));
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)});
+  const j=await r.json().catch(()=>({})); if(!r.ok||!j.success) throw new Error('send failed');
+  return lines;
+}
+$$('form.lead-form').forEach(f=>{
+  f.noValidate=true;
+  f.insertAdjacentHTML('beforeend','<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">');
+  const done=f.parentElement.querySelector('.lead-done'), key=f.dataset.unlock, err=$('.lead-err',f), btn=$('button[type=submit]',f);
+  const show=()=>{ f.hidden=true; if(done) done.hidden=false; if(key) try{ localStorage.setItem(key,'1'); }catch(e){} };
+  if(key) try{ if(localStorage.getItem(key)) show(); }catch(e){}
+  f.addEventListener('input',e=>{ if(e.target.classList&&e.target.classList.contains('invalid')) setErr(e.target,''); });
+  f.addEventListener('submit',async e=>{
+    e.preventDefault(); if(!leadVal(f)) return;
+    const o=leadData(f); btn.disabled=true; if(err) err.textContent='';
+    try{ await sendLead(f,o,f.dataset.kits?{send_kits:f.dataset.kits}:null); show(); }
+    catch(x){
+      if(key){ show(); return; } // downloads still open if the email service is down
+      btn.disabled=false;
+      if(err) err.innerHTML=`We couldn't send that just now. <a href="https://wa.me/${CONTACT.wa}?text=${encodeURIComponent((f.dataset.subject||'Hi EducationMent')+'\n'+Object.entries(o).filter(([k])=>k!=='tips').map(([k,v])=>`${LABELS[k]||k}: ${v}`).join('\n'))}" target="_blank" rel="noopener">Send it on WhatsApp instead</a>.`;
+    }
+  });
+});
+/* email-my-results on the free tools: needs the Google Sheet script, which sends the email */
+$$('.result-mail').forEach(box=>{
+  if(!CONTACT.sheet) return; box.hidden=false;
+  const f=$('form',box), done=$('.lead-done',box), err=$('.lead-err',f), btn=$('button[type=submit]',f);
+  f.noValidate=true;
+  f.addEventListener('input',e=>{ if(e.target.classList&&e.target.classList.contains('invalid')) setErr(e.target,''); });
+  f.addEventListener('submit',async e=>{
+    e.preventDefault(); if(!leadVal(f)) return;
+    const text=$$(box.dataset.source).map(e=>e.innerText.trim()).filter(Boolean).join('\n\n').replace(/\n{3,}/g,'\n\n').slice(0,6000);
+    const need=box.dataset.need; if(!text || (need && !$$(need).some(e=>e.innerText.trim()))){ err.textContent='Fill in the tool above first, then send yourself the result.'; return; }
+    const o=leadData(f); btn.disabled=true;
+    try{ await sendLead(f,o,{email_result:{tool:box.dataset.tool,text}}); }catch(x){}
+    f.hidden=true; done.hidden=false;
   });
 });
 $$('.cf-drop').forEach(d=>{ const inp=$('input[type=file]',d), b=$('b',d); if(inp) inp.addEventListener('change',()=>{ if(inp.files.length) b.textContent=`${inp.files.length} file(s) selected. You can share them in the chat.`; }); });

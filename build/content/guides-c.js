@@ -24,7 +24,7 @@ module.exports = [
   },
   {
     slug: 'masters-dissertation-timeline', icon: 'clock', svc: 'dissertation-mentoring', read: 8,
-    title: 'One-Year Master\'s Dissertation: A Week-by-Week Timeline',
+    title: 'One-Year Master\'s Dissertation: A Week by Week Timeline',
     h1: 'A one-year Master\'s dissertation, <span class="serif">week by week.</span>',
     lead: 'A realistic plan for writing a Master\'s dissertation in a one-year course, from choosing a topic while modules are still running to submitting in late summer, for students in the UK, Australia, Canada, the UAE and elsewhere.',
     takeaways: ['On a one-year Master\'s, the dissertation starts long before the summer.', 'Agree a narrow, realistic question with your supervisor early.', 'Ethics approval and data collection take longer than most students expect.', 'Leave at least two weeks for editing, referencing and formatting.'],
@@ -55,7 +55,7 @@ module.exports = [
       ['Referencing and plagiarism', `<p>Copying sentences, even with small changes, without quotation marks and a citation counts as plagiarism, and similarity checkers such as Turnitin will flag it. Paraphrase properly by understanding the idea, writing it in your own words and still citing the source. Learn the style your course uses, often <a href="harvard-referencing.html">Harvard</a> or <a href="apa-citation-guide.html">APA</a>.</p>`],
       ['Writing clearly in English', `<ul><li>Prefer short, clear sentences to long, complicated ones.</li><li>Use one main idea per paragraph, starting with a topic sentence.</li><li>Use formal but plain vocabulary; avoid slang and contractions.</li><li>Read your work aloud to catch errors.</li></ul>`],
       ['AI tools and academic integrity', `<p>Universities have different rules on tools such as ChatGPT: some allow limited use with acknowledgement, others forbid it for assessed work. Breaking the rules, or submitting work written by someone else, can lead to failing a module or worse, and for international students it can affect a visa. Always check your module guidance.</p>`],
-      ['Use the support available', `<p>Most universities offer academic skills or writing centres, library workshops and personal tutors, and they are free. A one-to-one mentor can add focused feedback on your own drafts in your subject.</p>`],
+      ['Use the support available', `<p>Most universities offer academic skills or writing centres, library workshops and personal tutors, and they are free. A one to one mentor can add focused feedback on your own drafts in your subject.</p>`],
     ],
     faqs: [
       ['Why are my marks lower than they were at home?', 'Often because markers expect more critical analysis and stricter referencing. Both can be learned quickly with targeted feedback.'],

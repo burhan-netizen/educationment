@@ -13,7 +13,7 @@ module.exports = { UPDATED, PAGES: [
         'EducationMent, Surat, Gujarat, India. Email: [email address]. WhatsApp: [number].',
       ]],
       ['2. Our services', [
-        'EducationMent provides academic mentoring and coaching, one-to-one subject tutoring, feedback on work you have written, research and dissertation mentoring, software and programming training, and career coaching. Sessions are delivered live online unless we agree otherwise in writing.',
+        'EducationMent provides academic mentoring and coaching, one to one subject tutoring, feedback on work you have written, research and dissertation mentoring, software and programming training, and career coaching. Sessions are delivered live online unless we agree otherwise in writing.',
         'Our mentors are subject specialists who work with us as independent professionals. We match you with a mentor based on your subject, level and goals, and may change your mentor if needed to keep your sessions going.',
       ]],
       ['3. Academic integrity', [
@@ -87,14 +87,14 @@ module.exports = { UPDATED, PAGES: [
         ['<b>Enquiry details:</b> your name, email address or WhatsApp number, subject, level, the service you are interested in, your deadline and anything you choose to tell us in your message.',
           '<b>Session details:</b> your course, goals, availability and time zone, and the files you share for feedback, such as drafts, datasets or code.',
           '<b>Payment details:</b> confirmation of payments, amounts and invoices. Card and bank details are handled by the payment provider and are not stored by us.',
-          '<b>Template downloads:</b> your name, email or WhatsApp number, study level and whether you would like occasional study tips, when you request our free templates.',
+          '<b>Free resources:</b> when you request our free templates, starter kits or topic ideas, or ask a free tool to email you your result: your name, email address, WhatsApp number, country, study level, university, course, the interests and deadline you tell us about, the result you ask us to email, and whether you would like occasional study tips.',
           '<b>Mentor applications:</b> if you apply to teach, your name, contact details, qualifications, experience and any CV you send.',
           '<b>Messages:</b> the emails and WhatsApp messages you exchange with us and your mentor.',
           '<b>Technical information:</b> our hosting provider automatically records basic technical data, such as IP address, browser type and pages requested, to deliver the website securely.'],
         'We do not ask for sensitive information, such as health details, and ask you not to include it in files you share unless it is needed for your work. Please never send us your university passwords.',
       ]],
       ['3. How we use your information', [
-        ['to reply to your enquiry and give you a quote', 'to match you with a suitable mentor and schedule sessions', 'to deliver sessions and give feedback on your own work', 'to take payments, issue invoices and keep accounts', 'to send you the free templates you request and, only if you ask, occasional study tips',
+        ['to reply to your enquiry and give you a quote', 'to match you with a suitable mentor and schedule sessions', 'to deliver sessions and give feedback on your own work', 'to take payments, issue invoices and keep accounts', 'to send you the free templates, kits, topic ideas and tool results you request and, only if you ask, occasional study tips',
           'to assess applications from people who want to teach with us', 'to keep the website secure and working properly', 'to meet our legal obligations and handle complaints'],
         'We do not sell your personal information, use it for advertising profiles, or send marketing messages unless you ask to hear from us. You can opt out of any optional messages at any time.',
       ]],
@@ -104,7 +104,7 @@ module.exports = { UPDATED, PAGES: [
       ['5. Who we share it with', [
         'We share personal information only where needed:',
         ['<b>Your mentor</b>, who sees only the information and files needed to support you and is bound to keep them confidential.',
-          '<b>Service providers</b> who help us run EducationMent: Vercel (website hosting), Web3Forms (delivering website form submissions to our inbox), Google (email), WhatsApp / Meta (messaging), our video calling tool and our payment provider. They process data on our behalf or under their own privacy terms.',
+          '<b>Service providers</b> who help us run EducationMent: Vercel (website hosting), Web3Forms (delivering website form submissions to our inbox), Google (email, and Google Sheets and Apps Script, where we keep a record of free-resource requests and send the emails you ask for), WhatsApp / Meta (messaging), our video calling tool and our payment provider. They process data on our behalf or under their own privacy terms.',
           '<b>Authorities or advisers</b> where the law requires it, or to protect our rights.'],
         'We never share your information with your university unless you ask us to, or the law requires it.',
       ]],

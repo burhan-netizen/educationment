@@ -44,6 +44,40 @@ module.exports = function resources(x, h) {
       <a href="${R}services/${svc.slug}.html" class="btn btn-primary">${esc(svc.menu)} <span class="arr">${ARR}</span></a>
     </div>`;
 
+  /* ---------------- lead magnets: shared form fields ---------------- */
+  function fld(name, label, input, wide) { return `<div class="field${wide ? ' wide' : ''}"><label for="lf-${name}">${label}</label>${input}</div>`; }
+  function inp(name, label, o = {}) {
+    return fld(name, label + (o.req ? '' : ' <span class="opt">(optional)</span>'), `<input id="lf-${name}" name="${name}" type="${o.type || 'text'}"${o.req ? ' required' : ''}${o.kind ? ` data-kind="${o.kind}"` : ''}${o.ac ? ` autocomplete="${o.ac}"` : ''}${o.ph ? ` placeholder="${o.ph}"` : ''}${o.msg ? ` data-msg="${o.msg}"` : ''}>`, o.wide);
+  }
+  function sel(name, label, opts, req) {
+    return fld(name, label, `<select id="lf-${name}" name="${name}"${req ? ' required data-msg="Please choose one."' : ''}><option value="">Choose…</option>${opts.map(x => `<option>${x}</option>`).join('')}</select>`);
+  }
+  const COUNTRIES_OPT = ['India', 'United Kingdom', 'United States', 'Canada', 'Australia', 'New Zealand', 'United Arab Emirates', 'Europe (other)', 'Other'];
+  const LEVELS_OPT = ['Diploma or college course', 'Bachelor\'s degree', 'Master\'s degree', 'MBA', 'PhD', 'Graduated / job seeking'];
+  const F = {
+    name: inp('name', 'Your name', { req: true, ac: 'name', msg: 'Please enter your name.' }),
+    email: inp('email', 'Email', { req: true, type: 'email', kind: 'email', ac: 'email', msg: 'Please enter your email.' }),
+    wa: inp('whatsapp', 'WhatsApp number', { req: true, type: 'tel', kind: 'phone', ac: 'tel', ph: '+91 98765 43210', msg: 'Please enter your WhatsApp number with country code.' }),
+    waOpt: inp('whatsapp', 'WhatsApp number', { type: 'tel', kind: 'phone', ac: 'tel', ph: '+91 98765 43210' }),
+    country: sel('country', 'Country you study in', COUNTRIES_OPT, true),
+    level: sel('level', 'Level of study', LEVELS_OPT, true),
+    uni: inp('university', 'University or college', { ac: 'organization' }),
+    course: inp('course', 'Course or subject', { req: true, ph: 'e.g. MSc Marketing, B.Tech CSE', msg: 'Please tell us your course or subject.' }),
+  };
+  const consent = (txt) => `<label class="chk lf-tips"><input type="checkbox" name="tips" value="yes"> ${txt || 'Send me occasional study tips and free resources by email or WhatsApp (optional, unsubscribe any time)'}</label>`;
+  const legal = R => `<p class="lf-small">We use your details to reply to this request, as described in our <a href="${R}privacy.html">privacy policy</a>. We never sell your data.</p>`;
+  function resultMail(t) {
+    return `<div class="result-mail lead-card" hidden data-tool="${esc(t.name)}" data-source="${t.mail.source}" data-need="${t.mail.need}">
+      <div class="rm-head"><span class="gc-ic">${ic('mail')}</span><div><h3>${t.mail.label}</h3><p>Get ${t.mail.what} in your inbox so you can come back to it.</p></div></div>
+      <form class="lf-grid" data-type="Tool result" data-subject="Tool result: ${esc(t.name)}">
+        ${F.name}${F.email}${F.waOpt}
+        <div class="field wide">${consent()}</div>
+        <div class="field wide"><button class="btn btn-primary" type="submit">Email it to me <span class="arr">${ARR}</span></button><p class="lead-err" role="alert"></p></div>
+      </form>
+      <div class="lead-done" hidden><b>Sent.</b> Check your inbox in a few minutes (and your spam folder, just in case).</div>
+    </div>`;
+  }
+
   /* ---------------- tool pages ---------------- */
   TOOLS.forEach(t => {
     const R = '../', p = `/student-tools/${t.slug}`, svc = SVC[t.svc];
@@ -55,6 +89,7 @@ module.exports = function resources(x, h) {
       ${t.html}
     </div>
     <p class="tool-note">Runs entirely in your browser: nothing you enter is sent to us. Results are estimates, so always check your university's own rules.</p>
+    ${t.mail ? resultMail(t) : ''}
     ${helpBox(R, svc, 'Want help improving the result?')}
   </div>
 </section>
@@ -112,6 +147,7 @@ ${cta(R, 'Prefer to work it out <span class="serif">with a mentor?</span>', R + 
     </aside>
   </div>
 </section>
+<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="finder-cta reveal"><span class="gc-ic">${ic('bulb')}</span><div><h3>Not sure which topic to pick?</h3><p>Tell us your course and interests and a mentor will send you 3 tailored topic ideas, free, usually within 24 hours.</p></div><a class="btn btn-primary" href="${R}topic-finder.html">Get 3 free ideas <span class="arr">${ARR}</span></a></div></div></section>
 ${faq(fq, undefined, R)}
 <section class="sec" style="padding-bottom:0">
   <div class="wrap">
@@ -141,7 +177,7 @@ ${cta(R, 'Picked your idea? <span class="serif">Plan it with a mentor.</span>', 
 <section class="sec" style="background:#fff">
   <div class="wrap">
     ${secHead('Also free', 'Templates and topic <span class="serif">ideas.</span>', '')}
-    <div class="chips reveal-group"><a href="templates.html">${ic('doc')}Free Word templates</a><a href="topics.html">${ic('bulb')}Dissertation topics and project ideas</a><a href="guides.html">${ic('book')}Free study guides</a></div>
+    <div class="chips reveal-group"><a href="topic-finder.html">${ic('bulb')}Free topic finder</a><a href="free-kits.html">${ic('layers')}Free PDF starter kits</a><a href="templates.html">${ic('doc')}Free Word templates</a><a href="topics.html">${ic('bulb')}Dissertation topics and project ideas</a><a href="guides.html">${ic('book')}Free study guides</a></div>
   </div>
 </section>
 ${cta(R)}`;
@@ -157,6 +193,7 @@ ${cta(R)}`;
     <div class="svc-grid three">${TOPICS.filter(t => t.kind === 'dissertation').map(t => topicCard(R, t)).join('\n')}</div>
   </div>
 </section>
+<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="finder-cta reveal"><span class="gc-ic">${ic('bulb')}</span><div><h3>Not sure which topic to pick?</h3><p>Tell us your course and interests and a mentor will send you 3 tailored topic ideas, free, usually within 24 hours.</p></div><a class="btn btn-primary" href="topic-finder.html">Get 3 free ideas <span class="arr">${ARR}</span></a></div></div></section>
 <section class="sec" id="projects" style="background:#fff">
   <div class="wrap">
     ${secHead('Engineering and computing', 'Final year project <span class="serif">ideas.</span>', `<a href="guides/final-year-project-ideas.html" style="color:var(--orange);font-weight:700">How to choose a project</a>`)}
@@ -218,9 +255,92 @@ if(!n||c.replace(/\\D/g,'').length<7&&c.indexOf('@')<0){E.textContent='Please ad
 E.textContent='';var b=f.querySelector('button');b.disabled=true;
 var data={access_key:K,subject:'Template download: '+n,from_name:'EducationMent website',name:n,contact:c,level:f.level.value,study_tips:f.tips.checked?'yes':'no',page:location.pathname,botcheck:f.botcheck.checked};
 if(c.indexOf('@')>0)data.replyto=c;
+if(typeof toSheet==='function')toSheet({type:'Template download',name:n,email:c.indexOf('@')>0?c:'',whatsapp:c.indexOf('@')>0?'':c,level:f.level.value,tips:f.tips.checked?'yes':'no',page:location.pathname});
 fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)}).catch(function(){}).then(show)});})();</script>`;
     page('templates.html', R, 'Free Dissertation, Research Proposal and CV Templates (Word) | EducationMent', 'Free Word templates: dissertation template with guidance notes, research proposal template, literature review matrix and an ATS-friendly CV template.', { path: '/templates', priority: 0.8,
       ld: [crumbLD([['Home', '/'], ['Free templates', '/templates']]), faqLD(tfq)] }, 'free', 'contact.html#quote', body);
+  }
+
+  /* ---------------- free topic finder ---------------- */
+  {
+    const R = '';
+    const tfFaq = [['Is the topic finder really free?', 'Yes. There is no charge and no obligation. A mentor in your subject reads your answers and suggests three topic ideas that fit your course, interests and deadline.'], ['How quickly will I hear back?', 'Usually within 24 hours, Monday to Saturday, by email or WhatsApp. Around deadlines it can take a little longer.'], ['Will you write my proposal or dissertation?', 'No. We suggest ideas and, if you want ongoing help, a mentor can coach you through your proposal and dissertation. The research and writing are yours, and your supervisor has the final say on your topic.'], ['What happens to my details?', 'We use them to send your ideas and, only if you tick the box, occasional study tips. See our privacy policy for details.']];
+    const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Free topic finder']], eyebrow: 'Free topic finder', h1: 'Get 3 topic ideas from <span class="serif">a mentor.</span>', lead: 'Stuck choosing a dissertation, thesis or final-year project topic? Tell us about your course and interests, and a mentor in your subject will send you three tailored topic ideas, usually within 24 hours. Free, no obligation.', solo: true, ctas: false })}
+<section class="sec" style="padding-top:70px">
+  <div class="wrap lf-wrap">
+    <div class="lead-card reveal" id="finder">
+      <h2>Tell us about your topic</h2>
+      <p class="lf-sub">The more you tell us, the better your ideas will be.</p>
+      <form class="lead-form lf-grid" data-type="Topic finder" data-subject="Topic finder request">
+        ${F.name}${F.email}${F.wa}${F.country}${F.level}${F.uni}
+        ${fld('course', 'Course or subject', '<input id="lf-course" name="course" required data-msg="Please tell us your course or subject." placeholder="e.g. MSc Finance, B.Tech CSE, BSc Nursing">', true)}
+        ${fld('interests', 'What interests you?', '<textarea id="lf-interests" name="interests" rows="4" required data-msg="Tell us a little about your interests." placeholder="Modules you enjoyed, industries or problems you care about, methods you prefer (surveys, interviews, coding, lab work), any ideas you already have"></textarea>', true)}
+        ${fld('deadline', 'When is your proposal or project due? <span class="opt">(optional)</span>', '<input id="lf-deadline" name="deadline" type="month">')}
+        ${fld('type', 'What do you need a topic for?', '<select id="lf-type" name="project_type"><option>Dissertation or thesis</option><option>Final-year project</option><option>Research proposal</option><option>PhD research</option><option>Assignment or essay</option></select>')}
+        <div class="field wide">${consent()}</div>
+        <div class="field wide"><button class="btn btn-primary" type="submit">Send me 3 topic ideas <span class="arr">${ARR}</span></button><p class="lead-err" role="alert"></p>${legal(R)}</div>
+      </form>
+      <div class="lead-done" hidden>
+        <span class="gc-ic">${ic('check')}</span>
+        <h3>Thanks, we have your request.</h3>
+        <p>A mentor will send three topic ideas to your email or WhatsApp, usually within 24 hours (Monday to Saturday). While you wait, browse our free topic lists.</p>
+        <a class="btn btn-dark" href="topics.html">Browse topic ideas <span class="arr">${ARR}</span></a>
+      </div>
+    </div>
+    <aside class="lf-side reveal">
+      <h3>How it works</h3>
+      <ol class="lf-steps"><li><b>Tell us about your course</b><span>Your subject, level, interests and deadline.</span></li><li><b>A subject mentor reviews it</b><span>Someone who knows your field and your type of project.</span></li><li><b>Get 3 tailored ideas</b><span>Each with a possible research question and approach to discuss with your supervisor.</span></li></ol>
+      <div class="lf-note">${ic('shield')}<p>These are starting points. You choose your topic with your supervisor, and you do the research and writing yourself.</p></div>
+      <div class="lf-more"><b>Also free</b><a href="topics.html">${ic('bulb')}400+ topic and project ideas</a><a href="free-kits.html">${ic('doc')}Free PDF starter kits</a><a href="student-tools/dissertation-planner.html">${ic('clock')}Dissertation planner</a></div>
+    </aside>
+  </div>
+</section>
+${faq(tfFaq)}
+${cta(R, 'Want a mentor for the <span class="serif">whole project?</span>')}`;
+    page('topic-finder.html', R, 'Free Dissertation Topic Finder: 3 Ideas from a Mentor | EducationMent', 'Free topic finder: tell us your course and interests and a mentor sends 3 tailored dissertation, thesis or final-year project topic ideas, usually within 24 hours.', { path: '/topic-finder', priority: 0.85,
+      ld: [crumbLD([['Home', '/'], ['Free topic finder', '/topic-finder']]), faqLD(tfFaq)] }, 'free', 'contact.html#quote', body);
+  }
+
+  /* ---------------- free PDF starter kits ---------------- */
+  const KITS = [
+    { id: 'dissertation', file: 'dissertation-starter-kit.pdf', name: 'Dissertation Starter Kit', icon: 'book', for: 'Undergraduate and Master\'s', items: ['Topic checklist and question builder', '12-week plan', 'Chapter by chapter guide', 'Supervisor meeting sheet', 'Pre-submission checklist'] },
+    { id: 'project', file: 'final-year-project-kit.pdf', name: 'Final-Year Project Kit + 100 viva questions', icon: 'gear', for: 'B.Tech, BE, BCA, MCA, B.Sc, diploma', items: ['Project selection checklist', 'Report structure', 'Semester plan and demo checklist', '100 viva questions by topic'] },
+    { id: 'abroad', file: 'study-abroad-sop-cv-pack.pdf', name: 'Study Abroad SOP and CV Pack', icon: 'globe', for: 'Applying to the UK, USA, Canada, Australia', items: ['SOP structure and planning worksheet', 'Application CV guide', 'Recommendation letter checklist', '12-month timeline and documents'] },
+  ];
+  {
+    const R = '';
+    const links = KITS.map(k => `<a class="btn btn-primary" href="assets/downloads/${k.file}" download>${ic('doc')} ${esc(k.name)} (PDF)</a>`).join('');
+    const kFaq = [['Are the kits free?', 'Yes. Fill in the short form once and all three download links appear straight away. We also email you the links if you give us your email.'], ['Can I share the PDFs?', 'Yes, you can share them unchanged with classmates.'], ['Do the kits write my work for me?', 'No. They give you structure, checklists and practice questions. Your dissertation, project report and SOP must be your own work.']];
+    const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Free starter kits']], eyebrow: 'Free downloads', h1: 'Free starter kits for <span class="serif">students.</span>', lead: 'Three practical PDF kits: a Dissertation Starter Kit, a Final-Year Project Kit with 100 viva questions, and a Study Abroad SOP and CV Pack. Download all three free.', solo: true, ctas: false })}
+<section class="sec" style="padding-top:70px">
+  <div class="wrap dl-grid">
+    <div class="kit-list">${KITS.map(k => `<div class="kit reveal">
+        <span class="ic">${ic(k.icon)}</span>
+        <div><span class="idx">${esc(k.for)}</span><h3>${esc(k.name)}</h3><ul>${k.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>
+      </div>`).join('\n')}</div>
+    <div class="dl-box lead-dark reveal" id="get">
+      <h2>Get all three kits</h2>
+      <p>Tell us a little about you and the download links appear straight away.</p>
+      <form class="lead-form lf-grid one" data-type="Kit download" data-subject="Kit download" data-unlock="em-kits" data-kits="dissertation,project,abroad">
+        ${F.name}${F.email}${F.wa}${F.country}${F.level}${F.course}
+        <div class="field wide">${consent()}</div>
+        <div class="field wide"><button class="btn btn-primary" type="submit">Get my free kits <span class="arr">${ARR}</span></button><p class="lead-err" role="alert"></p>${legal(R)}</div>
+      </form>
+      <div class="lead-done dl-links" hidden><p><b>Your kits are ready.</b> Click to download:</p>${links}<p class="lf-small">Need a structure in Word too? <a href="templates.html">Get our free templates</a>.</p></div>
+      <noscript><div class="dl-links">${links}</div></noscript>
+    </div>
+  </div>
+</section>
+${faq(kFaq)}
+<section class="sec" style="padding-bottom:0">
+  <div class="wrap">
+    ${secHead('Also free', 'Tools, templates and topic <span class="serif">ideas.</span>', '')}
+    <div class="chips reveal-group"><a href="topic-finder.html">${ic('bulb')}Free topic finder</a><a href="templates.html">${ic('doc')}Free Word templates</a><a href="student-tools.html">${ic('sigma')}Free student tools</a><a href="topics.html">${ic('list')}Topic and project ideas</a></div>
+  </div>
+</section>
+${cta(R)}`;
+    page('free-kits.html', R, 'Free Dissertation, Final-Year Project and SOP Kits (PDF) | EducationMent', 'Free PDF kits: Dissertation Starter Kit, Final-Year Project Kit with 100 viva questions, and a Study Abroad SOP and CV Pack. Download all three free.', { path: '/free-kits', priority: 0.8,
+      ld: [crumbLD([['Home', '/'], ['Free starter kits', '/free-kits']]), faqLD(kFaq)] }, 'free', 'contact.html#quote', body);
   }
 
   /* ---------------- link guides to the tools and templates that go with them ---------------- */

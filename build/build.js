@@ -79,7 +79,7 @@ const SERVICES = [
       ['book', 'Literature mapping', 'Learn to search, evaluate and synthesise sources, and build a review with a clear argument.'],
       ['layers', 'Methodology coaching', 'Choose and justify a research design, sampling strategy and ethics approach with confidence.'],
       ['data', 'Analysis training', 'Hands-on guidance in SPSS, NVivo, R, Python or Excel, using your own dataset.'],
-      ['edit', 'Chapter-by-chapter feedback', 'Detailed comments on your drafts: structure, argument, clarity and referencing.'],
+      ['edit', 'Chapter by chapter feedback', 'Detailed comments on your drafts: structure, argument, clarity and referencing.'],
       ['award', 'Viva & defence prep', 'Mock vivas and question practice so you can defend every choice you made.'],
     ],
     levels: ['Undergraduate', 'Master\'s', 'MBA', 'PhD', 'Professional doctorate'],
@@ -99,7 +99,7 @@ const SERVICES = [
       ['target', 'Argument & analysis', 'Move from description to critical analysis, the step that separates good grades from great ones.'],
       ['layers', 'Frameworks', 'Apply SWOT, PESTLE, Porter, Gibbs and other models the way your markers expect.'],
       ['quote', 'Referencing', 'APA, Harvard, MLA, Chicago, IEEE, OSCOLA and Vancouver, explained and checked.'],
-      ['edit', 'Draft feedback', 'Line-by-line comments on your own draft, with clear priorities for improving it.'],
+      ['edit', 'Draft feedback', 'Line by line comments on your own draft, with clear priorities for improving it.'],
     ],
     levels: ['Foundation', 'Undergraduate', 'Master\'s', 'MBA', 'PhD coursework'],
     recv: ['A specialist in your subject and level', 'Written feedback on your own drafts', 'Rubric-matched guidance on what markers want', 'Referencing checks in your required style', 'Follow-up sessions whenever you need them'],
@@ -134,7 +134,7 @@ const SERVICES = [
     incl: [
       ['data', 'Data preparation', 'Clean, code and structure your dataset so it is ready for analysis.'],
       ['sigma', 'Choosing the right test', 'Understand which statistical test fits your question and why.'],
-      ['monitor', 'Software walkthroughs', 'Step-by-step, screen-shared sessions in the tool your course uses.'],
+      ['monitor', 'Software walkthroughs', 'Step by step, screen-shared sessions in the tool your course uses.'],
       ['chart', 'Reading the output', 'Interpret coefficients, p-values and effect sizes in plain words.'],
       ['layers', 'Dashboards & visuals', 'Build clear charts and dashboards in Power BI, Tableau or Excel.'],
       ['doc', 'Reporting results', 'Write up findings in APA style with tables your examiners expect.'],
@@ -227,7 +227,7 @@ const SERVICES = [
     h1: 'From graduation to your <span class="serif">first offer.</span>',
     lead: 'ATS-friendly CV reviews, LinkedIn profile guidance and realistic interview practice, so you can turn your degree into the job you want.',
     incl: [
-      ['doc', 'CV review', 'Line-by-line feedback to make your CV clear, targeted and ATS friendly.'],
+      ['doc', 'CV review', 'Line by line feedback to make your CV clear, targeted and ATS friendly.'],
       ['users', 'LinkedIn profile', 'A profile that recruiters find and want to contact.'],
       ['pen', 'Cover letters', 'Learn a simple structure for letters tailored to each role.'],
       ['chat', 'Mock interviews', 'Competency, technical and case interviews, with honest feedback.'],
@@ -254,7 +254,7 @@ const SERVICES = [
       ['award', 'Review & viva prep', 'Mock reviews and likely questions, so you can explain every line with confidence.'],
     ],
     levels: ['B.Tech / BE', 'BCA', 'MCA', 'M.Tech', 'MBA', 'B.Sc / M.Sc'],
-    recv: ['An industry mentor in your domain', 'A week-by-week project roadmap', 'Code and design reviews', 'Feedback on your project report', 'Mock review and viva sessions'],
+    recv: ['An industry mentor in your domain', 'A week by week project roadmap', 'Code and design reviews', 'Feedback on your project report', 'Mock review and viva sessions'],
     faqs: [
       ['Which domains do you mentor?', 'Web and app development, machine learning and AI, data science, IoT, cybersecurity, cloud, mechanical design and simulation, and management projects, among others.'],
       ['Do you follow my university\'s format?', 'Yes. Share your university\'s guidelines and your mentor will make sure your report structure, formatting and documentation meet them.'],
@@ -480,7 +480,7 @@ function header(R, active, quoteHref) {
   const GM = Object.fromEntries(GUIDES.map(g => [g.slug, g]));
   const megaRes = resCol('Free guides', ['how-to-write-a-dissertation', 'how-to-write-a-literature-review', 'how-to-write-a-research-proposal', 'harvard-referencing', 'apa-citation-guide', 'spss-data-analysis'].filter(s => GM[s]).map(s => rl(`${R}guides/${s}.html`, GM[s].icon, shortTitle(GM[s]).split(':')[0])), [`${R}guides.html`, 'All guides'])
     + resCol('Free tools', require('./content/student-tools.js').map(t => rl(`${R}student-tools/${t.slug}.html`, t.icon, t.name.charAt(0).toUpperCase() + t.name.slice(1))), [`${R}student-tools.html`, 'All free tools'])
-    + resCol('Downloads and ideas', [rl(`${R}templates.html`, 'doc', 'Free Word templates'), rl(`${R}topics.html`, 'bulb', 'Dissertation topic ideas'), rl(`${R}topics.html#projects`, 'gear', 'Final year project ideas'), rl(`${R}guides/final-year-project-ideas.html`, 'target', 'How to choose a project'), rl(`${R}guides/viva-questions.html`, 'chat', 'Viva questions')]);
+    + resCol('Downloads and ideas', [rl(`${R}topic-finder.html`, 'bulb', 'Free topic finder'), rl(`${R}free-kits.html`, 'layers', 'Free PDF starter kits'), rl(`${R}templates.html`, 'doc', 'Free Word templates'), rl(`${R}topics.html`, 'list', 'Dissertation topic ideas'), rl(`${R}topics.html#projects`, 'gear', 'Final year project ideas'), rl(`${R}guides/final-year-project-ideas.html`, 'target', 'How to choose a project'), rl(`${R}guides/viva-questions.html`, 'chat', 'Viva questions')]);
   const megaSub = SUBJECTS.map(s => mi(`${R}subjects/${s.slug}.html`, s.icon, s.name, s.short)).join('');
   const on = k => active === k ? ' class="on"' : '';
   return `<!--HEADER-->
@@ -518,7 +518,7 @@ function header(R, active, quoteHref) {
   </div>
 </header>
 <div class="mobile-menu" aria-hidden="true">
-  <a href="${R}services.html">Services</a><a href="${R}services.html#india">India programmes</a><a href="${R}tools.html">Software</a><a href="${R}courses.html">Courses</a><a href="${R}guides.html">Free guides</a><a href="${R}student-tools.html">Free tools</a><a href="${R}topics.html">Topic ideas</a><a href="${R}subjects.html">Subjects</a><a href="${R}tutors.html">Find a tutor</a><a href="${R}partners.html">Partners</a><a href="${R}become-a-mentor.html">Become a mentor</a><a href="${R}about.html">About</a><a href="${R}contact.html">Contact</a>
+  <a href="${R}services.html">Services</a><a href="${R}services.html#india">India programmes</a><a href="${R}tools.html">Software</a><a href="${R}courses.html">Courses</a><a href="${R}guides.html">Free guides</a><a href="${R}student-tools.html">Free tools</a><a href="${R}topic-finder.html">Free topic finder</a><a href="${R}free-kits.html">Free starter kits</a><a href="${R}topics.html">Topic ideas</a><a href="${R}subjects.html">Subjects</a><a href="${R}tutors.html">Find a tutor</a><a href="${R}partners.html">Partners</a><a href="${R}become-a-mentor.html">Become a mentor</a><a href="${R}about.html">About</a><a href="${R}contact.html">Contact</a>
   <a href="${quoteHref}" class="btn btn-primary">Book a free consultation</a>
 </div>
 <!--/HEADER-->`;
@@ -535,7 +535,7 @@ function footer(R) {
       </div>
       <div><h4>Services</h4><ul>${SERVICES.map(s => `<li><a href="${R}services/${s.slug}.html">${esc(s.menu)}</a></li>`).join('')}</ul></div>
       <div><h4>Subjects</h4><ul>${SUBJECTS.map(s => `<li><a href="${R}subjects/${s.slug}.html">${esc(s.name === 'International Business Management' ? 'International Business' : s.name)}</a></li>`).join('')}</ul></div>
-      <div><h4>Company</h4><ul><li><a href="${R}about.html">About us</a></li><li><a href="${R}tools.html">Tools we teach</a></li><li><a href="${R}courses.html">Software courses</a></li><li><a href="${R}tutors.html">Find a tutor</a></li><li><a href="${R}guides.html">Free study guides</a></li><li><a href="${R}student-tools.html">Free student tools</a></li><li><a href="${R}templates.html">Free templates</a></li><li><a href="${R}topics.html">Dissertation topics</a></li><li><a href="${R}universities.html">Universities we support</a></li><li><a href="${R}partners.html">Partner with us</a></li><li><a href="${R}become-a-mentor.html">Become a mentor</a></li><li><a href="${R}index.html#process">How it works</a></li><li><a href="${R}index.html#why">Why us</a></li><li><a href="${R}contact.html">Contact</a></li><li><a href="${R}privacy.html">Privacy policy</a></li><li><a href="${R}terms.html">Terms and conditions</a></li><li><a href="${R}academic-integrity.html">Academic integrity</a></li><li><a href="${R}refund-policy.html">Refund policy</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="${R}about.html">About us</a></li><li><a href="${R}tools.html">Tools we teach</a></li><li><a href="${R}courses.html">Software courses</a></li><li><a href="${R}tutors.html">Find a tutor</a></li><li><a href="${R}guides.html">Free study guides</a></li><li><a href="${R}student-tools.html">Free student tools</a></li><li><a href="${R}templates.html">Free templates</a></li><li><a href="${R}free-kits.html">Free starter kits</a></li><li><a href="${R}topic-finder.html">Free topic finder</a></li><li><a href="${R}topics.html">Dissertation topics</a></li><li><a href="${R}universities.html">Universities we support</a></li><li><a href="${R}partners.html">Partner with us</a></li><li><a href="${R}become-a-mentor.html">Become a mentor</a></li><li><a href="${R}index.html#process">How it works</a></li><li><a href="${R}index.html#why">Why us</a></li><li><a href="${R}contact.html">Contact</a></li><li><a href="${R}privacy.html">Privacy policy</a></li><li><a href="${R}terms.html">Terms and conditions</a></li><li><a href="${R}academic-integrity.html">Academic integrity</a></li><li><a href="${R}refund-policy.html">Refund policy</a></li></ul></div>
       <div class="f-contact"><h4>Talk to us</h4>
         <a href="#">${WA}WhatsApp: add number</a>
         <a href="#">${ic('mail', 2)}Email: add address</a>
@@ -575,7 +575,7 @@ function quoteForm(svc = SERVICES[0].opt, sub = SUB_OPTS[0], title = 'Book a fre
   return `<form class="quote" id="quote">
         <h3>${title}</h3>
         <p class="qsub">Tell us what you need and a mentor will reply with a plan and a clear price.</p>
-        <div class="tabs" data-i="${toolsTab ? 1 : 0}" role="tablist"><button type="button" data-svc="${esc(SERVICES[0].opt)}"${toolsTab ? '' : ' class="on"'}>${ic('cap', 2)}Mentoring</button><button type="button" data-svc="${TOOLS_OPT}"${toolsTab ? ' class="on"' : ''}>${ic('monitor', 2)}Tools training</button></div>
+        <div class="tabs" data-i="${toolsTab ? 1 : 0}" role="tablist"><button type="button" data-svc="${esc(SERVICES[0].opt)}"${toolsTab ? '' : ' class="on"'}>${ic('cap', 2)}Mentoring</button><button type="button" data-svc="${TOOLS_OPT}"${toolsTab ? ' class="on"' : ''}>${ic('monitor', 2)}Software training</button></div>
         <div class="field"><label for="q-svc">Service</label><select id="q-svc" name="service" data-default="${esc(toolsTab ? SERVICES[0].opt : svc)}">${opts(SVC_OPTS, svc)}</select></div>
         <div class="row2">
           <div class="field"><label for="q-sub">Subject</label><select id="q-sub" name="subject">${opts(SUB_OPTS, sub)}</select></div>
@@ -1294,7 +1294,7 @@ const HOME_FAQ = [
   // hero copy
   home = home.replace(/<span class="line"><span>Academic work,<\/span><\/span>\s*<span class="line"><span>done to a<\/span><\/span>\s*<span class="line"><span><span class="serif">distinction(<svg[\s\S]*?<\/svg>)<\/span> standard\.<\/span><\/span>/,
     '<span class="line"><span>Learn from experts.</span></span>\n        <span class="line"><span>Do your own</span></span>\n        <span class="line"><span><span class="serif">best$1</span> work.</span></span>');
-  home = home.replace(/<p class="lead h-fade">[\s\S]*?<\/p>/, '<p class="lead h-fade">Dissertation mentoring, writing coaching and hands-on training in ' + ALL_TOOLS.length + '+ tools, from SPSS and Python to SolidWorks, with <b>subject specialists in 10+ disciplines</b>. You do the work. We make sure you do it brilliantly.</p>');
+  home = home.replace(/<p class="lead h-fade">[\s\S]*?<\/p>/, '<p class="lead h-fade">1:1 mentoring for assignments, dissertations, final-year projects and PhD research, plus tutoring in <b>10+ subjects</b>, training in ' + ALL_TOOLS.length + '+ software tools and career prep. Real experts, live sessions, and work you can proudly call your own.</p>');
   home = home.replace(/(<div class="hero-ctas h-fade">\s*<a href="#quote" class="btn btn-primary magnetic">)[^<]*/, '$1Book a free consultation ');
   home = home.replace(/<div class="hero-proof h-fade">[\s\S]*?<\/div>\s*<\/div>\s*<div class="hero-visual"/, '<div class="hero-proof h-fade">\n        <div><b>5k<em>+</em></b><span>Students mentored</span></div>\n        <div><b>' + ALL_TOOLS.length + '<em>+</em></b><span>Tools we teach</span></div>\n        <div><b>24<em>/7</em></b><span>WhatsApp support</span></div>\n      </div>\n    </div>\n    <div class="hero-visual"');
   home = home.replace(/<div><b>Written 100% by humans<\/b><span>Zero AI\. Zero recycling\.<\/span><\/div>/, '<div><b>Integrity first</b><span>We teach. You create.</span></div>');
@@ -1408,6 +1408,8 @@ ${COURSES.map(c => `* [${c.name} course](${SITE}/courses/${c.slug}): ${c.modules
 ## Free tools, templates and topic ideas
 
 * [Free student tools](${SITE}/student-tools): CGPA to percentage converter, SGPA to CGPA calculator, UK degree classification calculator, WAM and GPA calculator (Australia), Harvard and APA reference generator, dissertation timeline planner, word count to pages converter
+* [Free topic finder](${SITE}/topic-finder): a mentor sends 3 tailored dissertation, thesis or final-year project topic ideas, free, usually within 24 hours
+* [Free PDF starter kits](${SITE}/free-kits): Dissertation Starter Kit, Final-Year Project Kit with 100 viva questions, Study Abroad SOP and CV Pack
 * [Free Word templates](${SITE}/templates): dissertation template, research proposal template, literature review matrix, ATS-friendly CV template
 * [Dissertation topics and final year project ideas](${SITE}/topics): business, marketing, HRM, finance, nursing, psychology, education, law, computer science, and CSE, ECE, mechanical and civil engineering project ideas
 
@@ -1477,7 +1479,7 @@ if (process.argv.includes('--og')) (async () => {
     const out = await sharp(base).composite([{ input: Buffer.from(svg) }, { input: logo, left: 56, top: 40 }]).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
     wr(`assets/og/${name}.jpg`, out);
   }
-  await card('default', 'Mentoring & tutoring', 'Learn from experts. Do your best work.', 'assets/img/home-library.webp');
+  await card('default', 'Mentoring & tutoring', 'Better grades start with the right mentor.', 'assets/img/home-library.webp');
   await card('services', 'Our services', 'Every kind of academic work, handled by a specialist.', 'assets/img/svc-research-papers.webp');
   await card('subjects', '10+ subjects', 'Specialists for every discipline.', 'assets/img/subj-mathematics.webp');
   await card('about', 'About EducationMent', 'Five years of mentoring, one student at a time.', 'assets/img/about-campus.webp');

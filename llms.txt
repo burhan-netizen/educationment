@@ -40,7 +40,7 @@ Key facts:
 ## Free guides
 
 * [How to Write a Dissertation](https://educationment.com/guides/how-to-write-a-dissertation): What a dissertation is, how it is structured, how long each chapter should be and how to plan the months between your proposal and your submission date
-* [How to Write a Literature Review](https://educationment.com/guides/how-to-write-a-literature-review): A step-by-step method for searching, organising and synthesising sources, with three ways to structure your review and a checklist before you submit
+* [How to Write a Literature Review](https://educationment.com/guides/how-to-write-a-literature-review): A step by step method for searching, organising and synthesising sources, with three ways to structure your review and a checklist before you submit
 * [How to Write a Research Proposal](https://educationment.com/guides/how-to-write-a-research-proposal): The sections every research proposal needs, how long each should be, an example outline you can adapt, and what supervisors and PhD admissions panels look for
 * [Dissertation Methodology](https://educationment.com/guides/dissertation-methodology): Research philosophy, approach, design, data collection, sampling, analysis and ethics, explained in plain English with a structure you can follow
 * [How to Write a Research Paper](https://educationment.com/guides/how-to-write-a-research-paper): From choosing a topic to submitting a journal manuscript: the IMRaD structure, how to write each section, and how to prepare your paper for publication
@@ -53,7 +53,7 @@ Key facts:
 * [Scopus Indexed Journals](https://educationment.com/guides/scopus-indexed-journals): How to verify whether a journal is really indexed in Scopus, how to pick the right journal for your paper, how to avoid predatory and hijacked journals, and what the publication process looks like
 * [SPSS Data Analysis Guide](https://educationment.com/guides/spss-data-analysis): How to set up your data, check assumptions, choose the right statistical test and report results in APA style, with a quick test-selection table for t-tests, ANOVA, chi-square, correlation and regression
 * [Thematic Analysis](https://educationment.com/guides/thematic-analysis): How to analyse interview and focus group data using Braun and Clarke's six phases of thematic analysis, with coding examples and tips for using NVivo
-* [How to Write a Statement of Purpose](https://educationment.com/guides/statement-of-purpose): What admissions committees look for in an SOP, a paragraph-by-paragraph structure, ideal length and the mistakes that make statements forgettable
+* [How to Write a Statement of Purpose](https://educationment.com/guides/statement-of-purpose): What admissions committees look for in an SOP, a paragraph by paragraph structure, ideal length and the mistakes that make statements forgettable
 * [ATS Friendly Resume](https://educationment.com/guides/ats-friendly-resume): How applicant tracking systems read your resume, the formatting rules that keep it readable, how to use keywords from the job description, and the difference between a CV and a resume
 * [Interview Preparation](https://educationment.com/guides/interview-preparation): How to research the role, answer common interview questions with the STAR method, prepare for technical rounds and use mock interviews to improve fast
 * [How to Write Your First University Assignment, Step by Step](https://educationment.com/guides/first-university-assignment): How to read an assignment brief, use the marking criteria, research and reference properly, structure your answer and use feedback, written for first-year bachelor's students and anyone new to studying in the UK, Australia, Canada or the US
@@ -92,6 +92,8 @@ Key facts:
 ## Free tools, templates and topic ideas
 
 * [Free student tools](https://educationment.com/student-tools): CGPA to percentage converter, SGPA to CGPA calculator, UK degree classification calculator, WAM and GPA calculator (Australia), Harvard and APA reference generator, dissertation timeline planner, word count to pages converter
+* [Free topic finder](https://educationment.com/topic-finder): a mentor sends 3 tailored dissertation, thesis or final-year project topic ideas, free, usually within 24 hours
+* [Free PDF starter kits](https://educationment.com/free-kits): Dissertation Starter Kit, Final-Year Project Kit with 100 viva questions, Study Abroad SOP and CV Pack
 * [Free Word templates](https://educationment.com/templates): dissertation template, research proposal template, literature review matrix, ATS-friendly CV template
 * [Dissertation topics and final year project ideas](https://educationment.com/topics): business, marketing, HRM, finance, nursing, psychology, education, law, computer science, and CSE, ECE, mechanical and civil engineering project ideas
 

@@ -157,7 +157,7 @@ module.exports = [
     guides: ['first-university-assignment', 'academic-writing-international-students', 'reflective-essay'],
   },
   {
-    slug: 'reference-generator', icon: 'quote', svc: 'research-writing-coaching', name: 'Harvard and APA reference generator',
+    slug: 'reference-generator', icon: 'quote', mail: { label: 'Email me this reference', source: '#ro, #ri', need: '#ro', what: 'your reference and in-text citation' }, svc: 'research-writing-coaching', name: 'Harvard and APA reference generator',
     title: 'Free Harvard and APA 7 Reference Generator',
     h1: 'Harvard and APA <span class="serif">reference generator.</span>',
     lead: 'Create a reference list entry and in-text citation for a book, journal article or website in Harvard (Cite Them Right) or APA 7th edition. Copy it straight into your document.',
@@ -216,10 +216,10 @@ module.exports = [
     guides: ['harvard-referencing', 'apa-citation-guide', 'annotated-bibliography'],
   },
   {
-    slug: 'dissertation-planner', icon: 'clock', svc: 'dissertation-mentoring', name: 'Dissertation timeline planner',
-    title: 'Dissertation Timeline Planner: Week-by-Week Plan to Your Deadline',
+    slug: 'dissertation-planner', icon: 'clock', mail: { label: 'Email me my plan', source: '#sum, #tool .ptable', need: '#pt tr', what: 'your dated dissertation plan' }, svc: 'dissertation-mentoring', name: 'Dissertation timeline planner',
+    title: 'Dissertation Timeline Planner: Week by Week Plan to Your Deadline',
     h1: 'Dissertation timeline <span class="serif">planner.</span>',
-    lead: 'Enter your start date and submission deadline to get a dated, week-by-week plan for your dissertation, from proposal and ethics to final proofreading. Print it or save it as a PDF.',
+    lead: 'Enter your start date and submission deadline to get a dated, week by week plan for your dissertation, from proposal and ethics to final proofreading. Print it or save it as a PDF.',
     desc: 'Free dissertation planner: enter your start date and deadline to get a dated plan for every stage, from proposal and ethics to proofreading.',
     html: `${row(field('Start date', '<input id="sd" type="date">') + field('Submission deadline', '<input id="dd" type="date">') + field('Does your project need ethics approval?', '<select id="et"><option value="1">Yes, I will collect data from people</option><option value="0">No, secondary data or desk research</option></select>'))}
     <div class="out plan"><span class="ol" id="sum">Your plan</span><table class="ptable"><thead><tr><th>Stage</th><th>From</th><th>To</th></tr></thead><tbody id="pt"></tbody></table><button type="button" class="btn btn-dark" id="pr">Print or save as PDF</button></div>`,

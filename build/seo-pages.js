@@ -93,7 +93,7 @@ ${GROUPS.map(([name, slugs], i) => `<section class="sec"${i % 2 ? ' style="backg
 <section class="sec" style="background:#fff">
   <div class="wrap">
     ${secHead('Also free', 'Tools, templates and topic <span class="serif">ideas.</span>', '')}
-    <div class="chips reveal-group"><a href="student-tools.html">${ic('sigma')}Free student tools</a><a href="templates.html">${ic('doc')}Free Word templates</a><a href="topics.html">${ic('bulb')}Dissertation topics and project ideas</a><a href="student-tools/reference-generator.html">${ic('quote')}Reference generator</a><a href="student-tools/cgpa-to-percentage.html">${ic('chart')}CGPA to percentage</a></div>
+    <div class="chips reveal-group"><a href="student-tools.html">${ic('sigma')}Free student tools</a><a href="free-kits.html">${ic('layers')}Free PDF starter kits</a><a href="topic-finder.html">${ic('bulb')}Free topic finder</a><a href="templates.html">${ic('doc')}Free Word templates</a><a href="topics.html">${ic('bulb')}Dissertation topics and project ideas</a><a href="student-tools/reference-generator.html">${ic('quote')}Reference generator</a><a href="student-tools/cgpa-to-percentage.html">${ic('chart')}CGPA to percentage</a></div>
   </div>
 </section>
 ${cta(R, 'Stuck even with the guide? <span class="serif">Talk to a mentor.</span>', 'contact.html#quote')}`;
@@ -161,7 +161,7 @@ ${cta(R)}`;
   });
   {
     const R = '';
-    const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Tutors']], eyebrow: 'Online tutors', h1: 'Find an online tutor in <span class="serif">your subject.</span>', lead: 'One-to-one online tutoring for university and college students: maths, statistics, sciences, economics, finance, law, nursing, academic English and programming, taught live by specialists.', side: quoteForm('Live Tutoring', 'Mathematics') })}
+    const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Tutors']], eyebrow: 'Online tutors', h1: 'Find an online tutor in <span class="serif">your subject.</span>', lead: 'One to one online tutoring for university and college students: maths, statistics, sciences, economics, finance, law, nursing, academic English and programming, taught live by specialists.', side: quoteForm('Live Tutoring', 'Mathematics') })}
 ${STATS}
 <section class="sec" style="padding-top:40px">
   <div class="wrap">
@@ -238,7 +238,7 @@ ${STATS}
 ${PROCESS}
 ${faq([['Are the courses live or recorded?', 'Every course is live and one to one. There are no pre-recorded videos or fixed batches.'], ['Can I start from zero?', 'Yes. Many students start with no experience at all.'], ['Can I combine a course with my coursework or project?', 'Yes. Most students learn on their own data, code or models.'], ...GENERAL_FAQ.slice(2, 4)])}
 ${cta(R)}`;
-    page('courses.html', R, 'Online Software Courses: Data Science, Python, Power BI, AutoCAD and More | EducationMent', 'Live one-to-one courses in data science, Python, Power BI, machine learning, SQL, Tableau, AutoCAD, SolidWorks, MATLAB, ANSYS, cybersecurity and web development.', { path: '/courses', priority: 0.9,
+    page('courses.html', R, 'Online Software Courses: Data Science, Python, Power BI, AutoCAD and More | EducationMent', 'Live one to one courses in data science, Python, Power BI, machine learning, SQL, Tableau, AutoCAD, SolidWorks, MATLAB, ANSYS, cybersecurity and web development.', { path: '/courses', priority: 0.9,
       ld: [crumbLD([['Home', '/'], ['Courses', '/courses']])] }, 'tools', '#quote', body);
   }
 
@@ -314,7 +314,7 @@ ${cta(R)}`;
   COUNTRIES.forEach(k => (CITIES[k.slug] || []).forEach(([slug, city, tz, unis, note]) => {
     const R = '../../', p = `/locations/${k.slug}/${slug}`, [title, h1, what] = CITY_TITLE[k.slug](city);
     const svcs = [...new Set([...k.popular, 'live-sessions', 'research-proposal-guidance', 'presentation-viva-coaching', 'career-readiness'])].slice(0, 6).map(s => SVC[s]);
-    const lead = `Live, one-to-one ${what} for students at universities in ${city}. Every session is online with a specialist in your subject, scheduled in ${tz}.`;
+    const lead = `Live, one to one ${what} for students at universities in ${city}. Every session is online with a specialist in your subject, scheduled in ${tz}.`;
     const cFaq = [
       [`Do you offer in-person tutoring in ${city}?`, `No. All sessions are live and online, which lets us match you with a specialist in your exact subject rather than whoever is nearby. Sessions are scheduled in ${tz}, including evenings and weekends.`],
       [`Can you help students at ${unis[0]} and other universities in ${city}?`, `Yes. Your mentor works to your own module handbook, marking criteria and referencing style. EducationMent is an independent service and is not affiliated with any university.`],
@@ -371,7 +371,7 @@ ${cta(R)}`;
   /* ---------------- locations hub ---------------- */
   {
     const R = '';
-    const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Locations']], eyebrow: 'Locations', h1: 'Online mentoring wherever <span class="serif">you study.</span>', lead: 'Live, one-to-one tutoring, dissertation mentoring and software training for students in the UK, USA, Australia, Canada, the UAE, New Zealand and India. Find your country and city below.', solo: true, ctas: false })}
+    const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Locations']], eyebrow: 'Locations', h1: 'Online mentoring wherever <span class="serif">you study.</span>', lead: 'Live, one to one tutoring, dissertation mentoring and software training for students in the UK, USA, Australia, Canada, the UAE, New Zealand and India. Find your country and city below.', solo: true, ctas: false })}
 ${COUNTRIES.map((k, i) => `<section class="sec"${i % 2 ? ' style="background:#fff"' : (i === 0 ? ' style="padding-top:70px"' : '')}>
   <div class="wrap">
     ${secHead(`${k.flag} ${esc(k.name)}`, `<a href="locations/${k.slug}.html">${esc(k.title)}</a>`)}
@@ -410,7 +410,7 @@ ${cta(R)}`;
     ALL_INST.push({ k, slug, name, short, cityLabel, citySlug, type });
     const R = '../', p = `/universities/${slug}`, title = instTitle(name);
     const levels = LEVELS[k.slug](type);
-    const lead = `Independent, one-to-one coaching for ${name} students, bachelor's and master's: assignment coaching with feedback on your own drafts, dissertation mentoring, subject tutoring and software training, live online.`;
+    const lead = `Independent, one to one coaching for ${name} students, bachelor's and master's: assignment coaching with feedback on your own drafts, dissertation mentoring, subject tutoring and software training, live online.`;
     const svcs = [...new Set(['research-writing-coaching', 'dissertation-mentoring', ...k.popular, 'live-sessions', 'career-readiness'])].slice(0, 6).map(s => SVC[s]);
     const cityHref = citySlug ? `${R}locations/${k.slug}/${citySlug}.html` : `${R}locations/${k.slug}.html`;
     const peers = (INST[k.slug] || []).filter(o => o[0] !== slug && (o[4] && o[4] === citySlug)).slice(0, 12);
@@ -473,7 +473,7 @@ ${cta(R)}`;
   }));
   {
     const R = '';
-    const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Universities']], eyebrow: 'Universities and colleges', h1: 'Support for students at <span class="serif">your</span> university.', lead: 'Independent, one-to-one assignment coaching, dissertation mentoring, tutoring and software training for bachelor\'s, master\'s, diploma and graduate certificate students at universities and colleges in the UK, Canada, Australia, the USA, the UAE and New Zealand. We are not affiliated with any of the institutions listed.', solo: true, ctas: false })}
+    const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Universities']], eyebrow: 'Universities and colleges', h1: 'Support for students at <span class="serif">your</span> university.', lead: 'Independent, one to one assignment coaching, dissertation mentoring, tutoring and software training for bachelor\'s, master\'s, diploma and graduate certificate students at universities and colleges in the UK, Canada, Australia, the USA, the UAE and New Zealand. We are not affiliated with any of the institutions listed.', solo: true, ctas: false })}
 ${COUNTRIES.filter(k => (INST[k.slug] || []).length).map((k, i) => `<section class="sec"${i % 2 ? ' style="background:#fff"' : (i === 0 ? ' style="padding-top:70px"' : '')}>
   <div class="wrap">
     ${secHead(`${k.flag} ${esc(k.name)}`, `Universities and colleges in <span class="serif">${esc(inK(k))}.</span>`, `<a href="locations/${k.slug}.html" style="color:var(--orange);font-weight:700">Students in ${esc(inK(k))}</a>`)}

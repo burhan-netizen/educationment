@@ -983,3 +983,78 @@ footer{color:rgba(255,255,255,.72)}
 .mega .res-col a.rl svg{width:17px;height:17px;margin:0}
 .mega .res-col a.rl-all{display:inline-flex!important;flex-direction:row;align-items:center;gap:6px;width:auto}
 .mega .res-col a.rl-all svg,.mega .res-col a.rl-all i{width:14px;height:14px;margin:0}
+/* hero flags */
+.avatars.flags{align-items:center}
+.avatars.flags .flag{position:relative;width:32px;height:32px;padding:0;overflow:visible;background:#0B1630;border:0;box-shadow:0 0 0 2px #fff,0 4px 10px -2px rgba(0,0,0,.5);margin-left:-7px;transition:margin .35s var(--ease),transform .35s var(--ease)}
+.avatars.flags .flag:first-child{margin-left:0}
+.avatars.flags .flag svg{width:100%;height:100%;border-radius:50%;display:block}
+.avatars.flags .flag.more{background:var(--orange);font-size:11px;font-weight:800;color:#fff}
+.avatars.flags:hover .flag{margin-left:5px}
+.avatars.flags:hover .flag:first-child{margin-left:0}
+.avatars.flags .flag:hover{transform:translateY(-3px);z-index:2}
+.avatars.flags .flag::after{content:attr(data-name);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);white-space:nowrap;background:#fff;color:#0B1630;font-size:12px;font-weight:700;letter-spacing:0;padding:5px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+.avatars.flags .flag:hover::after{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.avatars.flags .flag{transition:none}}
+.hero h1 .stop{margin-left:-.14em}
+/* lead magnet forms */
+.lead-card{background:#fff;border-radius:26px;padding:32px;box-shadow:0 30px 60px -30px rgba(5,15,39,.3),inset 0 0 0 1px var(--line)}
+.lead-card h2{font-size:26px}
+.lf-sub{color:var(--muted);margin:6px 0 20px}
+.lf-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.lf-grid.one{grid-template-columns:1fr}
+.lf-grid .field{display:flex;flex-direction:column;gap:6px}
+.lf-grid .field.wide{grid-column:1/-1}
+.lf-grid label{font-size:13px;font-weight:700;color:var(--ink)}
+.lf-grid .opt{font-weight:500;color:var(--muted)}
+.lf-grid input:not([type=checkbox]),.lf-grid select,.lf-grid textarea{width:100%;height:48px;border-radius:12px;border:1px solid rgba(14,42,85,.18);padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+.lf-grid textarea{height:auto;padding:12px 14px;resize:vertical}
+.lf-grid input:focus,.lf-grid select:focus,.lf-grid textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(245,124,31,.18)}
+.lf-grid .invalid{border-color:#D93025!important}
+.lf-grid .f-err{color:#D93025;font-size:12.5px;font-weight:600}
+.lf-grid .chk{display:flex;align-items:flex-start;gap:10px;font-weight:500;font-size:13.5px;color:var(--muted);line-height:1.45}
+.lf-grid .chk input{-webkit-appearance:checkbox;appearance:auto;width:18px;height:18px;margin-top:1px;flex:none;accent-color:var(--orange)}
+.lf-grid .btn{justify-self:start;align-self:flex-start}
+.lead-err{color:#D93025;font-size:14px;font-weight:600;margin-top:8px}
+.lead-err a{color:inherit;text-decoration:underline}
+.lf-small{font-size:12px;color:var(--muted);margin-top:10px}
+.lf-small a{color:var(--orange);font-weight:600}
+.lead-done{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:8px 0}
+.lead-done[hidden],.result-mail[hidden],.lead-form[hidden],.lf-grid[hidden]{display:none!important}
+.lead-done h3{font-size:22px}
+.lead-done p{color:var(--muted)}
+.lf-wrap{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:start}
+.lf-side{position:sticky;top:110px;display:flex;flex-direction:column;gap:18px}
+.lf-side h3{font-size:20px}
+.lf-steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:14px}
+.lf-steps li{counter-increment:s;position:relative;padding-left:46px;display:flex;flex-direction:column;gap:2px}
+.lf-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.lf-steps span{color:var(--muted);font-size:14.5px}
+.lf-note{display:flex;gap:12px;padding:16px 18px;border-radius:16px;background:var(--orange-soft);font-size:14px;color:var(--ink)}
+.lf-note svg{width:20px;height:20px;flex:none;color:var(--orange)}
+.lf-more{display:flex;flex-direction:column;gap:8px;padding:18px 20px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.lf-more a{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);font-size:14.5px}
+.lf-more a:hover{color:var(--orange)}
+.lf-more svg{width:18px;height:18px;color:var(--orange)}
+.result-mail{max-width:980px;margin:26px auto 0}
+.rm-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.rm-head h3{font-size:20px}
+.rm-head p{color:var(--muted);font-size:14.5px;margin-top:4px}
+.kit-list{display:grid;gap:16px}
+.kit{display:flex;gap:18px;padding:24px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.kit .ic{width:52px;height:52px;flex:none;border-radius:14px;background:var(--orange-soft);display:grid;place-items:center;color:var(--orange)}
+.kit .ic svg{width:24px;height:24px}
+.kit .idx{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kit h3{font-size:19px;margin:4px 0 8px}
+.kit ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px;display:grid;gap:3px}
+.lead-dark .lf-grid label{color:#fff}
+.lead-dark .lf-grid .opt,.lead-dark .lf-grid .chk{color:rgba(255,255,255,.75)}
+.lead-dark .lf-grid input:not([type=checkbox]),.lead-dark .lf-grid select{border:0}
+.lead-dark .lf-grid .f-err,.lead-dark .lead-err{color:#ffb27a}
+.lead-dark .lf-small{color:rgba(255,255,255,.6)}
+.lead-dark .lf-small a{color:#fff}
+.finder-cta{display:flex;align-items:center;gap:20px;padding:24px 28px;border-radius:22px;background:var(--ink);color:#fff;margin-top:36px}
+.finder-cta h3{color:#fff;font-size:20px}
+.finder-cta p{color:rgba(255,255,255,.75);font-size:14.5px;margin-top:4px}
+.finder-cta>div{flex:1}
+@media (max-width:900px){.lf-wrap{grid-template-columns:1fr}.lf-side{position:static}.finder-cta{flex-direction:column;align-items:flex-start}}
+@media (max-width:640px){.lead-card{padding:22px 18px;border-radius:20px}.lf-grid{grid-template-columns:1fr}.kit{padding:18px}}

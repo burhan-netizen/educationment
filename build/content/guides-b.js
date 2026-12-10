@@ -112,7 +112,7 @@ module.exports = [
     slug: 'statement-of-purpose', icon: 'pen', svc: 'career-readiness', read: 7,
     title: 'How to Write a Statement of Purpose (SOP) for Master\'s and PhD Applications',
     h1: 'How to write a statement of purpose <span class="serif">that stands out.</span>',
-    lead: 'What admissions committees look for in an SOP, a paragraph-by-paragraph structure, ideal length and the mistakes that make statements forgettable.',
+    lead: 'What admissions committees look for in an SOP, a paragraph by paragraph structure, ideal length and the mistakes that make statements forgettable.',
     takeaways: ['An SOP explains your academic journey, your goals and why this programme fits them.', 'Be specific: name projects, skills, modules and faculty.', 'Most SOPs are 800 to 1,000 words unless the university says otherwise.', 'Write it yourself; admissions teams can spot generic or ghostwritten statements.'],
     sections: [
       ['What is a statement of purpose?', `<p>A statement of purpose (SOP) is an essay submitted with applications to Master\'s and PhD programmes, especially in the US, UK, Canada, Australia and Europe. It tells the admissions committee who you are academically, what you want to study and why their programme is the right next step.</p>`],
