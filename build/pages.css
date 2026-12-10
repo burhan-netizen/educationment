@@ -659,3 +659,5 @@ p .more-link{display:flex;width:max-content;max-width:100%;margin:14px 0 0}
 .f-grid a.f-hi::after{content:"\2192";transition:transform .3s}
 .f-grid a.f-hi:hover{color:#fff}
 .f-grid a.f-hi:hover::after{transform:translateX(3px)}
+/* India services as a section inside the Services menu */
+.mega-india-sec{margin-top:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.09)}

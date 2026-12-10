@@ -474,7 +474,7 @@ ${m.home ? LOADER_FLAG + '\n' : ''}${ld.map(o => `<script type="application/ld+j
 function header(R, active, quoteHref) {
   const mi = (href, icon, b, small) => `<a class="mi" href="${href}"><span class="mic">${ic(icon)}</span><span><b>${esc(b)}</b><small>${esc(small)}</small></span></a>`;
   const megaSvc = MAIN_SVC.map(s => mi(`${R}services/${s.slug}.html`, s.icon, s.menu, s.short)).join('');
-  const megaIndia = INDIA_SVC.map(s => mi(`${R}services/${s.slug}.html`, s.icon, s.menu, s.short)).join('') + mi(`${R}tools.html`, 'monitor', 'Software & Tools Training', `${ALL_TOOLS.length} tools, from Python to SolidWorks.`) + mi(`${R}courses.html`, 'chart', 'Software Courses', 'Data science, Python, Power BI, AutoCAD and more.');
+  const megaIndia = INDIA_SVC.map(s => mi(`${R}services/${s.slug}.html`, s.icon, s.menu, s.short)).join('');
   const rl = (href, icon, t) => `<a class="rl" href="${href}">${ic(icon)}<span>${esc(t)}</span></a>`;
   const resCol = (h, links, all) => `<div class="res-col"><span class="mega-label">${h}</span>${links.join('')}${all ? `<a class="rl-all" href="${all[0]}">${all[1]} ${ARR}</a>` : ''}</div>`;
   const GM = Object.fromEntries(GUIDES.map(g => [g.slug, g]));
@@ -495,11 +495,10 @@ function header(R, active, quoteHref) {
   <div class="wrap">
     <a href="${R}index.html" class="logo" aria-label="EducationMent home"><img src="${R}assets/educationment-logo-horizontal-reversed.svg" alt="EducationMent"></a>
     <nav aria-label="Main"><ul>
-      <li class="has-mega"><a href="${R}services.html"${on('services')}>Services${CARET}</a>
+      <li class="has-mega"><a href="${R}services.html"${active === 'services' || active === 'india' ? ' class="on"' : ''}>Services${CARET}</a>
         <div class="mega"><div class="mega-in"><div class="mega-grid">${megaSvc}</div>
+          <div class="mega-india-sec"><span class="mega-label">For students at Indian universities</span><div class="mega-grid">${megaIndia}</div></div>
           <div class="mega-foot"><span>Not sure where to start?</span><div><a href="${R}contact.html#quote">Free consultation ${ARR}</a><a href="${R}services.html">All services ${ARR}</a></div></div></div></div></li>
-      <li class="has-mega mega-india"><a href="${R}services.html#india"${on('india')}>India${CARET}</a>
-        <div class="mega"><div class="mega-in"><span class="mega-label">For students at Indian universities</span><div class="mega-grid">${megaIndia}</div></div></div></li>
       <li><a href="${R}tools.html"${on('tools')}>Software</a></li>
 
       <li class="has-mega mega-sub"><a href="${R}subjects.html"${on('subjects')}>Subjects${CARET}</a>
