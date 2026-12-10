@@ -4,6 +4,21 @@
   "headers": [
     {
       "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
       "headers": [
         {
           "key": "X-Content-Type-Options",
@@ -56,6 +71,11 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/favicon.ico",
+      "destination": "/assets/icons/favicon-32.png",
+      "permanent": true
+    },
     {
       "source": "/services/thesis-dissertation-writing",
       "destination": "/services/dissertation-mentoring",

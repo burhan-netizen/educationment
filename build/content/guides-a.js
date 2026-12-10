@@ -174,7 +174,7 @@ module.exports = [
   },
   {
     slug: 'reflective-essay', icon: 'edit', svc: 'research-writing-coaching', read: 7,
-    title: 'How to Write a Reflective Essay (Gibbs Reflective Cycle with Example)',
+    title: 'How to Write a Reflective Essay (Gibbs Cycle, with Example)',
     h1: 'How to write a <span class="serif">reflective</span> essay.',
     lead: 'How reflective writing works, the Gibbs, Driscoll and Kolb models, a structure you can follow and an example paragraph. Widely used in nursing, education, business and medicine.',
     takeaways: ['Reflective writing analyses an experience and what you learned from it.', 'Use a recognised model such as Gibbs\' reflective cycle to structure it.', 'First person is expected, but you still need evidence and references.', 'End with a concrete action plan.'],

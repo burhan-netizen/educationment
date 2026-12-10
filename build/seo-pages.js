@@ -292,7 +292,7 @@ ${cta(R)}`;
     canada: c => [`Online Tutors and Research Coaching in ${c}`, `Online tutors and research coaching in <span class="serif">${c}.</span>`, 'subject tutoring, writing coaching, statistics and programming help, and thesis support'],
     uae: c => [`Tutors, Dissertation Mentoring and Software Training in ${c}`, `Tutoring, dissertation mentoring and software training in <span class="serif">${c}.</span>`, 'dissertation mentoring, subject tutoring and training in Power BI, AutoCAD, MATLAB and more'],
     'new-zealand': c => [`Online Tutors and Assignment Coaching in ${c}`, `Online tutors and assignment coaching in <span class="serif">${c}.</span>`, 'subject tutoring, assignment coaching, data analysis training and thesis support'],
-    india: c => [`Final Year Project Guidance, PhD Support and Software Training in ${c}`, `Project guidance, PhD support and software training in <span class="serif">${c}.</span>`, 'final year project guidance, PhD and publication support, and training in Python, Power BI, AutoCAD and more'],
+    india: c => [`Final Year Projects, PhD Help & Software Training in ${c}`, `Project guidance, PhD support and software training in <span class="serif">${c}.</span>`, 'final year project guidance, PhD and publication support, and training in Python, Power BI, AutoCAD and more'],
   };
   const SVC_CITY = { 'dissertation-mentoring': 'Dissertation help', 'research-writing-coaching': 'Assignment and essay coaching', 'research-proposal-guidance': 'Research proposal help',
     'data-analysis-training': 'SPSS and statistics help', 'programming-tutoring': 'Programming tutoring', 'engineering-software-training': 'AutoCAD and engineering software training',
@@ -358,7 +358,7 @@ ${faq(cFaq)}
   </div>
 </section>
 ${cta(R)}`;
-    page(`locations/${k.slug}/${slug}.html`, R, `${title} | EducationMent`, lead, { path: p, priority: 0.6,
+    page(`locations/${k.slug}/${slug}.html`, R, `${title} | EducationMent`, `${title}. 1:1 online sessions for ${unis[0]} and other ${city} students.`, { path: p, priority: 0.6,
       ld: [{ ...serviceLD(title, lead, p), areaServed: { '@type': 'City', name: city, containedInPlace: { '@type': 'Country', name: k.name } } },
         crumbLD([['Home', '/'], ['Locations', '/locations'], [k.name, `/locations/${k.slug}`], [city, p]]), faqLD(cFaq)] }, '', '#quote', body);
   }));
@@ -391,7 +391,7 @@ ${cta(R)}`;
   };
   const REF = { uk: 'Harvard on most courses (often Cite Them Right), with OSCOLA for law and APA in psychology and some health courses.', canada: 'APA 7 on most college and business courses, with MLA or IEEE in some programmes.', australia: 'Harvard or APA 7 depending on the faculty, with AGLC for law and IEEE in engineering.', usa: 'APA, MLA, Chicago or IEEE depending on your field.', uae: 'The style set by your parent university, most often Harvard or APA.', 'new-zealand': 'APA 7 on most courses, with other styles in some departments.' };
   const TYPE_LABEL = { uni: 'University', campus: 'City campus', college: 'College', private: 'Private institution', branch: 'Branch campus' };
-  const instTitle = (n) => `${n}: Assignment Help, Dissertation Coaching and Tutors`;
+  const instTitle = (n) => `${n} Assignment Help & Dissertation Coaching`;
   const instCard = (R, s, short) => `<a class="svc tilt" href="${R}services/${s.slug}.html">
         <span class="idx">1:1</span>
         <span class="ic">${ic(s.icon)}</span>
@@ -461,7 +461,7 @@ ${faq(iFaq)}
   </div>
 </section>
 ${cta(R)}`;
-    page(`universities/${slug}.html`, R, `${title} | EducationMent`, `Independent 1:1 coaching for ${name} students: assignment coaching on your own drafts, dissertation mentoring, tutoring and software training. Not affiliated with ${short}.`, { path: p, priority: 0.55,
+    page(`universities/${slug}.html`, R, `${title} | EducationMent`, `1:1 coaching for ${name} students: assignment feedback, dissertation mentoring and tutors. Independent, not affiliated with ${short}.`, { path: p, priority: 0.55,
       ld: [{ ...serviceLD(title, lead, p), audience: { '@type': 'EducationalAudience', educationalRole: 'student', audienceType: `Students at ${name}` } },
         crumbLD([['Home', '/'], ['Universities', '/universities'], [short, p]]), faqLD(iFaq)] }, '', '#quote', body);
   }));

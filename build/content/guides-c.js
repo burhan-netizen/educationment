@@ -2,7 +2,7 @@
 module.exports = [
   {
     slug: 'first-university-assignment', icon: 'edit', svc: 'research-writing-coaching', read: 8,
-    title: 'How to Write Your First University Assignment: A Step-by-Step Guide',
+    title: 'How to Write Your First University Assignment, Step by Step',
     h1: 'Your first university assignment, <span class="serif">step by step.</span>',
     lead: 'How to read an assignment brief, use the marking criteria, research and reference properly, structure your answer and use feedback, written for first-year bachelor\'s students and anyone new to studying in the UK, Australia, Canada or the US.',
     takeaways: ['Read the brief and marking criteria before you read anything else.', 'Answer the exact question; description alone earns few marks.', 'Reference every idea you take from a source, in your course\'s style.', 'Start early and use feedback from each assignment on the next one.'],
@@ -46,7 +46,7 @@ module.exports = [
   },
   {
     slug: 'academic-writing-international-students', icon: 'globe', svc: 'research-writing-coaching', read: 7,
-    title: 'Academic Writing for International Students: What Changes When You Study Abroad',
+    title: 'Academic Writing for International Students: A Practical Guide',
     h1: 'Academic writing for <span class="serif">international</span> students.',
     lead: 'What universities in the UK, Australia, Canada, the US and the UAE expect from your writing, and how it may differ from what you learned at home: critical thinking, your own voice, referencing, plagiarism rules and AI policies.',
     takeaways: ['Markers reward your own argument and critical analysis, not memorised content.', 'Every idea from a source needs a citation, even when paraphrased.', 'Clear, simple English scores better than complicated vocabulary.', 'Read your university\'s policy on AI tools before using them.'],

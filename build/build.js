@@ -375,7 +375,7 @@ const esc = s => s.replace(/&(?!amp;|lt;|gt;|quot;|#)/g, '&amp;');
 const opts = (list, sel) => list.map(o => `<option${o === sel ? ' selected' : ''}>${esc(o)}</option>`).join('');
 
 /* ======================= SEO: site address, structured data ======================= */
-const SITE = 'https://educationment.vercel.app';
+const SITE = 'https://educationment.com';
 const AREAS = ['United Kingdom', 'United States', 'Australia', 'United Arab Emirates', 'New Zealand', 'Canada', 'Europe', 'India'];
 const strip = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const attr = s => strip(s).replace(/"/g, '&quot;');
@@ -383,7 +383,8 @@ const ORG_LD = {
   '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#org',
   name: 'EducationMent', url: SITE + '/', logo: SITE + '/assets/icons/icon-512.png', image: SITE + '/assets/og/default.jpg',
   description: 'Academic mentoring, tutoring and software training for university students: dissertation mentoring, research and writing coaching, data analysis, programming and engineering software, plus final-year project and PhD publication guidance in India.',
-  email: EMAIL, telephone: '+' + WA_NUM,
+  email: EMAIL, telephone: '+' + WA_NUM, legalName: 'EducationMent',
+  address: { '@type': 'PostalAddress', addressLocality: 'Surat', addressRegion: 'Gujarat', addressCountry: 'IN' },
   areaServed: AREAS.map(n => ({ '@type': 'Place', name: n })),
   contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer support', telephone: '+' + WA_NUM, email: EMAIL, availableLanguage: ['English'],
     hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' } }],
@@ -398,7 +399,36 @@ const SITEMAP = []; // [path, priority] collected as pages are built
 // first visit of a session only: show the homepage preloader (fails safe after 4 seconds)
 const LOADER_FLAG = `<script>(function(){var d=document.documentElement;try{if(!sessionStorage.getItem('em-intro'))d.classList.add('show-loader')}catch(e){d.classList.add('show-loader')}setTimeout(function(){d.classList.remove('show-loader')},4000)})();</script>`;
 
+// keep titles and descriptions within what Google shows in results
+function fitTitle(t) {
+  if (t.length <= 60) return t;
+  t = t.replace(/ \| EducationMent$/, '');
+  if (t.length > 65) t = t.replace(/ and /g, ' & ');
+  while (t.length > 65) {
+    const m = t.match(/^(.*?)(, | & )([^,&]+)( in .+)?$/);
+    if (!m || m[1].length < 20) break;
+    t = m[1] + (m[4] || '');
+  }
+  return t;
+}
+function fitDesc(d) {
+  if (d.length <= 160) return d;
+  let out = '';
+  for (const s of d.split(/(?<=[.!?])\s+/)) { if ((out + ' ' + s).trim().length > 160) break; out = (out + ' ' + s).trim(); }
+  if (out.length >= 90) return out;
+  return d.slice(0, 157).replace(/[\s,;:]+\S*$/, '') + '…';
+}
+// width/height on every image so the layout does not jump while loading
+const IMG_DIM = { 'educationment-logo-horizontal-reversed.svg': [998, 263], 'educationment-logo-horizontal.svg': [998, 263], 'educationment-icon-reversed.svg': [512, 512], 'educationment-icon.svg': [512, 512] };
+for (const f of fs.readdirSync(path.join(ROOT, 'assets/img')).filter(f => f.endsWith('.webp'))) {
+  const b = fs.readFileSync(path.join(ROOT, 'assets/img', f)), t = b.toString('ascii', 12, 16);
+  if (t === 'VP8X') IMG_DIM[f] = [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  else if (t === 'VP8 ') IMG_DIM[f] = [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  else { const v = b.readUInt32LE(21); IMG_DIM[f] = [(v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1]; }
+}
+const sizeImages = html => html.replace(/<img\b(?![^>]*\bwidth=)([^>]*?)src="([^"]+)"([^>]*)>/g, (all, a, src, c) => { const d = IMG_DIM[src.split('/').pop()]; return d ? `<img${a}src="${src}" width="${d[0]}" height="${d[1]}"${c}>` : all; });
 function head(R, title, desc, m = {}) {
+  title = fitTitle(title); desc = fitDesc(desc);
   const p = m.path || '/', url = SITE + p, ogName = m.og && fs.existsSync(path.join(ROOT, 'assets/og', m.og + '.jpg')) ? m.og : 'default', og = `${SITE}/assets/og/${ogName}.jpg`;
   if (!m.noindex) SITEMAP.push([p, m.priority || 0.7]);
   const ld = [ORG_LD, ...(m.ld || [])];
@@ -497,7 +527,7 @@ function footer(R) {
       </div>
       <div><h4>Services</h4><ul>${SERVICES.map(s => `<li><a href="${R}services/${s.slug}.html">${esc(s.menu)}</a></li>`).join('')}</ul></div>
       <div><h4>Subjects</h4><ul>${SUBJECTS.map(s => `<li><a href="${R}subjects/${s.slug}.html">${esc(s.name === 'International Business Management' ? 'International Business' : s.name)}</a></li>`).join('')}</ul></div>
-      <div><h4>Company</h4><ul><li><a href="${R}about.html">About us</a></li><li><a href="${R}tools.html">Tools we teach</a></li><li><a href="${R}courses.html">Software courses</a></li><li><a href="${R}tutors.html">Find a tutor</a></li><li><a href="${R}guides.html">Free study guides</a></li><li><a href="${R}universities.html">Universities we support</a></li><li><a href="${R}partners.html">Partner with us</a></li><li><a href="${R}become-a-mentor.html">Become a mentor</a></li><li><a href="${R}index.html#process">How it works</a></li><li><a href="${R}index.html#why">Why us</a></li><li><a href="${R}contact.html">Contact</a></li><li><a href="${R}privacy.html">Privacy policy</a></li><li><a href="${R}terms.html">Terms of service</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="${R}about.html">About us</a></li><li><a href="${R}tools.html">Tools we teach</a></li><li><a href="${R}courses.html">Software courses</a></li><li><a href="${R}tutors.html">Find a tutor</a></li><li><a href="${R}guides.html">Free study guides</a></li><li><a href="${R}universities.html">Universities we support</a></li><li><a href="${R}partners.html">Partner with us</a></li><li><a href="${R}become-a-mentor.html">Become a mentor</a></li><li><a href="${R}index.html#process">How it works</a></li><li><a href="${R}index.html#why">Why us</a></li><li><a href="${R}contact.html">Contact</a></li><li><a href="${R}privacy.html">Privacy policy</a></li><li><a href="${R}terms.html">Terms and conditions</a></li><li><a href="${R}academic-integrity.html">Academic integrity</a></li><li><a href="${R}refund-policy.html">Refund policy</a></li></ul></div>
       <div class="f-contact"><h4>Talk to us</h4>
         <a href="#">${WA}WhatsApp: add number</a>
         <a href="#">${ic('mail', 2)}Email: add address</a>
@@ -1114,7 +1144,7 @@ ${STATS}
   </div>
 </section>
 ${cta(R, 'Join thousands of students who <span class="serif">aim higher.</span>', 'contact.html#quote')}`;
-  pages.push(['about.html', head(R, 'About Us | EducationMent', 'Five years and 5,000+ students mentored across eight regions. Meet the team of subject specialists behind EducationMent.', { path: '/about', og: 'about', priority: 0.7, ld: [crumbLD([['Home', '/'], ['About', '/about']])] }) + header(R, 'about', 'contact.html#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R, true)]);
+  pages.push(['about.html', head(R, 'About EducationMent: Academic Mentors and Tutors', 'Five years and 5,000+ students mentored across eight regions. Meet the team of subject specialists behind EducationMent.', { path: '/about', og: 'about', priority: 0.7, ld: [crumbLD([['Home', '/'], ['About', '/about']])] }) + header(R, 'about', 'contact.html#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R, true)]);
 }
 
 // contact
@@ -1158,44 +1188,26 @@ ${cta(R, 'Join thousands of students who <span class="serif">aim higher.</span>'
   </div>
 </section>
 ${faq(GENERAL_FAQ)}`;
-  pages.push(['contact.html', head(R, 'Contact Us | EducationMent', 'Book a free consultation or talk to a mentor on WhatsApp, 24/7.', { path: '/contact', og: 'contact', priority: 0.8, ld: [crumbLD([['Home', '/'], ['Contact', '/contact']]), faqLD(GENERAL_FAQ)] }) + header(R, 'contact', '#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
+  pages.push(['contact.html', head(R, 'Contact Us | EducationMent', 'Book a free consultation with EducationMent, or talk to a mentor on WhatsApp 24/7, about tutoring, dissertation mentoring or software training.', { path: '/contact', og: 'contact', priority: 0.8, ld: [crumbLD([['Home', '/'], ['Contact', '/contact']]), faqLD(GENERAL_FAQ)] }) + header(R, 'contact', '#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
 }
 
 // legal drafts
+const LEGAL_UPDATED = require('./content/legal.js').UPDATED;
 function legal(file, title, intro, sections) {
   const R = '';
   const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], [title]], eyebrow: 'Legal', h1: title, lead: intro, solo: true, ctas: false })}
 <section class="sec legal-sec" style="padding-top:80px">
   <div class="wrap legal">
-    <div class="draft">${ic('shield', 2).replace('<svg', '<svg width="22" height="22" style="flex:none;color:var(--orange)"')}<span><b>Draft for review.</b> This page is a starting template. Please have it reviewed and completed by a qualified lawyer for each country you operate in before the site goes live.</span></div>
-    <p class="updated">Last updated: [date]</p>
-    ${sections.map(([h, ps]) => `<h2>${h}</h2>${ps.map(p => Array.isArray(p) ? `<ul>${p.map(li => `<li>${li}</li>`).join('')}</ul>` : `<p>${p}</p>`).join('')}`).join('\n    ')}
+    <p class="updated">Last updated: ${LEGAL_UPDATED}</p>
+    <nav class="legal-toc" aria-label="On this page"><b>On this page</b><ol>${sections.map(([h], i) => `<li><a href="#s${i + 1}">${h.replace(/^\d+\.\s*/, '')}</a></li>`).join('')}</ol></nav>
+    ${sections.map(([h, ps], i) => `<h2 id="s${i + 1}">${h}</h2>${ps.map(p => Array.isArray(p) ? `<ul>${p.map(li => `<li>${li}</li>`).join('')}</ul>` : `<p>${p}</p>`).join('')}`).join('\n    ')}
   </div>
 </section>`;
   const p = '/' + file.replace('.html', '');
-  pages.push([file, head(R, `${title} | EducationMent`, intro, { path: p, priority: 0.3, ld: [crumbLD([['Home', '/'], [title, p]])] }) + header(R, '', 'contact.html#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
+  pages.push([file, head(R, `${title} | EducationMent`, intro, { path: p, priority: 0.3, ld: [crumbLD([['Home', '/'], [title, p]]), { '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: SITE + p, dateModified: '2026-12-10', publisher: { '@id': SITE + '/#org' } }] }) + header(R, '', 'contact.html#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
 }
-legal('privacy.html', 'Privacy Policy', 'How EducationMent collects, uses and protects your personal information.', [
-  ['Who we are', ['EducationMent ("we", "us") provides tutoring, mentoring and software training to university students. For questions about this policy, contact us at [email address].']],
-  ['Information we collect', ['We collect only what we need to run your sessions and support you:', ['Contact details such as your name, email address and WhatsApp number', 'Course details such as your subject, goals, files you share for feedback and your timeline', 'Payment confirmation details processed by our payment provider', 'Basic website usage data collected through cookies']]],
-  ['How we use your information', ['We use your information to match you with a mentor, schedule sessions, communicate with you, process payments and improve our service. We never sell your information.']],
-  ['Confidentiality', ['Your identity, files and conversations are kept strictly confidential. Your mentor sees only what they need to support you.']],
-  ['How long we keep it', ['We keep session information only as long as needed to provide the service and meet legal obligations, then delete it securely.']],
-  ['Your rights', ['Depending on where you live, you may have the right to access, correct or delete your personal data, and to object to or restrict how we use it. To make a request, contact us at [email address].']],
-  ['Cookies', ['We use essential cookies to run the website and optional analytics cookies to understand how it is used. You can control cookies through your browser settings.']],
-  ['Changes to this policy', ['We may update this policy from time to time. The latest version will always be available on this page.']],
-]);
-legal('terms.html', 'Terms of Service', 'The terms that apply when you use EducationMent and our services.', [
-  ['Our services', ['EducationMent provides tutoring, mentoring, feedback on your own drafts, software training and live sessions. We do not write assignments, theses, papers or code for students to submit as their own.']],
-  ['Academic integrity', ['You remain the author of all work you submit. You agree to use our guidance in line with the academic integrity policies of your institution, and to tell us if your course places limits on outside help so we can respect them. We will decline any request to produce work for submission.']],
-  ['Bookings and pricing', ['Prices are based on the service, subject, level and number of sessions you choose, and are confirmed before anything starts. Your first consultation is free.']],
-  ['Payment', ['Payment terms and accepted methods will be confirmed when you book. [Add your payment terms.]']],
-  ['Rescheduling and cancellations', ['Sessions can be rescheduled with at least [number] hours\' notice. [Add your full rescheduling and cancellation conditions.]']],
-  ['Refunds', ['[Add your refund policy, including when refunds apply and how to request one.]']],
-  ['Confidentiality', ['We keep your personal details and files strictly confidential, as described in our Privacy Policy.']],
-  ['Limitation of liability', ['[Add your limitation of liability clause, reviewed by a lawyer.]']],
-  ['Contact', ['For any questions about these terms, contact us at [email address] or on WhatsApp at [number].']],
-]);
+const LEGAL = require('./content/legal.js');
+LEGAL.PAGES.forEach(L => legal(L.file, L.title, L.intro, L.sections));
 
 /* ======================= homepage: one time split + shared header/footer ======================= */
 let home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -1314,7 +1326,7 @@ bodyRest = bodyRest.slice(0, bodyRest.indexOf('<script src=')).trimEnd() + '\n' 
 home = head('', 'EducationMent | Academic Mentoring, Tutoring & Software Training',
   `Dissertation mentoring, writing coaching and hands-on training in ${ALL_TOOLS.length}+ tools, from SPSS and Python to SolidWorks, with subject specialists. Final-year project and PhD publication guidance for Indian universities.`,
   { path: '/', og: 'default', priority: 1.0, home: true, ld: [WEBSITE_LD, faqLD(homeFaq)] }) + bodyRest.replace(/^\n+/, '');
-fs.writeFileSync(path.join(ROOT, 'index.html'), finalize(home));
+fs.writeFileSync(path.join(ROOT, 'index.html'), sizeImages(finalize(home)));
 
 /* ======================= 404 page (served by Vercel for any unknown address) ======================= */
 {
@@ -1332,12 +1344,12 @@ fs.writeFileSync(path.join(ROOT, 'index.html'), finalize(home));
     <div class="chips reveal-group">${SUBJECTS.map(s => `<a href="/subjects/${s.slug}.html">${ic(s.icon)}${esc(s.name)}</a>`).join('')}</div>
   </div>
 </section>`;
-  pages.push(['404.html', head(R, 'Page not found | EducationMent', 'The page you were looking for does not exist or has moved.', { path: '/404', noindex: true }) + header(R, '', '/contact.html#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
+  pages.push(['404.html', head(R, 'Page not found | EducationMent', 'The page you were looking for does not exist or has moved. Find EducationMent services, subjects, guides and contact details here.', { path: '/404', noindex: true }) + header(R, '', '/contact.html#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
 }
 
 require('./seo-pages.js')({ pages, head, header, footer, scripts, pageHero, quoteForm, faq, cta, ic, esc, ARR, WA, STATS, PROCESS, SERVICES, SUBJECTS,
   GENERAL_FAQ, crumbLD, faqLD, serviceLD, svcCard, toolTile, TOOLS_OPT, SITE, GUIDES, TUTORS, COURSES, COUNTRIES, guideCard, shortTitle, opts });
-pages.forEach(([f, html]) => W(f, html));
+pages.forEach(([f, html]) => W(f, sizeImages(html)));
 console.log('wrote', pages.length, 'pages');
 
 /* ======================= sitemap, robots, llms.txt, web manifest ======================= */
@@ -1399,7 +1411,9 @@ ${COUNTRIES.map(k => `* [${k.name}](${SITE}/locations/${k.slug}): ${k.title}`).j
 * [Partner with us](${SITE}/partners): partnerships for education consultants, international student offices, support centres and colleges
 * [Contact](${SITE}/contact): book a free consultation or message the team
 * [Privacy policy](${SITE}/privacy)
-* [Terms of service](${SITE}/terms)
+* [Terms and conditions](${SITE}/terms)
+* [Academic integrity policy](${SITE}/academic-integrity): what mentors will and will not do; EducationMent never writes work for submission or sits exams
+* [Refund and cancellation policy](${SITE}/refund-policy)
 
 ## Contact
 
