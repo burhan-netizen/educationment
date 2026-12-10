@@ -28,7 +28,7 @@ const hidden = el => onScreen.get(el)===false;
   let pop=null, active=null, view=null;
   inputs.forEach(inp=>{
     inp.type='text'; inp.readOnly=true; inp.classList.add('dp-input');
-    inp.placeholder='Select your deadline'; inp.setAttribute('inputmode','none'); inp.autocomplete='off';
+    inp.placeholder='Choose a start date'; inp.setAttribute('inputmode','none'); inp.autocomplete='off';
     inp.setAttribute('aria-haspopup','dialog');
     inp.addEventListener('click',()=>open(inp));
     inp.addEventListener('keydown',e=>{ if(['Enter',' ','ArrowDown'].includes(e.key)){ e.preventDefault(); open(inp); } });
@@ -39,7 +39,7 @@ const hidden = el => onScreen.get(el)===false;
     const sel=inp.dataset.iso ? new Date(inp.dataset.iso+'T00:00') : today();
     view=new Date(sel.getFullYear(), sel.getMonth(), 1);
     if(!pop){
-      pop=document.createElement('div'); pop.className='dp'; pop.setAttribute('role','dialog'); pop.setAttribute('aria-label','Choose your deadline');
+      pop=document.createElement('div'); pop.className='dp'; pop.setAttribute('role','dialog'); pop.setAttribute('aria-label','Choose a start date');
       document.body.append(pop); pop.addEventListener('click',onClick);
     }
     render(); pop.classList.add('show'); place();
@@ -104,7 +104,7 @@ function validate(f){
       : /@/.test(v) ? (EMAIL_RE.test(v) ? '' : 'That email address looks incomplete.')
       : (/^[+()\d\s.]+$/.test(v) && digits.length>=8 && digits.length<=15) ? '' : 'Enter a WhatsApp number with country code, or an email.');
   }
-  if(date) chk(date, date.dataset.iso ? '' : 'Choose your deadline.');
+  if(date) chk(date, date.dataset.iso ? '' : 'Choose when you would like to start.');
   if(words && words.value) chk(words, (+words.value<1 || +words.value>200000) ? 'Enter a word count between 1 and 200,000.' : '');
   if(bad.length) bad[0].focus();
   return !bad.length;
@@ -130,7 +130,7 @@ function sendModal(lines, mode='choose'){
   if(!m){
     document.body.insertAdjacentHTML('beforeend',`<div class="send-modal" id="sendModal" role="dialog" aria-modal="true" aria-labelledby="smTitle">
       <div class="sm-card"><button class="sm-x" aria-label="Close">×</button>
-        <span class="eyebrow">Almost there</span><h3 id="smTitle">How would you like to send your brief?</h3>
+        <span class="eyebrow">Almost there</span><h3 id="smTitle">How would you like to send your request?</h3>
         <p>Your details are ready. Choose WhatsApp for the fastest reply, or email if you prefer.</p>
         <pre class="sm-sum"></pre>
         <div class="sm-btns"><a class="btn btn-primary sm-wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Send on WhatsApp</a><a class="btn btn-dark sm-mail"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>Send by email</a></div>
@@ -142,11 +142,11 @@ function sendModal(lines, mode='choose'){
     addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
     $$('.sm-btns a',m).forEach(a=>a.addEventListener('click',()=>setTimeout(close,300)));
   }
-  const body=['Hi EducationMent, I\'d like a quote for my assignment.','',...lines].join('\n');
+  const body=['Hi EducationMent, I\'d like to book a free consultation.','',...lines].join('\n');
   const T={
-    choose:['Almost there','How would you like to send your brief?','Your details are ready. Choose WhatsApp for the fastest reply, or email if you prefer.'],
-    sending:['One moment','Sending your brief…','We are sending your details to our team.'],
-    sent:['Brief received','Thank you, we have your brief.','Our team will reply shortly with your instant quote. Want an even faster reply? Continue on WhatsApp, and share any files there.'],
+    choose:['Almost there','How would you like to send your request?','Your details are ready. Choose WhatsApp for the fastest reply, or email if you prefer.'],
+    sending:['One moment','Sending your request…','We are sending your details to our team.'],
+    sent:['Request received','Thank you, we have your details.','A coordinator will reply shortly to set up your free consultation. Want an even faster reply? Continue on WhatsApp, and share any files there.'],
   }[mode];
   $('.eyebrow',m).textContent=T[0]; $('h3',m).textContent=T[1]; $('.sm-card>p',m).textContent=T[2];
   $('.sm-sum',m).textContent=lines.join('\n');
@@ -154,7 +154,7 @@ function sendModal(lines, mode='choose'){
   $('.sm-mail',m).style.display = mode==='sent' ? 'none' : '';
   $('.sm-btns',m).style.gridTemplateColumns = mode==='sent' ? '1fr' : '';
   $('.sm-wa',m).href=`https://wa.me/${CONTACT.wa}?text=${encodeURIComponent(body)}`;
-  $('.sm-mail',m).href=`mailto:${CONTACT.email}?subject=${encodeURIComponent('Quote request')}&body=${encodeURIComponent(body)}`;
+  $('.sm-mail',m).href=`mailto:${CONTACT.email}?subject=${encodeURIComponent('Consultation request')}&body=${encodeURIComponent(body)}`;
   m.classList.add('show');
   if(mode!=='sending') setTimeout(()=>$('.sm-wa',m).focus(),50);
 }
@@ -163,7 +163,7 @@ async function emailBrief(f, lines){
   const contact=val(/^(WhatsApp or email|WhatsApp \/ Email): /);
   const payload={
     access_key:CONTACT.web3key,
-    subject:`New quote request: ${val(/^Service: /)||'Website enquiry'}${val(/^Subject: /)?' · '+val(/^Subject: /):''}`,
+    subject:`New consultation request: ${val(/^Service: /)||'Website enquiry'}${val(/^Subject: /)?' · '+val(/^Subject: /):''}`,
     from_name:'EducationMent website',
     name:val(/^Your name: /)||'Website visitor',
     contact, page:location.pathname,
@@ -196,14 +196,14 @@ $$('.cf-drop').forEach(d=>{ const inp=$('input[type=file]',d), b=$('b',d); if(in
 (function(){
   const host=$('#revRows'); if(!host) return;
   const REVIEWS = [
-    ['The structure and referencing in my dissertation chapters were on another level. My supervisor\'s feedback was the best I\'d had all year.','A. R.','MSc Finance · United Kingdom','#F57C1F'],
-    ['They matched me with a nurse educator who understood exactly what my care plan needed. Delivered a day early.','S. K.','BSc Nursing · Australia','#2F6FD6'],
-    ['My business plan presentation looked like it came from a consulting firm. Clear, sharp and on brand.','M. A.','MBA · Dubai','#14965A'],
-    ['Fast replies on WhatsApp at 2am my time made all the difference before my deadline.','J. T.','BEng Mechanical · Canada','#8B5CF6'],
-    ['Annotated bibliography with genuinely relevant sources, perfectly formatted in APA 7th edition.','L. M.','MA Psychology · USA','#E11D48'],
-    ['The case analysis used the exact frameworks my module asked for. Easily the most helpful service I\'ve used.','R. P.','LLB Law · New Zealand','#0EA5E9'],
-    ['A live session with my statistics expert finally made the analysis click for me.','D. N.','BSc Mathematics · Europe','#F59E0B'],
-    ['Professional from the first message to delivery. I\'ve recommended them to my whole cohort.','P. S.','MSc Computer Science · India','#10B981'],
+    ['My mentor taught me how to structure a literature review properly. My supervisor said my chapter two was the clearest in the cohort.','A. R.','MSc Finance · United Kingdom','#F57C1F'],
+    ['Three SPSS sessions and I finally understood regression. I ran and wrote up every test in my dissertation myself.','S. K.','MSc Public Health · Australia','#2F6FD6'],
+    ['The mock viva was tougher than the real one. I walked in confident and walked out with minor corrections.','M. A.','PhD Management · Dubai','#14965A'],
+    ['My SolidWorks trainer fixed in one hour what I had been stuck on for weeks, and showed me why it worked.','J. T.','BEng Mechanical · Canada','#8B5CF6'],
+    ['Detailed feedback on my essay drafts, not rewrites. My writing improved across every module.','L. M.','MA Psychology · USA','#E11D48'],
+    ['My final-year project mentor helped me plan the architecture and debug my React app. I could answer every question at the review.','R. P.','B.Tech Computer Science · India','#0EA5E9'],
+    ['They helped me shortlist Scopus journals and avoid two predatory ones I had nearly submitted to.','D. N.','PhD Scholar · India','#F59E0B'],
+    ['Fast replies on WhatsApp and a mentor who actually explains. I have recommended them to my whole cohort.','P. S.','MSc Computer Science · Europe','#10B981'],
   ];
   const star = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z"/></svg>';
   const card=([q,n,w,c])=>`<article class="rev"><div class="top"><span class="stars" aria-label="5 stars">${star.repeat(5)}</span><span class="chip">Sample review</span></div><blockquote>“${q}”</blockquote><div class="who"><i style="background:${c}" aria-hidden="true">${n.replace(/[^A-Z]/g,'')}</i><div><b>${n}</b><span>${w}</span></div></div></article>`;
@@ -235,7 +235,7 @@ $$('.quote .tabs').forEach(tabs=>{
     b.setAttribute('aria-pressed',b.classList.contains('on'));
     b.addEventListener('click',()=>{
       all.forEach(x=>{ x.classList.remove('on'); x.setAttribute('aria-pressed','false'); }); b.classList.add('on'); b.setAttribute('aria-pressed','true'); tabs.dataset.i=i;
-      if(sel) sel.value = i ? 'Presentation & Poster' : (sel.dataset.default||'Research Paper');
+      if(sel) sel.value = i ? (b.dataset.svc||sel.value) : (sel.dataset.default||b.dataset.svc||sel.value);
     });
   });
 });
@@ -430,7 +430,7 @@ addEventListener('scroll',()=>{ const n=$('#nav'); if(n) n.classList.toggle('scr
 /* ---------- project tracker loop (homepage) ---------- */
 (function(){
   const fg=$('#ringFg'), pc=$('#ringPct'), stg=$('#stage'); if(!fg) return;
-  const STAGES=['Brief reviewed','Expert assigned','Research & drafting','Quality check','Delivered']; let i=1;
+  const STAGES=['Goals mapped','Mentor matched','Session booked','Draft reviewed','Confident to submit']; let i=1;
   function tick(){
     const p=i*20; fg.style.strokeDashoffset=113.1*(1-p/100); pc.textContent=p+'%';
     stg.style.opacity=0; setTimeout(()=>{ stg.textContent=STAGES[i-1]; stg.style.opacity=1; i=i>=5?1:i+1; },250);

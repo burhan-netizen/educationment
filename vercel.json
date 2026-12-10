@@ -5,24 +5,136 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
-        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        }
       ]
     },
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
     },
     {
       "source": "/assets/(fonts|vendor|img|og|icons)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/(robots.txt|sitemap.xml|llms.txt|site.webmanifest)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/services/thesis-dissertation-writing",
+      "destination": "/services/dissertation-mentoring",
+      "permanent": true
+    },
+    {
+      "source": "/services/thesis-dissertation-writing.html",
+      "destination": "/services/dissertation-mentoring",
+      "permanent": true
+    },
+    {
+      "source": "/services/research-papers",
+      "destination": "/services/research-writing-coaching",
+      "permanent": true
+    },
+    {
+      "source": "/services/research-papers.html",
+      "destination": "/services/research-writing-coaching",
+      "permanent": true
+    },
+    {
+      "source": "/services/research-proposals",
+      "destination": "/services/research-proposal-guidance",
+      "permanent": true
+    },
+    {
+      "source": "/services/research-proposals.html",
+      "destination": "/services/research-proposal-guidance",
+      "permanent": true
+    },
+    {
+      "source": "/services/case-studies",
+      "destination": "/services/research-writing-coaching",
+      "permanent": true
+    },
+    {
+      "source": "/services/case-studies.html",
+      "destination": "/services/research-writing-coaching",
+      "permanent": true
+    },
+    {
+      "source": "/services/business-plans",
+      "destination": "/services/research-writing-coaching",
+      "permanent": true
+    },
+    {
+      "source": "/services/business-plans.html",
+      "destination": "/services/research-writing-coaching",
+      "permanent": true
+    },
+    {
+      "source": "/services/annotated-bibliography",
+      "destination": "/services/research-writing-coaching",
+      "permanent": true
+    },
+    {
+      "source": "/services/annotated-bibliography.html",
+      "destination": "/services/research-writing-coaching",
+      "permanent": true
+    },
+    {
+      "source": "/services/content-writing",
+      "destination": "/services/research-writing-coaching",
+      "permanent": true
+    },
+    {
+      "source": "/services/content-writing.html",
+      "destination": "/services/research-writing-coaching",
+      "permanent": true
+    },
+    {
+      "source": "/services/presentations-posters",
+      "destination": "/services/presentation-viva-coaching",
+      "permanent": true
+    },
+    {
+      "source": "/services/presentations-posters.html",
+      "destination": "/services/presentation-viva-coaching",
+      "permanent": true
     }
   ]
 }

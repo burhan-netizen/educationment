@@ -1,28 +1,28 @@
 # EducationMent
 
-> EducationMent provides expert academic support for university students. Subject specialists write original work, entirely by humans, across 10+ disciplines, and run live 1:1 sessions. Students are served in the United Kingdom, United States, Australia, Dubai (UAE), New Zealand, Canada, Europe and India.
+> EducationMent provides academic mentoring, tutoring and software training for university students. Subject specialists coach students through dissertations, research and writing, and teach 43+ tools from SPSS and Python to SolidWorks. Students are served in the United Kingdom, United States, Australia, Dubai (UAE), New Zealand, Canada, Europe and India, with dedicated final-year project and PhD publication programmes for Indian universities.
 
 Key facts:
 
-* 5,000+ students supported over the last 5 years
-* 15,000+ projects completed
-* More than 80% of work graded at distinction level
-* 100% pass guarantee on every project
-* Work is written by humans with no AI writing tools, and checked for originality
+* 5,000+ students mentored over the last 5 years
+* Live 1:1 sessions, written feedback on students' own drafts, and hands-on software training
+* Students always produce and submit their own work; EducationMent does not write assignments, theses or papers for submission
+* First consultation free
 * Support on WhatsApp 24/7
-* Work is provided as an expert model to support each student's own learning, in line with their university's academic integrity policy
 
 ## Services
 
-* [Thesis & Dissertation Writing](https://educationment.vercel.app/services/thesis-dissertation-writing): Support for every chapter, from proposal to final submission.
-* [Research Papers](https://educationment.vercel.app/services/research-papers): Rigorous papers built on credible, fully referenced sources.
-* [Research Proposals](https://educationment.vercel.app/services/research-proposals): Proposals with clear aims and a sound methodology.
-* [Case Studies](https://educationment.vercel.app/services/case-studies): Sharp analysis using the right frameworks.
-* [Live Sessions](https://educationment.vercel.app/services/live-sessions): 1:1 video sessions with a subject expert.
-* [Business Plans](https://educationment.vercel.app/services/business-plans): Plans with research, financials and strategy.
-* [Annotated Bibliography](https://educationment.vercel.app/services/annotated-bibliography): Sources selected, evaluated and formatted.
-* [Content Writing](https://educationment.vercel.app/services/content-writing): Essays, reports and academic content.
-* [Presentations & Posters](https://educationment.vercel.app/services/presentations-posters): Designed decks and academic posters.
+* [Dissertation & Thesis Mentoring](https://educationment.vercel.app/services/dissertation-mentoring): A specialist mentor beside you from proposal to submission.
+* [Research & Writing Coaching](https://educationment.vercel.app/services/research-writing-coaching): Learn to write papers, essays and reports that score.
+* [Research Proposal Guidance](https://educationment.vercel.app/services/research-proposal-guidance): Shape a proposal with clear aims and a sound method.
+* [Data Analysis & Statistics Training](https://educationment.vercel.app/services/data-analysis-training): SPSS, R, Python, Power BI, Tableau and more, made clear.
+* [Programming & Software Tutoring](https://educationment.vercel.app/services/programming-tutoring): Web, software, mobile, databases, networking and machine learning.
+* [Engineering Software Training](https://educationment.vercel.app/services/engineering-software-training): SolidWorks, CATIA, AutoCAD, ANSYS, MATLAB and Simulink.
+* [1:1 Live Tutoring](https://educationment.vercel.app/services/live-sessions): Video sessions with an expert in your exact subject.
+* [Presentation & Viva Coaching](https://educationment.vercel.app/services/presentation-viva-coaching): Design better slides and present with confidence.
+* [CV & Interview Coaching](https://educationment.vercel.app/services/career-readiness): ATS-ready CVs, LinkedIn and interview practice.
+* [Final-Year Project Mentoring](https://educationment.vercel.app/services/final-year-project-mentoring): For B.Tech, BE, BCA, MCA, M.Tech, MBA and M.Sc students.
+* [PhD & Publication Guidance](https://educationment.vercel.app/services/phd-publication-guidance): Research design, manuscript feedback and Scopus journal selection.
 
 ## Subjects
 
@@ -40,7 +40,8 @@ Key facts:
 ## Company
 
 * [About EducationMent](https://educationment.vercel.app/about): story, values and the regions served
-* [Contact and instant quote](https://educationment.vercel.app/contact): request a quote or message the team
+* [Tools we teach](https://educationment.vercel.app/tools): every software package and technology, grouped by field
+* [Contact](https://educationment.vercel.app/contact): book a free consultation or message the team
 * [Privacy policy](https://educationment.vercel.app/privacy)
 * [Terms of service](https://educationment.vercel.app/terms)
 

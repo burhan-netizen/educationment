@@ -9,7 +9,7 @@ const ROOT = path.join(__dirname, '..');
 const WA_NUM = '918849724179';
 const WA_DISPLAY = '+91 88497 24179';
 const EMAIL = 'educationment.in@gmail.com';
-const WA_TEXT = "Hi EducationMent, I'd like a quote for my assignment.";
+const WA_TEXT = "Hi EducationMent, I'd like to book a free consultation.";
 const WA_URL = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(WA_TEXT)}`;
 // swap every placeholder link and label for the real contact details
 function finalize(html) {
@@ -70,178 +70,251 @@ const WA = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 
 
 /* ======================= content ======================= */
 const SERVICES = [
-  { slug: 'thesis-dissertation-writing', name: 'Thesis & Dissertation Writing', menu: 'Thesis & Dissertation', icon: 'cap', opt: 'Thesis & Dissertation',
-    short: 'Support for every chapter, from proposal to final submission.',
-    h1: 'Thesis and dissertation support that <span class="serif">sets you apart.</span>',
-    lead: 'From choosing a topic to polishing your final chapter, a specialist with a PhD or Master\'s degree in your field supports every stage of your thesis or dissertation.',
+  { slug: 'dissertation-mentoring', name: 'Dissertation & Thesis Mentoring', menu: 'Dissertation Mentoring', icon: 'cap', opt: 'Dissertation Mentoring', img: 'svc-thesis-dissertation-writing',
+    short: 'A specialist mentor beside you from proposal to submission.',
+    h1: 'Your dissertation, with a <span class="serif">specialist</span> in your corner.',
+    lead: 'A mentor with a PhD or Master\'s in your field guides every stage of your dissertation: sharpening your question, shaping your method, reviewing your chapters and preparing you for the viva.',
     incl: [
-      ['target', 'Topic & proposal', 'Focused, original research questions and a proposal that gets approved first time.'],
-      ['book', 'Literature review', 'A critical review of current, credible sources that frames your study clearly.'],
-      ['layers', 'Methodology', 'A sound research design, with a clear justification for every choice you make.'],
-      ['data', 'Data analysis', 'Quantitative and qualitative analysis using SPSS, NVivo, R, Stata or Excel.'],
-      ['chart', 'Results & discussion', 'Findings presented clearly and interpreted against the wider literature.'],
-      ['edit', 'Editing & formatting', 'Structure, referencing and formatting that follow your university handbook.'],
+      ['target', 'Topic & research question', 'Turn a broad interest into a focused, original question your supervisor will approve.'],
+      ['book', 'Literature mapping', 'Learn to search, evaluate and synthesise sources, and build a review with a clear argument.'],
+      ['layers', 'Methodology coaching', 'Choose and justify a research design, sampling strategy and ethics approach with confidence.'],
+      ['data', 'Analysis training', 'Hands-on guidance in SPSS, NVivo, R, Python or Excel, using your own dataset.'],
+      ['edit', 'Chapter-by-chapter feedback', 'Detailed comments on your drafts: structure, argument, clarity and referencing.'],
+      ['award', 'Viva & defence prep', 'Mock vivas and question practice so you can defend every choice you made.'],
     ],
     levels: ['Undergraduate', 'Master\'s', 'MBA', 'PhD', 'Professional doctorate'],
-    recv: ['Chapter by chapter delivery, so you can review as you go', 'Original work written from scratch for your brief', 'A full reference list in your required style', 'Changes until the work meets your brief', 'Direct WhatsApp access to your coordinator'],
+    recv: ['A dedicated mentor matched to your subject', 'A milestone plan built around your deadline', 'Written feedback on every draft you share', 'Live sessions whenever you get stuck', 'Direct WhatsApp access to your coordinator'],
     faqs: [
-      ['Can you help with just one chapter?', 'Yes. You can order a single chapter, such as the literature review or methodology, or support for the full dissertation.'],
-      ['Can you analyse data I have already collected?', 'Yes. Share your dataset and our experts will analyse it, then help you present and discuss the findings.'],
-      ['How long does a full dissertation take?', 'It depends on the length, level and depth of research. Share your brief and deadline and we will confirm a realistic timeline in your quote.'],
+      ['Can I get help with just one stage?', 'Yes. Many students come to us for one stage, such as methodology or analysis, and others work with the same mentor from proposal to viva.'],
+      ['Can you help me analyse data I have already collected?', 'Yes. Your mentor will walk you through the right tests in your software, help you read the output and show you how to report it properly.'],
+      ['Will my mentor work in my supervisor\'s style?', 'Share your handbook, rubric and supervisor feedback. Your mentor will make sure their guidance fits exactly what your department expects.'],
     ] },
-  { slug: 'research-papers', name: 'Research Papers', menu: 'Research Papers', icon: 'doc', opt: 'Research Paper',
-    short: 'Rigorous papers built on credible, fully referenced sources.',
-    h1: 'Research papers built on <span class="serif">solid evidence.</span>',
-    lead: 'Clear, rigorous research papers built on credible academic sources and referenced in exactly the style your university requires.',
+  { slug: 'research-writing-coaching', name: 'Research & Writing Coaching', menu: 'Research & Writing Coaching', icon: 'pen', opt: 'Writing Coaching', img: 'svc-research-papers',
+    short: 'Learn to write papers, essays and reports that score.',
+    h1: 'Write with the <span class="serif">confidence</span> of an expert.',
+    lead: 'Essays, research papers, reports, case studies and reflections. A subject specialist shows you how to plan, argue, evidence and reference them, then gives detailed feedback on your drafts.',
     incl: [
-      ['search', 'Source research', 'Peer reviewed journals, academic books and trusted reports, never random websites.'],
-      ['target', 'A clear argument', 'A strong thesis statement, carried through every section of the paper.'],
-      ['list', 'Logical structure', 'Abstract, introduction, body and conclusion that flow naturally.'],
-      ['chart', 'Data & figures', 'Tables, charts and figures that support your argument and are easy to read.'],
-      ['quote', 'Accurate referencing', 'APA, Harvard, MLA, Chicago, IEEE, OSCOLA, Vancouver and more.'],
-      ['edit', 'Proofreading', 'Every paper is checked for clarity, grammar and consistency before delivery.'],
+      ['list', 'Planning & structure', 'Break any brief into a clear plan, with a structure that carries your argument.'],
+      ['search', 'Finding sources', 'Search databases properly and tell credible evidence from weak sources.'],
+      ['target', 'Argument & analysis', 'Move from description to critical analysis, the step that separates good grades from great ones.'],
+      ['layers', 'Frameworks', 'Apply SWOT, PESTLE, Porter, Gibbs and other models the way your markers expect.'],
+      ['quote', 'Referencing', 'APA, Harvard, MLA, Chicago, IEEE, OSCOLA and Vancouver, explained and checked.'],
+      ['edit', 'Draft feedback', 'Line-by-line comments on your own draft, with clear priorities for improving it.'],
     ],
-    levels: ['Undergraduate', 'Master\'s', 'PhD', 'Coursework', 'Conference papers'],
-    recv: ['A paper written from scratch to your brief', 'Credible, current academic sources', 'Referencing in your required style', 'Changes until the work meets your brief', 'Delivery on or before your deadline'],
+    levels: ['Foundation', 'Undergraduate', 'Master\'s', 'MBA', 'PhD coursework'],
+    recv: ['A specialist in your subject and level', 'Written feedback on your own drafts', 'Rubric-matched guidance on what markers want', 'Referencing checks in your required style', 'Follow-up sessions whenever you need them'],
     faqs: [
-      ['Which referencing styles do you use?', 'All the major ones, including APA, Harvard, MLA, Chicago, IEEE, OSCOLA and Vancouver. Just tell us which one your university uses.'],
-      ['Can I share my lecturer\'s guidelines and feedback?', 'Please do. The more we know about your brief, rubric and past feedback, the better we can match what your examiners are looking for.'],
-      ['Can you include tables and figures?', 'Yes. Our experts can create tables, charts and figures and present any data clearly.'],
+      ['What kinds of writing do you cover?', 'Essays, research papers, reports, case studies, reflective pieces, literature reviews, annotated bibliographies and business plans, across every subject we support.'],
+      ['Can I share my rubric and past feedback?', 'Please do. Your coach uses them to focus on exactly what your markers are looking for, and on the points they have raised before.'],
+      ['Do you help with English if it is not my first language?', 'Yes. Many of our students are international. We help with academic tone, clarity and grammar while keeping your ideas and your voice.'],
     ] },
-  { slug: 'research-proposals', name: 'Research Proposals', menu: 'Research Proposals', icon: 'search', opt: 'Research Proposal',
-    short: 'Proposals with clear aims and a sound methodology.',
-    h1: 'Research proposals that get <span class="serif">approved.</span>',
-    lead: 'A focused research question, a sound methodology and a realistic plan, presented in a proposal that gives your supervisor confidence from the first read.',
+  { slug: 'research-proposal-guidance', name: 'Research Proposal Guidance', menu: 'Proposal Guidance', icon: 'search', opt: 'Proposal Guidance', img: 'svc-research-proposals',
+    short: 'Shape a proposal with clear aims and a sound method.',
+    h1: 'Research proposals that earn a <span class="serif">yes.</span>',
+    lead: 'A focused question, a defensible method and a realistic plan. Your mentor helps you shape each part and reviews your proposal until it is ready for your supervisor or admissions panel.',
     incl: [
-      ['target', 'Aims & questions', 'Research questions that are focused, original and answerable.'],
-      ['bulb', 'Rationale', 'A clear case for why your research matters and the gap it fills.'],
-      ['book', 'Preliminary review', 'A concise review of key literature that positions your study.'],
-      ['layers', 'Methodology & ethics', 'Methods, sampling and ethical considerations, clearly justified.'],
-      ['clock', 'Timeline & resources', 'A realistic plan with milestones and a Gantt chart if you need one.'],
-      ['quote', 'References', 'A complete reference list in the style your institution requires.'],
+      ['bulb', 'Finding the gap', 'Brainstorm topics and identify a genuine gap in the literature.'],
+      ['target', 'Aims & questions', 'Write aims and questions that are focused, original and answerable.'],
+      ['book', 'Preliminary review', 'Position your study within the key literature, concisely.'],
+      ['layers', 'Method & ethics', 'Select methods, sampling and ethical safeguards, and justify every choice.'],
+      ['clock', 'Timeline & resources', 'Build a realistic plan with milestones and a Gantt chart.'],
+      ['edit', 'Proposal review', 'Detailed feedback on your draft before it goes to your supervisor.'],
     ],
     levels: ['Master\'s', 'PhD applications', 'Undergraduate', 'Funding applications', 'Ethics submissions'],
-    recv: ['A proposal written from scratch for your topic', 'A clear structure that follows your guidelines', 'Referencing in your required style', 'Changes until the work meets your brief', 'Advice on next steps after approval'],
+    recv: ['A mentor experienced in your field', 'Guided brainstorming for your topic', 'Feedback rounds on your draft', 'Advice tailored to your programme', 'A clear plan for the research ahead'],
     faqs: [
-      ['Can you help me choose a topic?', 'Yes. Tell us your interests and module, and an expert can suggest focused topics with a clear research gap.'],
-      ['Do you write proposals for PhD applications?', 'Yes. Our experts regularly support PhD proposals and can tailor yours to the programme and supervisor you are applying to.'],
-      ['Can the proposal lead into the full dissertation?', 'Absolutely. Many students continue with the same expert for the full dissertation, which keeps everything consistent.'],
+      ['Can you help me choose a topic?', 'Yes. Your mentor will explore your interests with you and help you narrow them to a focused topic with a clear research gap.'],
+      ['Do you support PhD applications?', 'Yes. We regularly coach applicants on PhD proposals and help them tailor the proposal to the programme and supervisor they are approaching.'],
+      ['Can the same mentor continue with my dissertation?', 'Absolutely. Many students keep the same mentor through the full project, which keeps the guidance consistent.'],
     ] },
-  { slug: 'case-studies', name: 'Case Studies', menu: 'Case Studies', icon: 'case', opt: 'Case Study',
-    short: 'Sharp analysis using the right frameworks.',
-    h1: 'Case studies with <span class="serif">sharp analysis.</span>',
-    lead: 'Business, clinical and legal case studies analysed with the right frameworks, backed by evidence and finished with recommendations that make sense.',
+  { slug: 'data-analysis-training', name: 'Data Analysis & Statistics Training', menu: 'Data Analysis Training', icon: 'chart', opt: 'Data Analysis Training', img: 'subj-mathematics', tools: 'data',
+    short: 'SPSS, R, Python, Power BI, Tableau and more, made clear.',
+    h1: 'Make sense of your <span class="serif">data,</span> in any software.',
+    lead: 'From cleaning a dataset to reporting the results, an analyst trains you in SPSS, R, Python, Excel, Power BI, Tableau, EViews, Jamovi and more, using your own data and research questions.',
     incl: [
-      ['search', 'Problem definition', 'The core issues identified clearly, so the analysis stays focused.'],
-      ['layers', 'Proven frameworks', 'SWOT, PESTLE, Porter\'s Five Forces, BCG and more, applied properly.'],
-      ['data', 'Evidence & data', 'Every point supported with data, theory and credible sources.'],
-      ['heart', 'Clinical & legal cases', 'Specialist support for nursing, medical and law case analysis.'],
-      ['target', 'Recommendations', 'Practical, justified recommendations with a clear plan of action.'],
-      ['doc', 'Executive summary', 'A crisp summary that gives your reader the whole story at a glance.'],
+      ['data', 'Data preparation', 'Clean, code and structure your dataset so it is ready for analysis.'],
+      ['sigma', 'Choosing the right test', 'Understand which statistical test fits your question and why.'],
+      ['monitor', 'Software walkthroughs', 'Step-by-step, screen-shared sessions in the tool your course uses.'],
+      ['chart', 'Reading the output', 'Interpret coefficients, p-values and effect sizes in plain words.'],
+      ['layers', 'Dashboards & visuals', 'Build clear charts and dashboards in Power BI, Tableau or Excel.'],
+      ['doc', 'Reporting results', 'Write up findings in APA style with tables your examiners expect.'],
     ],
-    levels: ['Business & MBA', 'Nursing', 'Medical', 'Law', 'Engineering'],
-    recv: ['A case study written from scratch for your brief', 'The frameworks your module asks for', 'Referencing in your required style', 'Changes until the work meets your brief', 'Delivery on or before your deadline'],
+    levels: ['Undergraduate', 'Master\'s', 'MBA', 'PhD', 'Working professionals'],
+    recv: ['An analyst fluent in your software', 'Practice on your own dataset', 'Annotated notes from every session', 'Help with interpreting results', 'Recorded walkthroughs on request'],
     faqs: [
-      ['Which frameworks can you use?', 'Any your module requires, including SWOT, PESTLE, Porter\'s Five Forces, the BCG matrix, the value chain and clinical models such as Gibbs.'],
-      ['Can you work from a case I have been given?', 'Yes. Share your case pack or scenario and our expert will analyse it exactly as set.'],
-      ['Do you handle group case studies?', 'Yes. We can support your section or the full group submission, matched to your shared brief.'],
+      ['Which software do you teach?', 'SPSS, R and RStudio, Python with Jupyter or Google Colab, Excel, Power BI, Tableau, Jamovi, EViews and Orange, among others.'],
+      ['Can you help with qualitative data too?', 'Yes. We coach thematic analysis and coding in NVivo and similar tools, as well as mixed-methods designs.'],
+      ['I have never used statistics software. Is that a problem?', 'Not at all. Sessions start from where you are, and many of our students begin with no experience at all.'],
     ] },
-  { slug: 'live-sessions', name: 'Live Sessions', menu: 'Live Sessions', icon: 'video', opt: 'Live Session', live: true,
-    short: '1:1 video sessions with a subject expert.',
+  { slug: 'programming-tutoring', name: 'Programming & Software Tutoring', menu: 'Programming Tutoring', icon: 'code', opt: 'Programming Tutoring', img: 'subj-computer-science', tools: 'code',
+    short: 'Web, software, mobile, databases, networking and machine learning.',
+    h1: 'Code with <span class="serif">clarity,</span> not confusion.',
+    lead: 'Live tutoring and code reviews across web development, software engineering, mobile apps, databases, networking and machine learning. Your tutor explains the concepts, debugs with you and helps you build it right.',
+    incl: [
+      ['code', 'Concepts explained', 'Core programming ideas made clear, from loops and classes to APIs and async code.'],
+      ['monitor', 'Pair programming', 'Work through your problem together, live, with screen sharing.'],
+      ['search', 'Debugging sessions', 'Find out why it breaks and learn a method for fixing it yourself next time.'],
+      ['check', 'Code reviews', 'Feedback on structure, readability, security and best practice.'],
+      ['data', 'Databases', 'SQL, MySQL, SQL Server, Oracle APEX, MongoDB and Neo4j, from design to queries.'],
+      ['shield', 'Networking & security', 'Cisco labs, Linux administration and ethical penetration-testing practice.'],
+    ],
+    levels: ['Beginners', 'Undergraduate', 'Master\'s', 'Bootcamps', 'Career switchers'],
+    recv: ['A tutor fluent in your language and stack', 'Live, screen-shared sessions', 'Written code-review notes', 'Practice tasks to lock in each skill', 'Support between sessions on WhatsApp'],
+    faqs: [
+      ['Which languages and technologies do you cover?', 'Python, Java, C#, JavaScript, PHP, Node.js and Express, React, HTML, CSS, Bootstrap and jQuery, Android Studio, SQL and NoSQL databases, Cisco networking and Linux. See the full list on our tools page.'],
+      ['Can you help me understand code I have been given?', 'Yes. Your tutor can walk you through starter code, a framework or a codebase line by line until it makes sense.'],
+      ['Do you teach machine learning?', 'Yes. We teach machine learning in Python and R, from the fundamentals through to building, evaluating and explaining models.'],
+    ] },
+  { slug: 'engineering-software-training', name: 'Engineering Software Training', menu: 'Engineering Software', icon: 'gear', opt: 'Engineering Software', img: 'subj-engineering', tools: 'mech',
+    short: 'SolidWorks, CATIA, AutoCAD, ANSYS, MATLAB and Simulink.',
+    h1: 'Master the software <span class="serif">engineers</span> actually use.',
+    lead: 'Practical training in SolidWorks, CATIA, AutoCAD, ANSYS, MATLAB and Simulink from engineers who use them every day. Model, simulate and analyse with confidence.',
+    incl: [
+      ['layers', '3D modelling', 'Parts, assemblies and drawings in SolidWorks and CATIA, the right way.'],
+      ['edit', '2D drafting', 'AutoCAD drawings that follow proper standards, layers and dimensioning.'],
+      ['pulse', 'Simulation & FEA', 'Set up, mesh, run and interpret ANSYS simulations with confidence.'],
+      ['sigma', 'MATLAB programming', 'Scripts, functions and numerical methods for engineering problems.'],
+      ['gear', 'Simulink models', 'Build and tune control-system and dynamic models in Simulink.'],
+      ['doc', 'Technical reporting', 'Present your results in a clear, professional engineering report.'],
+    ],
+    levels: ['Diploma', 'Undergraduate', 'Master\'s', 'Final-year projects', 'Working engineers'],
+    recv: ['An engineer fluent in your software', 'Live, screen-shared sessions', 'Exercise files to practise with', 'Feedback on your own models', 'Guidance on certification prep'],
+    faqs: [
+      ['Which versions of the software do you support?', 'We work with recent versions of each package, including student editions. Tell us which version you have when you get in touch.'],
+      ['Can you help me prepare for a certification?', 'Yes. We can build a study and practice plan for certifications such as CSWA and CSWP.'],
+      ['Do you cover simulation theory as well as the software?', 'Yes. Your trainer explains the engineering behind the results, so you can judge whether a simulation makes sense.'],
+    ] },
+  { slug: 'live-sessions', name: '1:1 Live Tutoring', menu: 'Live Tutoring', icon: 'video', opt: 'Live Tutoring', live: true, img: 'svc-live-sessions',
+    short: 'Video sessions with an expert in your exact subject.',
     h1: 'Learn live with a <span class="serif">subject expert.</span>',
-    lead: 'Book a 1:1 video session with an expert in your subject. Work through difficult topics, get feedback on your draft or prepare for an exam or presentation.',
+    lead: 'Book a 1:1 video session with a tutor in your subject. Work through difficult topics, practise problems, get feedback on your draft or prepare for an exam.',
     incl: [
       ['bulb', 'Concept clarity', 'Difficult topics explained step by step until they finally click.'],
-      ['edit', 'Draft feedback', 'Detailed feedback on your own draft, with clear ways to improve it.'],
+      ['edit', 'Draft feedback', 'Talk through your own draft and leave with a clear plan to improve it.'],
       ['award', 'Exam preparation', 'Revision plans, practice questions and exam technique.'],
-      ['slides', 'Presentation rehearsal', 'Run through your presentation and get coaching on delivery.'],
-      ['data', 'Software walkthroughs', 'SPSS, R, Python, Excel, MATLAB and more, explained on screen.'],
+      ['monitor', 'Software walkthroughs', 'SPSS, R, Python, MATLAB, AutoCAD and more, on screen.'],
+      ['sigma', 'Problem solving', 'Work through problem sets together, so you can solve the next one alone.'],
       ['clock', 'Study planning', 'A practical plan to manage deadlines across all your modules.'],
     ],
     levels: ['Undergraduate', 'Master\'s', 'PhD', 'Exam revision', 'Viva preparation'],
-    recv: ['Sessions at a time that suits your time zone', 'Screen sharing for your documents, data and slides', 'Single sessions or regular weekly sessions', 'An expert matched to your exact subject', 'Easy booking through WhatsApp'],
+    recv: ['Sessions at a time that suits your time zone', 'Screen sharing for documents, data and code', 'Single sessions or a weekly plan', 'A tutor matched to your exact subject', 'Easy booking through WhatsApp'],
     faqs: [
-      ['How long is a live session?', 'Sessions can be booked for the length you need. Most students start with a single session and book more if they find it useful.'],
-      ['Which platform do you use?', 'We use common video platforms such as Zoom or Google Meet, so you will not need to install anything new.'],
-      ['Can I book the same expert again?', 'Yes. Many students book regular sessions with the same expert throughout their module or dissertation.'],
+      ['How long is a session?', 'You choose. Most students start with a single hour and book more if they find it useful.'],
+      ['Which platform do you use?', 'Zoom or Google Meet, so there is nothing new to install.'],
+      ['Can I keep the same tutor?', 'Yes. Many students book regular sessions with the same tutor for a whole module or project.'],
     ] },
-  { slug: 'business-plans', name: 'Business Plans', menu: 'Business Plans', icon: 'chart', opt: 'Business Plan',
-    short: 'Plans with research, financials and strategy.',
-    h1: 'Business plans you could put <span class="serif">in front of investors.</span>',
-    lead: 'Market research, financial projections and a clear strategy, brought together in a business plan that is as convincing as it is well researched.',
+  { slug: 'presentation-viva-coaching', name: 'Presentation & Viva Coaching', menu: 'Presentation & Viva', icon: 'slides', opt: 'Presentation Coaching', img: 'svc-presentations-posters',
+    short: 'Design better slides and present with confidence.',
+    h1: 'Present and defend your work <span class="serif">with confidence.</span>',
+    lead: 'Learn to turn your research into clear slides and posters, then rehearse with an expert until your delivery, timing and answers are sharp.',
     incl: [
-      ['doc', 'Executive summary', 'A compelling overview of the opportunity, the model and the numbers.'],
-      ['search', 'Market research', 'Market size, trends and target customers, backed by real data.'],
-      ['target', 'Competitor analysis', 'A clear view of the competition and your unique advantage.'],
-      ['bulb', 'Marketing strategy', 'Positioning, pricing, channels and a launch plan that fits the market.'],
-      ['chart', 'Financial projections', 'Forecasts, cash flow, break even analysis and key assumptions.'],
-      ['shield', 'Operations & risk', 'How the business will run, and how key risks will be managed.'],
+      ['slides', 'Slide design principles', 'Simple rules for slides that are clean, readable and memorable.'],
+      ['layers', 'Academic posters', 'Layout and hierarchy for conference and research posters.'],
+      ['chart', 'Visualising data', 'Turn tables and results into charts your audience understands at a glance.'],
+      ['chat', 'Storytelling', 'Structure a talk with a clear opening, flow and close.'],
+      ['video', 'Rehearsal sessions', 'Present live and get coaching on pace, voice and body language.'],
+      ['award', 'Mock vivas & Q&A', 'Practise the tough questions until your answers come naturally.'],
     ],
-    levels: ['Undergraduate', 'MBA', 'Entrepreneurship modules', 'Start up competitions', 'Feasibility studies'],
-    recv: ['A plan written from scratch for your idea', 'Financial projections in Excel on request', 'Referencing in your required style', 'Changes until the work meets your brief', 'Delivery on or before your deadline'],
+    levels: ['Seminars', 'Conferences', 'Viva and defence', 'Group projects', 'Pitch competitions'],
+    recv: ['Feedback on your own slides or poster', 'Live rehearsal with an expert', 'A bank of likely examiner questions', 'Timing and delivery coaching', 'Confidence on the day'],
     faqs: [
-      ['Do you include the financial model?', 'Yes. We can provide projections inside the plan and, on request, the supporting Excel model.'],
-      ['Can you base the plan on my own idea?', 'Of course. Share your concept and any research you have, and the plan will be built around it.'],
-      ['Can you turn the plan into a pitch deck?', 'Yes. Our presentation designers can turn your plan into a professional pitch deck.'],
+      ['Can you review slides I have already made?', 'Yes. Share your deck and your coach will give detailed feedback on design, flow and content.'],
+      ['Do you run mock vivas?', 'Yes. Your coach reads your work in advance and runs a realistic mock viva with follow-up feedback.'],
+      ['Can you help group presentations?', 'Yes. We can coach the whole group together, including timing and hand-overs.'],
     ] },
-  { slug: 'annotated-bibliography', name: 'Annotated Bibliography', menu: 'Annotated Bibliography', icon: 'book', opt: 'Annotated Bibliography',
-    short: 'Sources selected, evaluated and formatted.',
-    h1: 'Annotated bibliographies, <span class="serif">perfectly referenced.</span>',
-    lead: 'Carefully chosen sources, each summarised and critically evaluated for relevance to your research, then formatted exactly to your required style.',
+  { slug: 'career-readiness', name: 'CV & Interview Coaching', menu: 'CV & Interview Coaching', icon: 'user', opt: 'Career Coaching', img: 'svc-business-plans',
+    short: 'ATS-ready CVs, LinkedIn and interview practice.',
+    h1: 'From graduation to your <span class="serif">first offer.</span>',
+    lead: 'ATS-friendly CV reviews, LinkedIn profile guidance and realistic interview practice, so you can turn your degree into the job you want.',
     incl: [
-      ['search', 'Source selection', 'Credible, current and relevant sources chosen for your topic.'],
-      ['doc', 'Clear summaries', 'The key argument, method and findings of each source in plain words.'],
-      ['target', 'Critical evaluation', 'Strengths, limitations and credibility assessed for every source.'],
-      ['layers', 'Relevance', 'How each source connects to your research question.'],
-      ['quote', 'Formatting', 'APA, MLA, Harvard, Chicago or any style your module requires.'],
-      ['list', 'Any length', 'From five sources to fifty, matched to your word count.'],
+      ['doc', 'CV review', 'Line-by-line feedback to make your CV clear, targeted and ATS friendly.'],
+      ['users', 'LinkedIn profile', 'A profile that recruiters find and want to contact.'],
+      ['pen', 'Cover letters', 'Learn a simple structure for letters tailored to each role.'],
+      ['chat', 'Mock interviews', 'Competency, technical and case interviews, with honest feedback.'],
+      ['target', 'Job search strategy', 'Where to look, how to apply and how to follow up.'],
+      ['globe', 'International students', 'Guidance on graduate routes and job markets abroad.'],
     ],
-    levels: ['Undergraduate', 'Master\'s', 'PhD', 'Literature reviews', 'Research proposals'],
-    recv: ['Sources selected for your exact topic', 'Annotations written from scratch', 'Formatting in your required style', 'Changes until the work meets your brief', 'Delivery on or before your deadline'],
+    levels: ['Final-year students', 'Graduates', 'Master\'s', 'PhD', 'Career switchers'],
+    recv: ['A coach with hiring experience', 'Detailed CV and LinkedIn feedback', 'Recorded mock interview notes', 'A tailored job search plan', 'Follow-up support as you apply'],
     faqs: [
-      ['Can I provide my own sources?', 'Yes. We can annotate sources you have already chosen, find new ones, or combine both.'],
-      ['How long is each annotation?', 'Whatever your brief asks for. Most annotations are between 100 and 300 words.'],
-      ['Can this feed into my literature review?', 'Yes. Many students use their annotated bibliography as the foundation for a literature review, and we can help with both.'],
+      ['What is an ATS-friendly CV?', 'Many employers use applicant tracking systems to filter CVs. We show you how to format and word your CV so it gets through to a human.'],
+      ['Do you run technical interview practice?', 'Yes. We run technical practice in programming, data, engineering and finance, alongside competency interviews.'],
+      ['Can you help international students job hunting abroad?', 'Yes. We coach students on the job markets and graduate routes in the UK, Australia, Canada, Europe and the UAE.'],
     ] },
-  { slug: 'content-writing', name: 'Content Writing', menu: 'Content Writing', icon: 'pen', opt: 'Content Writing',
-    short: 'Essays, reports and academic content.',
-    h1: 'Academic writing in a <span class="serif">clear, natural voice.</span>',
-    lead: 'Essays, reports, reflective pieces and academic content, written by subject specialists in a clear and natural voice that reads like it should.',
+  { slug: 'final-year-project-mentoring', name: 'Final-Year Project Mentoring', menu: 'Final-Year Projects', icon: 'layers', opt: 'Final-Year Project Mentoring', india: true, img: 'subj-it', tools: 'code',
+    short: 'For B.Tech, BE, BCA, MCA, M.Tech, MBA and M.Sc students.',
+    h1: 'Final-year projects you can <span class="serif">explain line by line.</span>',
+    lead: 'Mentoring for students at Indian universities. From choosing a problem statement to your final review and viva, an industry mentor guides you through planning, building, testing and documenting your project, so you understand every part of it.',
     incl: [
-      ['pen', 'Essays', 'Argumentative, analytical and critical essays at every level.'],
-      ['doc', 'Reports', 'Business, technical and lab reports with a professional structure.'],
-      ['heart', 'Reflective writing', 'Reflections using models such as Gibbs, Kolb and Driscoll.'],
-      ['book', 'Literature summaries', 'Concise summaries of articles, chapters and books.'],
-      ['chat', 'Articles & blogs', 'Well researched academic articles and educational content.'],
-      ['edit', 'Editing & proofreading', 'Polishing your own writing for clarity, flow and accuracy.'],
+      ['bulb', 'Topic & problem statement', 'Choose a project that is current, achievable and impressive to your panel.'],
+      ['layers', 'Planning & architecture', 'Requirements, system design, UML and a realistic project timeline.'],
+      ['code', 'Build guidance', 'Hands-on help in your stack, with code reviews and debugging sessions.'],
+      ['check', 'Testing & refinement', 'Learn to test, measure and improve what you have built.'],
+      ['doc', 'Report & documentation', 'Your university\'s report format explained, with feedback on your drafts.'],
+      ['award', 'Review & viva prep', 'Mock reviews and likely questions, so you can explain every line with confidence.'],
     ],
-    levels: ['Foundation', 'Undergraduate', 'Master\'s', 'PhD', 'Professional'],
-    recv: ['Writing produced from scratch for your brief', 'A clear, natural academic voice', 'Referencing in your required style', 'Changes until the work meets your brief', 'Delivery on or before your deadline'],
+    levels: ['B.Tech / BE', 'BCA', 'MCA', 'M.Tech', 'MBA', 'B.Sc / M.Sc'],
+    recv: ['An industry mentor in your domain', 'A week-by-week project roadmap', 'Code and design reviews', 'Feedback on your project report', 'Mock review and viva sessions'],
     faqs: [
-      ['Can you edit my own work instead?', 'Yes. Our editors can improve your own draft for structure, clarity, grammar and referencing.'],
-      ['Do you write reflective pieces?', 'Yes. Our experts are familiar with reflective models such as Gibbs, Kolb and Driscoll.'],
-      ['Is the writing really done by humans?', 'Always. Every piece is written by a real subject expert, with no AI writing tools at any stage.'],
+      ['Which domains do you mentor?', 'Web and app development, machine learning and AI, data science, IoT, cybersecurity, cloud, mechanical design and simulation, and management projects, among others.'],
+      ['Do you follow my university\'s format?', 'Yes. Share your university\'s guidelines and your mentor will make sure your report structure, formatting and documentation meet them.'],
+      ['How do you prepare me for the viva?', 'Your mentor runs mock reviews, asks the questions examiners typically ask and makes sure you can explain your design and code clearly.'],
     ] },
-  { slug: 'presentations-posters', name: 'Presentations & Posters', menu: 'Presentations & Posters', icon: 'slides', opt: 'Presentation & Poster',
-    short: 'Designed decks and academic posters.',
-    h1: 'Presentations and posters that <span class="serif">stand out.</span>',
-    lead: 'Professionally designed slide decks and academic posters, with clear content, strong visuals and speaker notes so you can present with confidence.',
+  { slug: 'phd-publication-guidance', name: 'PhD & Publication Guidance', menu: 'PhD & Publication Guidance', icon: 'award', opt: 'PhD & Publication Guidance', india: true, img: 'svc-annotated-bibliography', tools: 'data',
+    short: 'Research design, manuscript feedback and Scopus journal selection.',
+    h1: 'From research idea to <span class="serif">published paper.</span>',
+    lead: 'Guidance for PhD scholars at Indian universities. Senior researchers help you design rigorous studies, strengthen your manuscripts, choose the right Scopus-indexed or UGC-CARE journal and handle peer review with confidence.',
     incl: [
-      ['slides', 'Slide design', 'Clean, modern slides in PowerPoint, Google Slides or Keynote.'],
-      ['chat', 'Speaker notes', 'Notes for every slide, so you know exactly what to say.'],
-      ['chart', 'Data visuals', 'Charts, diagrams and infographics that make complex ideas simple.'],
-      ['layers', 'Academic posters', 'Conference and research posters, ready to print in A0 or A1.'],
-      ['edit', 'Your template', 'Designs that follow your university or company template.'],
-      ['video', 'Rehearsal', 'Add a live session to rehearse your delivery with an expert.'],
+      ['target', 'Research design', 'Sharpen your questions, hypotheses and methodology with an experienced researcher.'],
+      ['book', 'Literature mapping', 'Systematic search strategies and tools such as Mendeley and Zotero.'],
+      ['chart', 'Statistical analysis training', 'SPSS, R, AMOS, SmartPLS and Python, taught on your own data.'],
+      ['edit', 'Manuscript feedback', 'Detailed comments on your draft: structure, argument, clarity and academic English.'],
+      ['search', 'Journal selection', 'Choose suitable Scopus-indexed or UGC-CARE journals and avoid predatory publishers.'],
+      ['chat', 'Peer review support', 'Understand reviewer comments and plan a clear, professional response.'],
     ],
-    levels: ['Seminars', 'Conferences', 'Viva and defence', 'Group projects', 'Pitch decks'],
-    recv: ['A deck or poster designed for your brief', 'Editable source files', 'Speaker notes on every slide', 'Changes until the work meets your brief', 'Delivery on or before your deadline'],
+    levels: ['PhD scholars', 'Coursework', 'Synopsis stage', 'Pre-submission', 'Early-career researchers'],
+    recv: ['A senior researcher in your discipline', 'A publication roadmap for your PhD', 'Written feedback on your manuscripts', 'A journal shortlist matched to your work', 'Support through every review round'],
     faqs: [
-      ['Which formats do you deliver?', 'PowerPoint, Google Slides, Keynote and PDF, plus print ready files for posters.'],
-      ['Can you use my university template?', 'Yes. Send us the template and brand guidelines and we will design within them.'],
-      ['Can you help me rehearse?', 'Yes. Add a live session and an expert will help you rehearse your delivery and timing.'],
+      ['Can you guarantee publication?', 'No honest service can, because acceptance is decided by independent editors and reviewers. What we can promise is expert guidance that gives your work the strongest possible chance.'],
+      ['How do you help me choose a journal?', 'We match your paper\'s scope, method and quality to suitable Scopus-indexed and UGC-CARE journals, check their indexing status and help you avoid predatory publishers.'],
+      ['Do you support synopsis and thesis stages too?', 'Yes. We support PhD scholars from coursework and synopsis through to thesis submission and the final viva.'],
     ] },
 ];
+const MAIN_SVC = SERVICES.filter(s => !s.india);
+const INDIA_SVC = SERVICES.filter(s => s.india);
+
+/* tools and technologies, with their logos in assets/img/tools */
+const TOOLS = [
+  { key: 'data', name: 'Data Analysis & Statistics', icon: 'chart', blurb: 'Clean, analyse and visualise data in the tools your course uses.', items: [['jupyter', 'Jupyter Notebook'], ['googlecolab', 'Google Colab'], ['rstudio', 'RStudio'], ['tableau', 'Tableau'], ['powerbi', 'Power BI'], ['spss', 'IBM SPSS'], ['excel', 'Microsoft Excel'], ['jamovi', 'Jamovi'], ['eviews', 'EViews'], ['orangedm', 'Orange']] },
+  { key: 'ml', name: 'Machine Learning', icon: 'bulb', blurb: 'Build, evaluate and explain models, from fundamentals upwards.', items: [['python', 'Python'], ['r', 'R'], ['jupyter', 'Jupyter'], ['googlecolab', 'Google Colab']] },
+  { key: 'web', name: 'Web Development', icon: 'code', blurb: 'Front end, back end and everything in between.', items: [['html5', 'HTML5'], ['css3', 'CSS3'], ['bootstrap', 'Bootstrap'], ['javascript', 'JavaScript'], ['jquery', 'jQuery'], ['react', 'React'], ['php', 'PHP'], ['nodejs', 'Node.js'], ['express', 'Express.js'], ['python', 'Python'], ['java', 'Java']] },
+  { key: 'software', name: 'Software Development', icon: 'monitor', blurb: 'Object-oriented programming, logic and clean code.', items: [['java', 'Java'], ['csharp', 'C# (console apps)'], ['python', 'Python']] },
+  { key: 'mobile', name: 'Mobile App Development', icon: 'layers', blurb: 'Design and build Android apps from first screen to release.', items: [['androidstudio', 'Android Studio'], ['java', 'Java']] },
+  { key: 'network', name: 'Networking & Security', icon: 'shield', blurb: 'Network labs, Linux administration and ethical security testing.', items: [['cisco', 'Cisco'], ['kalilinux', 'Kali Linux'], ['ubuntu', 'Ubuntu'], ['pentest', 'Penetration testing']] },
+  { key: 'db', name: 'Databases', icon: 'data', blurb: 'Design schemas, write queries and manage relational and NoSQL data.', items: [['mysql', 'MySQL Workbench'], ['xampp', 'XAMPP'], ['phpmyadmin', 'phpMyAdmin'], ['sqlserver', 'SQL Server Studio'], ['oracle', 'Oracle APEX'], ['mongodb', 'MongoDB'], ['neo4j', 'Neo4j']] },
+  { key: 'cms', name: 'CMS & E-commerce', icon: 'globe', blurb: 'Launch and manage stores and sites without heavy code.', items: [['shopify', 'Shopify'], ['wix', 'Wix']] },
+  { key: 'mech', name: 'Mechanical & Engineering', icon: 'gear', blurb: 'Model, draft and simulate with industry-standard software.', items: [['solidworks', 'SolidWorks'], ['catia', 'CATIA'], ['autocad', 'AutoCAD'], ['ansys', 'ANSYS'], ['matlab', 'MATLAB'], ['simulink', 'Simulink']] },
+];
+// which tool groups to show on a service page
+const TOOL_SETS = { data: ['data', 'ml'], code: ['web', 'software', 'mobile', 'db', 'network', 'ml'], mech: ['mech'] };
+const LOGO_EXT = { jamovi: 'png', orangedm: 'png', simulink: 'png' };
+// tiles with no image file: a lettered badge (EViews) or a line icon (penetration testing)
+const LOGO_BADGE = { eviews: ['EV', '#245F88'] };
+const LOGO_ICON = { pentest: 'shield' };
+function logo(R, k, label) {
+  if (LOGO_BADGE[k]) return `<span class="tl-badge" style="background:${LOGO_BADGE[k][1]}" aria-hidden="true">${LOGO_BADGE[k][0]}</span>`;
+  if (LOGO_ICON[k]) return `<span class="tl-icon" aria-hidden="true">${ic(LOGO_ICON[k], 2)}</span>`;
+  return `<img src="${R}assets/img/tools/${k}.${LOGO_EXT[k] || 'svg'}" alt="${label} logo" loading="lazy" decoding="async" width="44" height="44">`;
+}
+const toolTile = (R, [k, label]) => `<div class="tl">${logo(R, k, label)}<span>${esc(label)}</span></div>`;
+// every distinct tool once, in catalogue order
+const ALL_TOOLS = [...new Map(TOOLS.flatMap(g => g.items).map(t => [t[0], t])).values()];
+// two-row scrolling logo strip used on the homepage and inner pages
+function toolMarquee(R) {
+  const half = Math.ceil(ALL_TOOLS.length / 2);
+  const row = (set, cls) => { const tiles = set.map(t => `<div class="tm-item">${logo(R, t[0], t[1])}<span>${esc(t[1])}</span></div>`).join(''); return `<div class="tm-row ${cls}"><div class="tm-track">${tiles}<div class="tm-dup" aria-hidden="true">${tiles}</div></div></div>`; };
+  return `<div class="tool-marquee" aria-label="Tools and technologies we teach">${row(ALL_TOOLS.slice(0, half), '')}${row(ALL_TOOLS.slice(half), 'r2')}</div>`;
+}
 
 const SUBJECTS = [
   { slug: 'international-business-management', name: 'International Business Management', short: 'Global strategy, market entry and more', icon: 'globe', opt: 'Int\'l Business Mgmt',
@@ -265,7 +338,7 @@ const SUBJECTS = [
     topics: ['Financial analysis', 'Corporate finance', 'Investment analysis', 'Valuation', 'Financial modelling', 'Risk management', 'Accounting', 'Econometrics', 'Behavioural finance', 'Portfolio management'],
     styles: ['Harvard', 'APA'] },
   { slug: 'sciences', name: 'Sciences', short: 'Biology, chemistry, physics and more', icon: 'flask', opt: 'Sciences',
-    lead: 'Scientists who know how to design experiments, interpret results and write them up to a publishable standard.',
+    lead: 'Scientists who teach you to design experiments, interpret results and write them up to a publishable standard.',
     topics: ['Biology', 'Chemistry', 'Physics', 'Biochemistry', 'Microbiology', 'Genetics', 'Environmental science', 'Earth science', 'Lab reports', 'Research methods'],
     styles: ['APA', 'ACS', 'Harvard'] },
   { slug: 'nursing', name: 'Nursing', short: 'Care plans, reflection and evidence', icon: 'heart', opt: 'Nursing',
@@ -277,7 +350,7 @@ const SUBJECTS = [
     topics: ['Contract law', 'Criminal law', 'Tort law', 'Constitutional law', 'Commercial law', 'International law', 'Human rights', 'Legal research', 'Case analysis', 'Law dissertations'],
     styles: ['OSCOLA', 'AGLC', 'Bluebook'] },
   { slug: 'engineering', name: 'Engineering', short: 'Mechanical, civil and electrical', icon: 'gear', opt: 'Engineering',
-    lead: 'Chartered and academic engineers who handle calculations, design reports and technical writing with precision.',
+    lead: 'Chartered and academic engineers who coach calculations, CAD, simulation and technical writing with precision.',
     topics: ['Mechanical engineering', 'Civil engineering', 'Electrical & electronic', 'Chemical engineering', 'Structural analysis', 'Thermodynamics', 'Fluid mechanics', 'Control systems', 'CAD & design', 'Engineering project management'],
     styles: ['IEEE', 'Harvard'] },
   { slug: 'it', name: 'IT', disp: 'Information Technology', short: 'Networking, security and cloud', icon: 'monitor', opt: 'IT',
@@ -287,15 +360,17 @@ const SUBJECTS = [
 ];
 
 const GENERAL_FAQ = [
-  ['Is the work really written by humans, not AI?', 'Yes. Every project is researched and written by a qualified subject expert. We don\'t use AI writing tools at any stage, and every piece is reviewed by our quality team before delivery.'],
+  ['Who are the mentors?', 'Subject specialists, usually with a Master\'s or PhD and real teaching or industry experience. Every mentor is matched to your subject, level and the tools your course uses.'],
+  ['How does a mentoring plan work?', 'You share your goals, brief and deadline. We match you with a mentor and agree a plan of live sessions, draft feedback and practice, at a pace that suits you.'],
+  ['How much does it cost?', 'It depends on the subject, level and how much support you want. Your first consultation is free, and you get a clear, fixed price before anything starts.'],
   ['Is my information kept confidential?', 'Completely. Your personal details, files and conversations are private and are never shared with anyone.'],
-  ['How much does it cost?', 'Pricing depends on the type of work, subject, length and deadline. Share your brief and you\'ll get an instant, fixed quote with no obligation.'],
-  ['How should I use the work I receive?', 'Our work is designed as an expert model to guide your own research, writing and understanding. Please use it in line with your university\'s academic integrity policy.'],
+  ['Do you write assignments for students?', 'No. We teach, coach and give feedback, and you produce your own work. That is how real skills are built, and it keeps you on the right side of your university\'s academic integrity policy.'],
 ];
 
 /* ======================= templates ======================= */
-const SVC_OPTS = ['Research Paper', 'Research Proposal', 'Thesis & Dissertation', 'Case Study', 'Business Plan', 'Annotated Bibliography', 'Content Writing', 'Presentation & Poster', 'Live Session', 'Other'];
+const SVC_OPTS = [...SERVICES.map(s => s.opt), 'Software & Tools Training', 'Not sure yet'];
 const SUB_OPTS = [...SUBJECTS.map(s => s.opt), 'Other'];
+const LEVEL_OPTS = ['Undergraduate', 'Master\'s / MBA', 'PhD', 'B.Tech / BE / BCA', 'MCA / M.Tech', 'Working professional', 'Other'];
 const esc = s => s.replace(/&(?!amp;|lt;|gt;|quot;|#)/g, '&amp;');
 const opts = (list, sel) => list.map(o => `<option${o === sel ? ' selected' : ''}>${esc(o)}</option>`).join('');
 
@@ -307,7 +382,7 @@ const attr = s => strip(s).replace(/"/g, '&quot;');
 const ORG_LD = {
   '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#org',
   name: 'EducationMent', url: SITE + '/', logo: SITE + '/assets/icons/icon-512.png', image: SITE + '/assets/og/default.jpg',
-  description: 'Expert academic support for university students: dissertations, research papers, case studies, business plans, presentations and live sessions, written by subject specialists.',
+  description: 'Academic mentoring, tutoring and software training for university students: dissertation mentoring, research and writing coaching, data analysis, programming and engineering software, plus final-year project and PhD publication guidance in India.',
   email: EMAIL, telephone: '+' + WA_NUM,
   areaServed: AREAS.map(n => ({ '@type': 'Place', name: n })),
   contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer support', telephone: '+' + WA_NUM, email: EMAIL, availableLanguage: ['English'],
@@ -324,7 +399,7 @@ const SITEMAP = []; // [path, priority] collected as pages are built
 const LOADER_FLAG = `<script>(function(){var d=document.documentElement;try{if(!sessionStorage.getItem('em-intro'))d.classList.add('show-loader')}catch(e){d.classList.add('show-loader')}setTimeout(function(){d.classList.remove('show-loader')},4000)})();</script>`;
 
 function head(R, title, desc, m = {}) {
-  const p = m.path || '/', url = SITE + p, og = `${SITE}/assets/og/${m.og || 'default'}.jpg`;
+  const p = m.path || '/', url = SITE + p, ogName = m.og && fs.existsSync(path.join(ROOT, 'assets/og', m.og + '.jpg')) ? m.og : 'default', og = `${SITE}/assets/og/${ogName}.jpg`;
   if (!m.noindex) SITEMAP.push([p, m.priority || 0.7]);
   const ld = [ORG_LD, ...(m.ld || [])];
   const t = attr(title), d = attr(desc);
@@ -367,15 +442,17 @@ ${m.home ? LOADER_FLAG + '\n' : ''}${ld.map(o => `<script type="application/ld+j
 }
 
 function header(R, active, quoteHref) {
-  const megaSvc = SERVICES.map(s => `<a class="mi" href="${R}services/${s.slug}.html"><span class="mic">${ic(s.icon)}</span><span><b>${esc(s.menu)}</b><small>${esc(s.short)}</small></span></a>`).join('');
-  const megaSub = SUBJECTS.map(s => `<a class="mi" href="${R}subjects/${s.slug}.html"><span class="mic">${ic(s.icon)}</span><span><b>${esc(s.name)}</b><small>${esc(s.short)}</small></span></a>`).join('');
+  const mi = (href, icon, b, small) => `<a class="mi" href="${href}"><span class="mic">${ic(icon)}</span><span><b>${esc(b)}</b><small>${esc(small)}</small></span></a>`;
+  const megaSvc = MAIN_SVC.map(s => mi(`${R}services/${s.slug}.html`, s.icon, s.menu, s.short)).join('');
+  const megaIndia = INDIA_SVC.map(s => mi(`${R}services/${s.slug}.html`, s.icon, s.menu, s.short)).join('') + mi(`${R}tools.html`, 'monitor', 'Software & Tools Training', `${ALL_TOOLS.length} tools, from Python to SolidWorks.`);
+  const megaSub = SUBJECTS.map(s => mi(`${R}subjects/${s.slug}.html`, s.icon, s.name, s.short)).join('');
   const on = k => active === k ? ' class="on"' : '';
   return `<!--HEADER-->
 <div class="progress" aria-hidden="true"></div>
 <div class="topbar">
   <div class="wrap">
-    <div class="regions"><span><i class="dot"></i><b>Experts online now</b></span><span class="hide-s">UK · USA · Australia · Dubai · New Zealand · Canada · Europe · India</span></div>
-    <span>Reply on WhatsApp in minutes · <b style="color:#fff">24/7</b></span>
+    <div class="regions"><span><i class="dot"></i><b>Mentors online now</b></span><span class="hide-s">UK · USA · Australia · Dubai · New Zealand · Canada · Europe · India</span></div>
+    <span>First consultation free · <b style="color:#fff">24/7</b> on WhatsApp</span>
   </div>
 </div>
 <header class="nav" id="nav">
@@ -384,23 +461,25 @@ function header(R, active, quoteHref) {
     <nav aria-label="Main"><ul>
       <li class="has-mega"><a href="${R}services.html"${on('services')}>Services${CARET}</a>
         <div class="mega"><div class="mega-in"><div class="mega-grid">${megaSvc}</div>
-          <div class="mega-foot"><span>Not sure which service you need?</span><div><a href="${R}contact.html#quote">Ask an expert ${ARR}</a><a href="${R}services.html">All services ${ARR}</a></div></div></div></div></li>
+          <div class="mega-foot"><span>Not sure where to start?</span><div><a href="${R}contact.html#quote">Free consultation ${ARR}</a><a href="${R}services.html">All services ${ARR}</a></div></div></div></div></li>
+      <li class="has-mega mega-india"><a href="${R}services.html#india"${on('india')}>India${CARET}</a>
+        <div class="mega"><div class="mega-in"><span class="mega-label">For students at Indian universities</span><div class="mega-grid">${megaIndia}</div></div></div></li>
+      <li><a href="${R}tools.html"${on('tools')}>Tools</a></li>
       <li class="has-mega mega-sub"><a href="${R}subjects.html"${on('subjects')}>Subjects${CARET}</a>
         <div class="mega"><div class="mega-in"><div class="mega-grid">${megaSub}</div>
           <div class="mega-foot"><span>We cover far more than these ten.</span><div><a href="${R}contact.html#quote">Check your subject ${ARR}</a><a href="${R}subjects.html">All subjects ${ARR}</a></div></div></div></div></li>
-      <li><a href="${R}index.html#process">How it works</a></li>
       <li><a href="${R}about.html"${on('about')}>About</a></li>
       <li><a href="${R}contact.html"${on('contact')}>Contact</a></li>
     </ul></nav>
     <div class="cta">
-      <a href="${quoteHref}" class="btn btn-primary magnetic">Get an instant quote <span class="arr">${ARR}</span></a>
+      <a href="${quoteHref}" class="btn btn-primary magnetic">Free consultation <span class="arr">${ARR}</span></a>
       <button class="burger" aria-label="Open menu"><i></i><i></i></button>
     </div>
   </div>
 </header>
 <div class="mobile-menu" aria-hidden="true">
-  <a href="${R}services.html">Services</a><a href="${R}subjects.html">Subjects</a><a href="${R}index.html#process">How it works</a><a href="${R}about.html">About</a><a href="${R}contact.html">Contact</a>
-  <a href="${quoteHref}" class="btn btn-primary">Get an instant quote</a>
+  <a href="${R}services.html">Services</a><a href="${R}services.html#india">India programmes</a><a href="${R}tools.html">Tools</a><a href="${R}subjects.html">Subjects</a><a href="${R}about.html">About</a><a href="${R}contact.html">Contact</a>
+  <a href="${quoteHref}" class="btn btn-primary">Book a free consultation</a>
 </div>
 <!--/HEADER-->`;
 }
@@ -412,18 +491,18 @@ function footer(R) {
     <div class="f-grid f5">
       <div>
         <a href="${R}index.html" class="logo"><img src="${R}assets/educationment-logo-horizontal-reversed.svg" alt="EducationMent"></a>
-        <p style="max-width:320px">Expert academic support for university students across the UK, USA, Australia, Dubai, New Zealand, Canada, Europe and India.</p>
+        <p style="max-width:320px">Mentoring, tutoring and software training for university students across the UK, USA, Australia, Dubai, New Zealand, Canada, Europe and India.</p>
       </div>
       <div><h4>Services</h4><ul>${SERVICES.map(s => `<li><a href="${R}services/${s.slug}.html">${esc(s.menu)}</a></li>`).join('')}</ul></div>
       <div><h4>Subjects</h4><ul>${SUBJECTS.map(s => `<li><a href="${R}subjects/${s.slug}.html">${esc(s.name === 'International Business Management' ? 'International Business' : s.name)}</a></li>`).join('')}</ul></div>
-      <div><h4>Company</h4><ul><li><a href="${R}about.html">About us</a></li><li><a href="${R}index.html#process">How it works</a></li><li><a href="${R}index.html#why">Why us</a></li><li><a href="${R}contact.html">Contact</a></li><li><a href="${R}privacy.html">Privacy policy</a></li><li><a href="${R}terms.html">Terms of service</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="${R}about.html">About us</a></li><li><a href="${R}tools.html">Tools we teach</a></li><li><a href="${R}index.html#process">How it works</a></li><li><a href="${R}index.html#why">Why us</a></li><li><a href="${R}contact.html">Contact</a></li><li><a href="${R}privacy.html">Privacy policy</a></li><li><a href="${R}terms.html">Terms of service</a></li></ul></div>
       <div class="f-contact"><h4>Talk to us</h4>
         <a href="#">${WA}WhatsApp: add number</a>
         <a href="#">${ic('mail', 2)}Email: add address</a>
         <p style="margin-top:6px">Support available 24/7</p>
       </div>
     </div>
-    <p class="f-note">EducationMent provides model work written by experts and academic guidance to support students' own learning. Clients are responsible for using our work in line with their institution's academic integrity policies.</p>
+    <p class="f-note">EducationMent provides tutoring, mentoring, feedback and software training. Students always produce and submit their own work. We do not write assignments, theses or papers for submission, and our guidance is designed to align with university academic integrity policies. Software names and logos belong to their owners and are shown only to identify the tools we teach.</p>
     <div class="f-bottom"><span>© 2026 EducationMent. All rights reserved.</span><a class="credit" href="https://www.magolabs.in" target="_blank" rel="noopener">Website by <b>Mago Labs</b></a></div>
   </div>
 </footer>
@@ -446,25 +525,28 @@ function scripts(R) {
 
 const CHECK_CHIP = t => `<span>${ic('check', 3)}${t}</span>`;
 
-const BRIEF_FIELD = `<div class="field"><label for="q-brief">Your Requirements</label><textarea id="q-brief" name="brief" rows="3" placeholder="Topic, guidelines, referencing style or anything else we should know"></textarea></div>`;
+const BRIEF_FIELD = `<div class="field"><label for="q-brief">What would you like help with?</label><textarea id="q-brief" name="brief" rows="3" placeholder="Your goals, topic, tools or anything else your mentor should know"></textarea></div>`;
 
-function quoteForm(svc = 'Research Paper', sub = SUB_OPTS[0], title = 'Get an instant quote') {
+// two tabs: academic mentoring, or software & tools training
+const TOOLS_OPT = 'Software & Tools Training';
+function quoteForm(svc = SERVICES[0].opt, sub = SUB_OPTS[0], title = 'Book a free consultation') {
+  const toolsTab = svc === TOOLS_OPT || ['Data Analysis Training', 'Programming Tutoring', 'Engineering Software'].includes(svc);
   return `<form class="quote" id="quote">
         <h3>${title}</h3>
-        <p class="qsub">Tell us about your project and an expert will reply with a price.</p>
-        <div class="tabs" data-i="${svc === 'Presentation & Poster' ? 1 : 0}" role="tablist"><button type="button"${svc === 'Presentation & Poster' ? '' : ' class="on"'}>${ic('pen', 2)}Writing</button><button type="button"${svc === 'Presentation & Poster' ? ' class="on"' : ''}>${ic('slides', 2)}Presentations</button></div>
-        <div class="field"><label for="q-svc">Service</label><select id="q-svc" name="service" data-default="${esc(svc === 'Presentation & Poster' ? 'Research Paper' : svc)}">${opts(SVC_OPTS, svc)}</select></div>
+        <p class="qsub">Tell us what you need and a mentor will reply with a plan and a clear price.</p>
+        <div class="tabs" data-i="${toolsTab ? 1 : 0}" role="tablist"><button type="button" data-svc="${esc(SERVICES[0].opt)}"${toolsTab ? '' : ' class="on"'}>${ic('cap', 2)}Mentoring</button><button type="button" data-svc="${TOOLS_OPT}"${toolsTab ? ' class="on"' : ''}>${ic('monitor', 2)}Tools training</button></div>
+        <div class="field"><label for="q-svc">Service</label><select id="q-svc" name="service" data-default="${esc(toolsTab ? SERVICES[0].opt : svc)}">${opts(SVC_OPTS, svc)}</select></div>
         <div class="row2">
           <div class="field"><label for="q-sub">Subject</label><select id="q-sub" name="subject">${opts(SUB_OPTS, sub)}</select></div>
-          <div class="field"><label for="q-words">Word count</label><input id="q-words" name="words" type="number" inputmode="numeric" placeholder="e.g. 3000" min="1"></div>
+          <div class="field"><label for="q-level">Level</label><select id="q-level" name="level">${opts(LEVEL_OPTS, LEVEL_OPTS[0])}</select></div>
         </div>
         <div class="row2">
-          <div class="field"><label for="q-date">Deadline</label><input id="q-date" name="deadline" type="date"></div>
+          <div class="field"><label for="q-date">Start by</label><input id="q-date" name="deadline" type="date"></div>
           <div class="field"><label for="q-contact">WhatsApp / Email</label><input id="q-contact" name="contact" type="text" autocomplete="email" placeholder="Your contact"></div>
         </div>
         ${BRIEF_FIELD}
-        <button class="btn btn-primary" type="submit">Get my instant quote <span class="arr">${ARR}</span></button>
-        <div class="fine"><span>${ic('check', 2.5)}No obligation</span><span>${ic('check', 2.5)}100% confidential</span><span>${ic('check', 2.5)}Matched to an expert</span></div>
+        <button class="btn btn-primary" type="submit">Book my free consultation <span class="arr">${ARR}</span></button>
+        <div class="fine"><span>${ic('check', 2.5)}Free first session</span><span>${ic('check', 2.5)}100% confidential</span><span>${ic('check', 2.5)}Matched to a mentor</span></div>
       </form>`;
 }
 
@@ -481,10 +563,10 @@ function pageHero({ crumbs, eyebrow, h1, lead, side, solo, ctas = true, R, bg })
       <h1 class="ph-in" style="margin-top:18px">${h1}</h1>
       <p class="lead ph-in">${lead}</p>
       ${ctas ? `<div class="hero-ctas ph-in">
-        <a href="#quote" class="btn btn-primary magnetic">Get my instant quote <span class="arr">${ARR}</span></a>
+        <a href="#quote" class="btn btn-primary magnetic">Book a free consultation <span class="arr">${ARR}</span></a>
         <a href="#" class="btn btn-ghost magnetic">${WA.replace('<svg', '<svg width="18" height="18"')}Chat on WhatsApp</a>
       </div>` : ''}
-      <div class="ph-chips ph-in">${CHECK_CHIP('Written by humans')}${CHECK_CHIP('Plagiarism free')}${CHECK_CHIP('100% pass guarantee')}${CHECK_CHIP('Confidential')}</div>
+      <div class="ph-chips ph-in">${CHECK_CHIP('Specialist mentors')}${CHECK_CHIP('1:1 and live')}${CHECK_CHIP('Integrity first')}${CHECK_CHIP('Confidential')}</div>
     </div>
     ${side ? `<div class="hero-visual">${side}</div>` : ''}
   </div>
@@ -508,10 +590,10 @@ function photoBand(src, h3, chips) {
 const STATS = `<section class="stats">
   <div class="wrap">
     <div class="stats-grid reveal-group">
-      <div class="stat"><div class="num"><span class="count" data-to="5000">0</span><em>+</em></div><p>Students supported</p><small>Over the last 5 years</small></div>
-      <div class="stat"><div class="num"><span class="count" data-to="15000">0</span><em>+</em></div><p>Projects completed</p><small>Across 10+ subjects</small></div>
-      <div class="stat"><div class="num"><span class="count" data-to="80">0</span><em>%+</em></div><p>Graded distinction</p><small>Of all work delivered</small></div>
-      <div class="stat"><div class="num"><span class="count" data-to="100">0</span><em>%</em></div><p>Pass guarantee</p><small>On every project</small></div>
+      <div class="stat"><div class="num"><span class="count" data-to="5000">0</span><em>+</em></div><p>Students mentored</p><small>Over the last 5 years</small></div>
+      <div class="stat"><div class="num"><span class="count" data-to="${ALL_TOOLS.length}">0</span><em>+</em></div><p>Tools & technologies</p><small>Taught by practitioners</small></div>
+      <div class="stat"><div class="num"><span class="count" data-to="10">0</span><em>+</em></div><p>Subjects covered</p><small>From nursing to networking</small></div>
+      <div class="stat"><div class="num"><span class="count" data-to="8">0</span></div><p>Regions served</p><small>Support in every time zone</small></div>
     </div>
   </div>
 </section>`;
@@ -520,15 +602,15 @@ const STEP = (n, icon, h, p, tag) => `<div class="step"><div class="node">${n}</
 const PROCESS = `<section class="sec process" id="process">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="eyebrow">How it works</span><h2 class="split">From brief to <span class="serif">brilliant</span> in four steps.</h2></div>
-      <p class="lead reveal">No complicated forms and no chasing. Message us, and a dedicated coordinator manages your project from start to finish.</p>
+      <div><span class="eyebrow">How it works</span><h2 class="split">From stuck to <span class="serif">confident</span> in four steps.</h2></div>
+      <p class="lead reveal">No complicated forms and no chasing. Message us, and a dedicated coordinator sets up your mentoring plan from day one.</p>
     </div>
     <div class="steps" id="steps">
       <div class="rail"><i></i></div>
-      ${STEP('01', 'upload', 'Share your brief', 'Send your topic, guidelines, rubric and deadline through the form or WhatsApp.', 'Takes 2 minutes')}
-      ${STEP('02', 'target', 'Get your quote', 'We review your requirements and send a clear, fixed price, with no hidden fees.', 'No obligation')}
-      ${STEP('03', 'pen', 'Your expert gets to work', 'A specialist in your subject researches and writes from scratch, with progress updates along the way.', 'Written by humans')}
-      ${STEP('04', 'award', 'Review & receive', 'Your work passes a quality and originality check, then lands in your inbox on time.', 'Delivered on time')}
+      ${STEP('01', 'chat', 'Tell us your goals', 'Share your course, brief, tools and deadline through the form or WhatsApp.', 'Takes 2 minutes')}
+      ${STEP('02', 'users', 'Meet your mentor', 'A free consultation with a specialist in your subject to map out a plan.', 'First session free')}
+      ${STEP('03', 'video', 'Learn by doing', 'Live sessions, guided practice and detailed feedback on your own drafts and code.', '1:1 and live')}
+      ${STEP('04', 'award', 'Submit with confidence', 'You produce work you understand and can defend, and skills that last.', 'Skills that stay')}
     </div>
   </div>
 </section>`;
@@ -549,16 +631,16 @@ function faq(items, title = 'Questions? <span class="serif">Answered.</span>', R
 </section>`;
 }
 
-function cta(R, h2 = 'Your next grade starts with <span class="serif">one message.</span>', quoteHref = '#quote') {
+function cta(R, h2 = 'Your next breakthrough starts with <span class="serif">one message.</span>', quoteHref = '#quote') {
   return `<section class="cta-sec" style="padding-top:clamp(90px,10vw,130px)">
   <div class="wrap">
     <div class="cta-box">
       <canvas class="cta-lines" aria-hidden="true"></canvas>
       <span class="eyebrow">Ready when you are</span>
       <h2 class="split">${h2}</h2>
-      <p class="lead">Share your brief today and get an instant quote from a subject expert. No obligation and no pressure, just work of the highest quality.</p>
+      <p class="lead">Book a free consultation with a mentor in your subject. No obligation and no pressure, just a clear plan to help you succeed.</p>
       <div class="hero-ctas">
-        <a href="${quoteHref}" class="btn btn-primary magnetic">Get my instant quote <span class="arr">${ARR}</span></a>
+        <a href="${quoteHref}" class="btn btn-primary magnetic">Book a free consultation <span class="arr">${ARR}</span></a>
         <a href="#" class="btn btn-ghost magnetic">Chat on WhatsApp</a>
       </div>
     </div>
@@ -576,41 +658,81 @@ const svcCard = (R, s, i) => `<a class="svc tilt" href="${R}services/${s.slug}.h
 
 const subjChips = R => `<div class="chips reveal-group">${SUBJECTS.map(s => `<a href="${R}subjects/${s.slug}.html">${ic(s.icon)}${esc(s.name)}</a>`).join('')}</div>`;
 
+// grouped tool logos; keys = which TOOLS groups to show (null = all); compact = a short teaser with a link to the full page
+function toolsBlock(R, keys, compact) {
+  const groups = keys ? TOOLS.filter(g => keys.includes(g.key)) : TOOLS;
+  const head = compact
+    ? `<div class="sec-head"><div><span class="eyebrow">Software & tools</span><h2 class="split">${ALL_TOOLS.length}+ tools, taught by <span class="serif">practitioners.</span></h2></div><p class="lead reveal">Hands-on training in the software your course and career depend on. <a href="${R}tools.html" style="color:var(--orange);font-weight:700">See every tool we teach</a></p></div>`
+    : `<div class="sec-head"><div><span class="eyebrow">Tools we teach</span><h2 class="split">Learn it in the software <span class="serif">you actually use.</span></h2></div><p class="lead reveal">Screen-shared sessions in the tools your course uses, with practice on your own files. <a href="${R}tools.html" style="color:var(--orange);font-weight:700">See all ${ALL_TOOLS.length}+ tools</a></p></div>`;
+  const body = compact ? toolMarquee(R) : `<div class="tool-groups reveal-group">${groups.map(g => `<div class="tg"><div class="tg-h"><span class="tg-ic">${ic(g.icon)}</span><div><h3>${esc(g.name)}</h3><p>${esc(g.blurb)}</p></div></div><div class="tl-grid">${g.items.map(t => toolTile(R, t)).join('')}</div></div>`).join('')}</div>`;
+  return `<section class="sec tools-sec">
+  <div class="wrap">
+    ${head}
+    ${body}
+  </div>
+</section>`;
+}
+
+// India programmes: two feature cards
+function indiaBlock(R) {
+  const card = s => `<a class="india-card tilt" href="${R}services/${s.slug}.html">
+        <span class="india-img" style="background-image:url('${R}assets/img/${s.img}.webp')" aria-hidden="true"></span>
+        <span class="ic">${ic(s.icon)}</span>
+        <h3>${esc(s.name)}</h3>
+        <p>${esc(s.short)}</p>
+        <ul>${s.incl.slice(0, 4).map(([, h]) => `<li>${ic('check', 3)}${esc(h)}</li>`).join('')}</ul>
+        <span class="more">Explore the programme <i>${ARR}</i></span>
+      </a>`;
+  return `<section class="sec india-sec" id="india">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">India programmes</span><h2 class="split">Built for students at <span class="serif">Indian universities.</span></h2></div>
+      <p class="lead reveal">Two mentoring programmes designed around the review, viva and publication requirements of Indian universities, UGC norms and AICTE curricula.</p>
+    </div>
+    <div class="india-grid reveal-group">
+      ${INDIA_SVC.map(card).join('\n      ')}
+    </div>
+  </div>
+</section>`;
+}
+
 /* ======================= pages ======================= */
 const pages = [];
 
 // service pages
 SERVICES.forEach((s, idx) => {
   const R = '../';
-  const related = [1, 2, 3].map(k => SERVICES[(idx + k) % SERVICES.length]);
-  const body = `${pageHero({ R, crumbs: [['Home', R + 'index.html'], ['Services', R + 'services.html'], [esc(s.menu)]], eyebrow: esc(s.name), h1: s.h1, lead: s.lead, side: quoteForm(s.opt) })}
+  const pool = s.india ? [...INDIA_SVC.filter(o => o !== s), ...MAIN_SVC] : MAIN_SVC.filter(o => o !== s);
+  const related = s.india ? pool.slice(0, 3) : [0, 1, 2].map(k => pool[(MAIN_SVC.indexOf(s) + k) % pool.length]);
+  const body = `${pageHero({ R, crumbs: [['Home', R + 'index.html'], s.india ? ['India programmes', R + 'services.html#india'] : ['Services', R + 'services.html'], [esc(s.menu)]], eyebrow: s.india ? 'For Indian universities' : esc(s.name), h1: s.h1, lead: s.lead, side: quoteForm(s.opt) })}
 ${STATS}
 <section class="sec" style="padding-top:40px">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="eyebrow">What's included</span><h2 class="split">Everything you need, <span class="serif">handled</span> by an expert.</h2></div>
-      <p class="lead reveal">Every project is matched to a specialist in your subject and built around your exact brief, rubric and deadline.</p>
+      <div><span class="eyebrow">What you'll learn</span><h2 class="split">Guidance at every step, <span class="serif">from</span> an expert.</h2></div>
+      <p class="lead reveal">You are matched to a specialist in your subject who builds the plan around your goals, course and deadline. You do the work; they make sure you do it well.</p>
     </div>
     <div class="incl-grid reveal-group">
       ${s.incl.map(([k, h, p], i) => `<div class="incl tilt"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="ic">${ic(k)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('\n      ')}
     </div>
   </div>
 </section>
-${photoBand(`${R}assets/img/svc-${s.slug}.webp`, 'Built around your brief, <span class="serif">not a template.</span>', ['Written by humans', 'Plagiarism free', 'Delivered on time'])}
+${photoBand(`${R}assets/img/${s.img}.webp`, 'Built around your goals, <span class="serif">not a template.</span>', ['Specialist mentors', 'Your work, your voice', 'Skills that last'])}
+${s.tools ? toolsBlock(R, TOOL_SETS[s.tools]) : ''}
 <section class="sec" style="background:#fff">
   <div class="wrap split2">
     <div>
       <span class="eyebrow">Who it's for</span>
       <h2 class="split" style="margin-top:18px">Support at <span class="serif">every</span> level.</h2>
-      <p class="lead reveal">Whatever stage you're at, you'll work with an expert who has studied at that level or above, in your subject.</p>
+      <p class="lead reveal">Whatever stage you're at, you'll learn from a mentor who has studied or worked at that level or above, in your field.</p>
       <div class="chips reveal-group">${s.levels.map(l => `<span><i class="dot"></i>${esc(l)}</span>`).join('')}</div>
       <p class="lead reveal" style="margin:34px 0 16px;font-size:15px">Available in every subject we cover:</p>
       ${subjChips(R)}
     </div>
     <div class="recv reveal">
-      <h3>What you receive</h3>
+      <h3>What you get</h3>
       <ul>${s.recv.map(r => `<li><i></i>${esc(r)}</li>`).join('')}</ul>
-      <a href="#quote" class="btn btn-primary magnetic">Get my instant quote <span class="arr">${ARR}</span></a>
+      <a href="#quote" class="btn btn-primary magnetic">Book a free consultation <span class="arr">${ARR}</span></a>
     </div>
   </div>
 </section>
@@ -619,7 +741,7 @@ ${faq([...s.faqs, ...GENERAL_FAQ.slice(0, 3)])}
 <section class="sec" style="padding-bottom:0">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="eyebrow">Related services</span><h2 class="split">Students also <span class="serif">ask</span> for.</h2></div>
+      <div><span class="eyebrow">Related services</span><h2 class="split">Students also <span class="serif">explore.</span></h2></div>
       <p class="lead reveal"><a href="${R}services.html" style="color:var(--orange);font-weight:700">View all services</a></p>
     </div>
     <div class="svc-grid three">
@@ -628,8 +750,8 @@ ${faq([...s.faqs, ...GENERAL_FAQ.slice(0, 3)])}
   </div>
 </section>
 ${cta(R)}`;
-  pages.push([`services/${s.slug}.html`, head(R, `${s.name.replace('&', 'and')} | EducationMent`, esc(s.lead), { path: `/services/${s.slug}`, og: `svc-${s.slug}`, priority: 0.9,
-    ld: [serviceLD(s.name, s.lead, `/services/${s.slug}`), crumbLD([['Home', '/'], ['Services', '/services'], [s.menu, `/services/${s.slug}`]]), faqLD([...s.faqs, ...GENERAL_FAQ.slice(0, 3)])] }) + header(R, 'services', '#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
+  pages.push([`services/${s.slug}.html`, head(R, `${s.name.replace('&', 'and')} | EducationMent`, esc(s.lead), { path: `/services/${s.slug}`, og: `svc-${s.slug}`, priority: s.india ? 0.95 : 0.9,
+    ld: [serviceLD(s.name, s.lead, `/services/${s.slug}`), crumbLD([['Home', '/'], ['Services', '/services'], [s.menu, `/services/${s.slug}`]]), faqLD([...s.faqs, ...GENERAL_FAQ.slice(0, 3)])] }) + header(R, s.india ? 'india' : 'services', '#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
 });
 
 // subject pages
@@ -637,13 +759,13 @@ SUBJECTS.forEach((s0) => {
   const s = { ...s0, name: s0.disp || s0.name };
   const R = '../';
   const others = SUBJECTS.filter(o => o !== s0);
-  const body = `${pageHero({ R, crumbs: [['Home', R + 'index.html'], ['Subjects', R + 'subjects.html'], [esc(s.name)]], eyebrow: `${esc(s.name)} experts`, h1: `${esc(s.name)} support from <span class="serif">real specialists.</span>`, lead: s.lead, side: quoteForm('Research Paper', s.opt), bg: `${R}assets/img/subj-${s0.slug}.webp` })}
+  const body = `${pageHero({ R, crumbs: [['Home', R + 'index.html'], ['Subjects', R + 'subjects.html'], [esc(s.name)]], eyebrow: `${esc(s.name)} mentors`, h1: `${esc(s.name)} tutoring from <span class="serif">real specialists.</span>`, lead: s.lead, side: quoteForm(SERVICES[1].opt, s.opt), bg: `${R}assets/img/subj-${s0.slug}.webp` })}
 ${STATS}
 <section class="sec" style="padding-top:40px">
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow">Topics we cover</span><h2 class="split">Deep expertise across <span class="serif">${esc(s.name)}.</span></h2></div>
-      <p class="lead reveal">These are some of the topics our ${esc(s.name.toLowerCase() === 'it' ? 'IT' : s.name)} experts support most often. If yours isn't listed, just ask.</p>
+      <p class="lead reveal">These are some of the topics our ${esc(s.name.toLowerCase() === 'it' ? 'IT' : s.name)} mentors teach most often. If yours isn't listed, just ask.</p>
     </div>
     <div class="topic-grid reveal-group">
       ${s.topics.map((t, i) => `<div class="topic"><span>${String(i + 1).padStart(2, '0')}</span><b>${esc(t)}</b></div>`).join('\n      ')}
@@ -654,10 +776,10 @@ ${STATS}
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow">Services</span><h2 class="split">Every service, <span class="serif">in ${esc(s.name.toLowerCase() === 'it' ? 'IT' : s.name)}.</span></h2></div>
-      <p class="lead reveal">From a single case study to a full doctoral thesis, every service is available with a specialist in your subject.</p>
+      <p class="lead reveal">From a single tutoring session to mentoring through a full doctoral thesis, every service is available with a specialist in your subject.</p>
     </div>
     <div class="svc-grid three">
-      ${SERVICES.map((o, i) => svcCard(R, o, i)).join('\n      ')}
+      ${MAIN_SVC.slice(0, 6).map((o, i) => svcCard(R, o, i)).join('\n      ')}
     </div>
   </div>
 </section>
@@ -666,18 +788,18 @@ ${STATS}
     <div>
       <span class="eyebrow">Referencing</span>
       <h2 class="split" style="margin-top:18px">The styles your <span class="serif">faculty</span> expects.</h2>
-      <p class="lead reveal">Our ${esc(s.name === 'IT' ? 'IT' : s.name)} experts work in the referencing styles most used in your field, and in any other style your module requires.</p>
+      <p class="lead reveal">Our ${esc(s.name === 'IT' ? 'IT' : s.name)} mentors teach the referencing styles most used in your field, and any other style your module requires.</p>
       <div class="chips reveal-group">${s.styles.map(l => `<span><i class="dot"></i>${l}</span>`).join('')}<span><i class="dot"></i>Any other style</span></div>
     </div>
     <div class="recv reveal">
-      <h3>Why students choose our ${esc(s.name === 'IT' ? 'IT' : s.name)} experts</h3>
-      <ul><li><i></i>Specialists with degrees in ${esc(s.name === 'IT' ? 'IT' : s.name)}</li><li><i></i>Every word written by a human, never AI</li><li><i></i>Original work, checked before delivery</li><li><i></i>100% pass guarantee on every project</li><li><i></i>WhatsApp support around the clock</li></ul>
-      <a href="#quote" class="btn btn-primary magnetic">Get my instant quote <span class="arr">${ARR}</span></a>
+      <h3>Why students choose our ${esc(s.name === 'IT' ? 'IT' : s.name)} mentors</h3>
+      <ul><li><i></i>Specialists with degrees in ${esc(s.name === 'IT' ? 'IT' : s.name)}</li><li><i></i>Live 1:1 sessions at a time that suits you</li><li><i></i>Detailed feedback on your own drafts</li><li><i></i>Training in the software your course uses</li><li><i></i>WhatsApp support around the clock</li></ul>
+      <a href="#quote" class="btn btn-primary magnetic">Book a free consultation <span class="arr">${ARR}</span></a>
     </div>
   </div>
 </section>
 ${PROCESS}
-${faq([[`Who will work on my ${s.name === 'IT' ? 'IT' : s.name} project?`, `A specialist with a degree in ${s.name === 'IT' ? 'IT' : s.name}, usually at Master's or PhD level, who knows the conventions and expectations of your field.`], ...GENERAL_FAQ])}
+${faq([[`Who will my ${s.name === 'IT' ? 'IT' : s.name} mentor be?`, `A specialist with a degree in ${s.name === 'IT' ? 'IT' : s.name}, usually at Master's or PhD level, who knows the conventions and expectations of your field.`], ...GENERAL_FAQ])}
 <section class="sec" style="padding-bottom:0">
   <div class="wrap">
     <div class="sec-head">
@@ -688,15 +810,39 @@ ${faq([[`Who will work on my ${s.name === 'IT' ? 'IT' : s.name} project?`, `A sp
   </div>
 </section>
 ${cta(R)}`;
-  pages.push([`subjects/${s.slug}.html`, head(R, `${s.name} Assignment Help | EducationMent`, esc(s.lead), { path: `/subjects/${s0.slug}`, og: `subj-${s0.slug}`, priority: 0.8,
-    ld: [serviceLD(`${s.name} academic support`, s.lead, `/subjects/${s0.slug}`), crumbLD([['Home', '/'], ['Subjects', '/subjects'], [s.name, `/subjects/${s0.slug}`]]),
-      faqLD([[`Who will work on my ${s.name} project?`, `A specialist with a degree in ${s.name}, usually at Master's or PhD level, who knows the conventions and expectations of your field.`], ...GENERAL_FAQ])] }) + header(R, 'subjects', '#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
+  pages.push([`subjects/${s.slug}.html`, head(R, `${s.name} Tutoring & Mentoring | EducationMent`, esc(s.lead), { path: `/subjects/${s0.slug}`, og: `subj-${s0.slug}`, priority: 0.8,
+    ld: [serviceLD(`${s.name} tutoring and mentoring`, s.lead, `/subjects/${s0.slug}`), crumbLD([['Home', '/'], ['Subjects', '/subjects'], [s.name, `/subjects/${s0.slug}`]]),
+      faqLD([[`Who will my ${s.name} mentor be?`, `A specialist with a degree in ${s.name}, usually at Master's or PhD level, who knows the conventions and expectations of your field.`], ...GENERAL_FAQ])] }) + header(R, 'subjects', '#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
 });
+
+// tools page
+{
+  const R = '';
+  const side = `<div class="ph-card"><h3>Popular right now</h3><div class="tl-grid mini">${[['python', 'Python'], ['spss', 'IBM SPSS'], ['powerbi', 'Power BI'], ['rstudio', 'RStudio'], ['solidworks', 'SolidWorks'], ['matlab', 'MATLAB'], ['react', 'React'], ['tableau', 'Tableau'], ['ansys', 'ANSYS']].map(t => toolTile(R, t)).join('')}</div></div>`;
+  const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Tools']], eyebrow: 'Software & tools training', h1: ALL_TOOLS.length + '+ tools, taught by <span class="serif">people who use them.</span>', lead: 'From SPSS and Python to SolidWorks and Cisco, learn the software your course and career depend on in live, screen-shared sessions, using your own data, code and models.', side })}
+${STATS}
+${toolsBlock(R, null)}
+<section class="sec" style="background:#fff">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">How training works</span><h2 class="split">Hands on, <span class="serif">from day one.</span></h2></div>
+      <p class="lead reveal">Every session is practical. You drive, your trainer guides, and you leave with notes and practice tasks.</p>
+    </div>
+    <div class="svc-grid three">
+      ${MAIN_SVC.filter(s => s.tools).map((o, i) => svcCard(R, o, i)).join('\n      ')}
+    </div>
+  </div>
+</section>
+${PROCESS}
+${faq([['Do I need to install anything first?', 'Your trainer will help you install the right version before your first session, including free student editions where they exist.'], ['Can I learn a tool from scratch?', 'Yes. Many students start with no experience at all. Sessions start from where you are.'], ['Can you help me with the tool on my own project?', 'Yes. Training on your own dataset, code or model is the fastest way to learn, and it is how most of our sessions work.'], ...GENERAL_FAQ.slice(2, 4)])}
+${cta(R)}`;
+  pages.push(['tools.html', head(R, 'Software & Tools Training | EducationMent', `Live training in ${ALL_TOOLS.length}+ tools: SPSS, R, Python, Power BI, Tableau, Excel, Java, React, Node.js, MySQL, MongoDB, Cisco, Kali Linux, SolidWorks, CATIA, AutoCAD, ANSYS, MATLAB and more.`, { path: '/tools', priority: 0.9, ld: [crumbLD([['Home', '/'], ['Tools', '/tools']])] }) + header(R, 'tools', '#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
+}
 
 // services overview
 {
   const R = '';
-  const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Services']], eyebrow: 'Our services', h1: 'Every kind of academic work, <span class="serif">handled by a specialist.</span>', lead: 'Nine services, one standard. From a short case study to a full doctoral thesis, you get an expert in your exact subject. Never a generalist, and never a machine.', side: quoteForm() })}
+  const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Services']], eyebrow: 'Our services', h1: 'Expert guidance for every stage <span class="serif">of your degree.</span>', lead: 'Mentoring, tutoring and software training from specialists in your exact subject. You stay the author of your work; we help you make it the best it can be.', side: quoteForm() })}
 ${STATS}
 <section class="sec services" style="padding-top:40px">
   <div class="wrap">
@@ -705,20 +851,22 @@ ${STATS}
       <p class="lead reveal">Every service is available in every subject we cover, at every level from undergraduate to PhD.</p>
     </div>
     <div class="svc-grid three">
-      ${SERVICES.map((o, i) => svcCard(R, o, i)).join('\n      ')}
+      ${MAIN_SVC.map((o, i) => svcCard(R, o, i)).join('\n      ')}
     </div>
   </div>
 </section>
+${indiaBlock(R)}
+${toolsBlock(R, null, true)}
 ${PROCESS}
 ${faq(GENERAL_FAQ)}
 ${cta(R)}`;
-  pages.push(['services.html', head(R, 'Academic Services | EducationMent', 'Dissertations, research papers, proposals, case studies, live sessions, business plans, annotated bibliographies, content writing, presentations and posters.', { path: '/services', og: 'services', priority: 0.9, ld: [crumbLD([['Home', '/'], ['Services', '/services']]), faqLD(GENERAL_FAQ)] }) + header(R, 'services', '#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
+  pages.push(['services.html', head(R, 'Mentoring & Tutoring Services | EducationMent', 'Dissertation mentoring, research and writing coaching, data analysis and programming tutoring, engineering software training, live tutoring, viva coaching, plus final-year project and PhD publication guidance in India.', { path: '/services', og: 'services', priority: 0.9, ld: [crumbLD([['Home', '/'], ['Services', '/services']]), faqLD(GENERAL_FAQ)] }) + header(R, 'services', '#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
 }
 
 // subjects overview
 {
   const R = '';
-  const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Subjects']], eyebrow: 'Subjects', h1: 'Specialists for <span class="serif">every discipline.</span>', lead: 'Your work is only ever handled by an expert with a degree in your field, who knows its conventions, its sources and what examiners look for.', side: quoteForm() })}
+  const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Subjects']], eyebrow: 'Subjects', h1: 'Specialists for <span class="serif">every discipline.</span>', lead: 'You learn from a mentor with a degree in your field, who knows its conventions, its sources and what examiners look for.', side: quoteForm() })}
 ${STATS}
 <section class="sec" style="padding-top:40px">
   <div class="wrap">
@@ -737,7 +885,7 @@ ${STATS}
 </section>
 ${PROCESS}
 ${cta(R)}`;
-  pages.push(['subjects.html', head(R, 'Subjects We Cover | EducationMent', 'Expert academic support in International Business Management, Computer Science, Medical, Mathematics, Finance, Sciences, Nursing, Law, Engineering and IT.', { path: '/subjects', og: 'subjects', priority: 0.9, ld: [crumbLD([['Home', '/'], ['Subjects', '/subjects']])] }) + header(R, 'subjects', '#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
+  pages.push(['subjects.html', head(R, 'Subjects We Cover | EducationMent', 'Tutoring and mentoring in International Business Management, Computer Science, Medical, Mathematics, Finance, Sciences, Nursing, Law, Engineering and IT.', { path: '/subjects', og: 'subjects', priority: 0.9, ld: [crumbLD([['Home', '/'], ['Subjects', '/subjects']])] }) + header(R, 'subjects', '#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
 }
 
 // about
@@ -747,25 +895,25 @@ ${cta(R)}`;
         <h3>EducationMent at a glance</h3>
         <div class="ph-stats">
           <div><b>5<em>+</em></b><span>Years of experience</span></div>
-          <div><b>5k<em>+</em></b><span>Students supported</span></div>
-          <div><b>15k<em>+</em></b><span>Projects completed</span></div>
+          <div><b>5k<em>+</em></b><span>Students mentored</span></div>
+          <div><b>${ALL_TOOLS.length}<em>+</em></b><span>Tools we teach</span></div>
           <div><b>8</b><span>Regions served</span></div>
         </div>
       </div>`;
   const VAL = (k, h, p) => `<div class="incl tilt"><span class="ic">${ic(k)}</span><h3>${h}</h3><p>${p}</p></div>`;
-  const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['About']], eyebrow: 'About EducationMent', h1: 'Five years of <span class="serif">distinction,</span> one student at a time.', lead: 'We are a global team of subject specialists helping university students reach the grades they are capable of, with expert work, honest guidance and support that never sleeps.', side, ctas: false })}
+  const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['About']], eyebrow: 'About EducationMent', h1: 'Five years of mentoring, <span class="serif">one student at a time.</span>', lead: 'We are a global team of subject specialists who teach, coach and mentor university students, so they can do their best work themselves.', side, ctas: false })}
 ${STATS}
 <section class="sec" style="padding-top:40px">
   <div class="wrap split2">
     <div class="story">
       <span class="eyebrow">Our story</span>
       <h2 class="split" style="margin:18px 0 26px">Built on one simple <span class="serif">belief.</span></h2>
-      <p class="reveal">EducationMent began with a simple belief: <b>every student deserves access to a true expert in their subject.</b> Not a generalist, not a template and never a machine.</p>
+      <p class="reveal">EducationMent began with a simple belief: <b>every student deserves access to a true expert in their subject.</b> Someone who can explain it clearly, answer the hard questions and show them how it is done.</p>
       <p class="reveal">Over the last five years that belief has grown into a global team of specialists, supporting <b>more than 5,000 students</b> across the UK, USA, Australia, Dubai, New Zealand, Canada, Europe and India.</p>
-      <p class="reveal">Together we have completed <b>more than 15,000 projects</b>, and over 80% of our work has been graded at distinction level. We are proud of those numbers, but we are prouder of the students behind them.</p>
+      <p class="reveal">Today our mentors teach everything from research methods and academic writing to <b>${ALL_TOOLS.length}+ tools</b> like SPSS, Python, Power BI and SolidWorks. We measure success by what our students can do on their own afterwards.</p>
     </div>
     <div class="bigquote photo reveal" style="background-image:linear-gradient(10deg,rgba(5,15,39,.95) 25%,rgba(5,15,39,.2) 100%),url('assets/img/about-campus.webp')">
-      <blockquote>Our standard has never changed: <span>work good enough for a distinction,</span> written by a human who genuinely knows the subject.</blockquote>
+      <blockquote>Our standard has never changed: <span>we teach, you create.</span> Your work stays yours, and the skills stay with you.</blockquote>
       <cite>The EducationMent team</cite>
     </div>
   </div>
@@ -774,15 +922,15 @@ ${STATS}
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow">What we stand for</span><h2 class="split">The values behind <span class="serif">every project.</span></h2></div>
-      <p class="lead reveal">Four principles guide how we hire experts, take on projects and look after every student who trusts us.</p>
+      <p class="lead reveal">These principles guide how we hire mentors, plan sessions and look after every student who trusts us.</p>
     </div>
     <div class="incl-grid reveal-group">
-      ${VAL('award', 'Expertise first', 'Every expert holds a degree in the subject they work on, usually at Master\'s or PhD level.')}
-      ${VAL('user', 'Human by design', 'Every word is researched and written by a real person. We never use AI writing tools.')}
-      ${VAL('shield', 'Integrity', 'Original work, honest advice and complete confidentiality, every single time.')}
-      ${VAL('clock', 'Always on time', 'Deadlines matter to you, so they matter just as much to us.')}
+      ${VAL('award', 'Expertise first', 'Every mentor holds a degree in the subject they teach, usually at Master\'s or PhD level.')}
+      ${VAL('user', 'You stay the author', 'We teach, explain and give feedback. We never write work for you to submit.')}
+      ${VAL('shield', 'Integrity', 'Honest advice, guidance that respects your university\'s rules and complete confidentiality.')}
+      ${VAL('clock', 'Built around you', 'Sessions planned around your deadlines, your time zone and your pace.')}
       ${VAL('chat', 'Always available', 'Real people on WhatsApp around the clock, in every time zone we serve.')}
-      ${VAL('target', 'Results that last', 'We measure success by your grades and by how much you learn along the way.')}
+      ${VAL('target', 'Skills that last', 'We measure success by how confident and capable you are when you work on your own.')}
     </div>
   </div>
 </section>
@@ -800,7 +948,7 @@ ${STATS}
   </div>
 </section>
 ${cta(R, 'Join thousands of students who <span class="serif">aim higher.</span>', 'contact.html#quote')}`;
-  pages.push(['about.html', head(R, 'About Us | EducationMent', 'Five years, 5,000+ students and 15,000+ projects across eight regions. Meet the team of subject specialists behind EducationMent.', { path: '/about', og: 'about', priority: 0.7, ld: [crumbLD([['Home', '/'], ['About', '/about']])] }) + header(R, 'about', 'contact.html#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R, true)]);
+  pages.push(['about.html', head(R, 'About Us | EducationMent', 'Five years and 5,000+ students mentored across eight regions. Meet the team of subject specialists behind EducationMent.', { path: '/about', og: 'about', priority: 0.7, ld: [crumbLD([['Home', '/'], ['About', '/about']])] }) + header(R, 'about', 'contact.html#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R, true)]);
 }
 
 // contact
@@ -810,41 +958,41 @@ ${cta(R, 'Join thousands of students who <span class="serif">aim higher.</span>'
         <h3>Talk to a real person</h3>
         <a href="#"><span class="ci">${WA}</span><span><b>WhatsApp</b><small>Add your number here · fastest reply</small></span></a>
         <a href="#"><span class="ci">${ic('mail', 2)}</span><span><b>Email</b><small>Add your email address here</small></span></a>
-        <a href="services/live-sessions.html"><span class="ci">${ic('video', 2)}</span><span><b>Book a live session</b><small>1:1 video call with an expert</small></span></a>
+        <a href="services/live-sessions.html"><span class="ci">${ic('video', 2)}</span><span><b>Book a live session</b><small>1:1 video call with a mentor</small></span></a>
         <div class="hours"><i></i>Online now · 24/7, every day of the year</div>
       </div>`;
-  const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Contact']], eyebrow: 'Contact us', h1: 'Let\'s talk about your <span class="serif">project.</span>', lead: 'Share your brief for an instant quote, or message us on WhatsApp. A real person replies within minutes, any time of day or night.', side, ctas: false })}
+  const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Contact']], eyebrow: 'Contact us', h1: 'Let\'s talk about your <span class="serif">goals.</span>', lead: 'Book a free consultation or message us on WhatsApp. A real person replies within minutes, any time of day or night.', side, ctas: false })}
 <section class="sec" id="quote" style="padding-top:80px">
   <div class="wrap contact-wrap">
     <form class="contact-form cf">
-      <h2>Get an instant quote</h2>
-      <p>Tell us about your project. The more detail you share, the more accurate your quote will be.</p>
+      <h2>Book a free consultation</h2>
+      <p>Tell us what you are working on and where you need help. The more you share, the better we can match your mentor.</p>
       <div class="cf-grid">
         <div><label for="c-name">Your name</label><input id="c-name" type="text" placeholder="Full name"></div>
         <div><label for="c-contact">WhatsApp or email</label><input id="c-contact" type="text" placeholder="How should we reach you?"></div>
-        <div><label for="c-svc">Service</label><select id="c-svc">${opts(SVC_OPTS, 'Research Paper')}</select></div>
+        <div><label for="c-svc">Service</label><select id="c-svc">${opts(SVC_OPTS, SERVICES[0].opt)}</select></div>
         <div><label for="c-sub">Subject</label><select id="c-sub">${opts(SUB_OPTS, SUB_OPTS[0])}</select></div>
-        <div><label for="c-level">Level</label><select id="c-level">${opts(['Undergraduate', 'Master\'s', 'MBA', 'PhD', 'Other'], 'Undergraduate')}</select></div>
+        <div><label for="c-level">Level</label><select id="c-level">${opts(LEVEL_OPTS, LEVEL_OPTS[0])}</select></div>
         <div><label for="c-country">Country</label><select id="c-country">${opts(['United Kingdom', 'United States', 'Australia', 'Dubai', 'New Zealand', 'Canada', 'Europe', 'India', 'Other'], 'United Kingdom')}</select></div>
-        <div><label for="c-words">Word count</label><input id="c-words" type="number" placeholder="e.g. 3000" min="0"></div>
-        <div><label for="c-date">Deadline</label><input id="c-date" type="date"></div>
-        <div class="full"><label for="c-msg">Project details</label><textarea id="c-msg" placeholder="Topic, requirements, referencing style and anything else we should know"></textarea></div>
-        <label class="cf-drop full">${ic('upload', 2)}<span><b style="color:var(--ink)">Attach your brief or rubric</b><br>PDF, Word or images. Optional.</span><input type="file" multiple hidden></label>
+        <div><label for="c-mode">Preferred format</label><select id="c-mode">${opts(['Live 1:1 sessions', 'Written feedback', 'Both', 'Not sure yet'], 'Live 1:1 sessions')}</select></div>
+        <div><label for="c-date">Start by</label><input id="c-date" type="date"></div>
+        <div class="full"><label for="c-msg">Project details</label><textarea id="c-msg" placeholder="Your course, topic, tools and what you would like to learn or improve"></textarea></div>
+        <label class="cf-drop full">${ic('upload', 2)}<span><b style="color:var(--ink)">Attach your course outline or rubric</b><br>PDF, Word or images. Optional.</span><input type="file" multiple hidden></label>
       </div>
       <div class="cf-foot">
-        <small>${'No obligation · 100% confidential · Matched to an expert'}</small>
-        <button class="btn btn-primary" type="submit">Get my instant quote <span class="arr">${ARR}</span></button>
+        <small>${'Free first session · 100% confidential · Matched to a mentor'}</small>
+        <button class="btn btn-primary" type="submit">Book a free consultation <span class="arr">${ARR}</span></button>
       </div>
     </form>
     <div class="side-stack">
-      <div class="side-card dark"><h3>What happens next?</h3><p>Our coordinator reviews your brief, matches you with a specialist in your subject and sends a clear, fixed quote. There is no obligation to go ahead.</p><div class="hours"><i></i>Typical reply in minutes</div></div>
-      <div class="side-card"><h3>Every project includes</h3><ul><li>Work written by a human expert</li><li>Original work, checked before delivery</li><li>100% pass guarantee</li><li>Complete confidentiality</li><li>WhatsApp support 24/7</li></ul></div>
+      <div class="side-card dark"><h3>What happens next?</h3><p>Our coordinator reviews your goals, matches you with a specialist in your subject and sets up a free consultation. There is no obligation to go ahead.</p><div class="hours"><i></i>Typical reply in minutes</div></div>
+      <div class="side-card"><h3>Every mentoring plan includes</h3><ul><li>A mentor matched to your subject</li><li>Live sessions and written feedback</li><li>Training in your course's software</li><li>Complete confidentiality</li><li>WhatsApp support 24/7</li></ul></div>
       <div class="side-card"><h3>Regions we serve</h3><p>UK · USA · Australia · Dubai · New Zealand · Canada · Europe · India</p></div>
     </div>
   </div>
 </section>
 ${faq(GENERAL_FAQ)}`;
-  pages.push(['contact.html', head(R, 'Contact Us | EducationMent', 'Get an instant quote or talk to an expert on WhatsApp, 24/7.', { path: '/contact', og: 'contact', priority: 0.8, ld: [crumbLD([['Home', '/'], ['Contact', '/contact']]), faqLD(GENERAL_FAQ)] }) + header(R, 'contact', '#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
+  pages.push(['contact.html', head(R, 'Contact Us | EducationMent', 'Book a free consultation or talk to a mentor on WhatsApp, 24/7.', { path: '/contact', og: 'contact', priority: 0.8, ld: [crumbLD([['Home', '/'], ['Contact', '/contact']]), faqLD(GENERAL_FAQ)] }) + header(R, 'contact', '#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
 }
 
 // legal drafts
@@ -862,23 +1010,23 @@ function legal(file, title, intro, sections) {
   pages.push([file, head(R, `${title} | EducationMent`, intro, { path: p, priority: 0.3, ld: [crumbLD([['Home', '/'], [title, p]])] }) + header(R, '', 'contact.html#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
 }
 legal('privacy.html', 'Privacy Policy', 'How EducationMent collects, uses and protects your personal information.', [
-  ['Who we are', ['EducationMent ("we", "us") provides academic support services to university students. For questions about this policy, contact us at [email address].']],
-  ['Information we collect', ['We collect only what we need to deliver your project and support you:', ['Contact details such as your name, email address and WhatsApp number', 'Project details such as your subject, brief, files and deadline', 'Payment confirmation details processed by our payment provider', 'Basic website usage data collected through cookies']]],
-  ['How we use your information', ['We use your information to prepare quotes, deliver your project, communicate with you, process payments and improve our service. We never sell your information.']],
-  ['Confidentiality', ['Your identity, files and conversations are kept strictly confidential. Experts working on your project see only what they need to complete it.']],
-  ['How long we keep it', ['We keep project information only as long as needed to provide the service and meet legal obligations, then delete it securely.']],
+  ['Who we are', ['EducationMent ("we", "us") provides tutoring, mentoring and software training to university students. For questions about this policy, contact us at [email address].']],
+  ['Information we collect', ['We collect only what we need to run your sessions and support you:', ['Contact details such as your name, email address and WhatsApp number', 'Course details such as your subject, goals, files you share for feedback and your timeline', 'Payment confirmation details processed by our payment provider', 'Basic website usage data collected through cookies']]],
+  ['How we use your information', ['We use your information to match you with a mentor, schedule sessions, communicate with you, process payments and improve our service. We never sell your information.']],
+  ['Confidentiality', ['Your identity, files and conversations are kept strictly confidential. Your mentor sees only what they need to support you.']],
+  ['How long we keep it', ['We keep session information only as long as needed to provide the service and meet legal obligations, then delete it securely.']],
   ['Your rights', ['Depending on where you live, you may have the right to access, correct or delete your personal data, and to object to or restrict how we use it. To make a request, contact us at [email address].']],
   ['Cookies', ['We use essential cookies to run the website and optional analytics cookies to understand how it is used. You can control cookies through your browser settings.']],
   ['Changes to this policy', ['We may update this policy from time to time. The latest version will always be available on this page.']],
 ]);
 legal('terms.html', 'Terms of Service', 'The terms that apply when you use EducationMent and our services.', [
-  ['Our services', ['EducationMent provides academic support, including model work written by subject experts, editing, guidance and live sessions. All work is provided to support your own learning and research.']],
-  ['Academic integrity', ['You agree to use any work we provide as a reference and learning aid, in line with the academic integrity policies of your institution. You are responsible for how you use the work you receive.']],
-  ['Orders and quotes', ['Quotes are based on the information you provide, including the type of work, subject, length and deadline. Changes to your brief after an order is confirmed may affect the price or delivery date.']],
-  ['Payment', ['Payment terms, accepted methods and any deposit requirements will be confirmed with your quote. [Add your payment terms.]']],
-  ['Pass guarantee and revisions', ['If the work does not meet the pass standard set out in your original brief, we will revise it. Requests must be made within [number] days of delivery and must relate to the original brief. [Add the full conditions of your guarantee.]']],
+  ['Our services', ['EducationMent provides tutoring, mentoring, feedback on your own drafts, software training and live sessions. We do not write assignments, theses, papers or code for students to submit as their own.']],
+  ['Academic integrity', ['You remain the author of all work you submit. You agree to use our guidance in line with the academic integrity policies of your institution, and to tell us if your course places limits on outside help so we can respect them. We will decline any request to produce work for submission.']],
+  ['Bookings and pricing', ['Prices are based on the service, subject, level and number of sessions you choose, and are confirmed before anything starts. Your first consultation is free.']],
+  ['Payment', ['Payment terms and accepted methods will be confirmed when you book. [Add your payment terms.]']],
+  ['Rescheduling and cancellations', ['Sessions can be rescheduled with at least [number] hours\' notice. [Add your full rescheduling and cancellation conditions.]']],
   ['Refunds', ['[Add your refund policy, including when refunds apply and how to request one.]']],
-  ['Confidentiality', ['We keep your personal details and project files strictly confidential, as described in our Privacy Policy.']],
+  ['Confidentiality', ['We keep your personal details and files strictly confidential, as described in our Privacy Policy.']],
   ['Limitation of liability', ['[Add your limitation of liability clause, reviewed by a lawyer.]']],
   ['Contact', ['For any questions about these terms, contact us at [email address] or on WhatsApp at [number].']],
 ]);
@@ -927,11 +1075,11 @@ SUBJECTS.forEach(s => {
   if (home.includes(open) && !home.includes(`subj-${s.slug}-sm.webp`)) home = home.replace(open, `${open}<span class="sub-bg" style="background-image:url('assets/img/subj-${s.slug}-sm.webp')" aria-hidden="true"></span>`);
 });
 if (!home.includes('class="photo-band"')) {
-  home = home.replace('<!-- ================= PROCESS ================= -->', photoBand('assets/img/home-library.webp', 'Real research. Real sources. <span class="serif">Real experts.</span>', ['10+ subjects', '8 regions', '5 years of distinction']) + '\n\n<!-- ================= PROCESS ================= -->');
+  home = home.replace('<!-- ================= PROCESS ================= -->', photoBand('assets/img/home-library.webp', 'Real research. Real sources. <span class="serif">Real experts.</span>', ['10+ subjects', '8 regions', '5 years of mentoring']) + '\n\n<!-- ================= PROCESS ================= -->');
 }
 // homepage quote form: requirements box above the submit button
 if (!home.includes('name="brief"')) {
-  home = home.replace('<button class="btn btn-primary" type="submit">Get my instant quote', BRIEF_FIELD.replace('<label>', '<label for="f-brief">').replace('<textarea ', '<textarea id="f-brief" ') + '\n        <button class="btn btn-primary" type="submit">Get my instant quote');
+  home = home.replace('<button class="btn btn-primary" type="submit">Book a free consultation', BRIEF_FIELD.replace('<label>', '<label for="f-brief">').replace('<textarea ', '<textarea id="f-brief" ') + '\n        <button class="btn btn-primary" type="submit">Book a free consultation');
 }
 home = home.replace('<select id="f-svc">', '<select id="f-svc" name="service">').replace('<select id="f-sub">', '<select id="f-sub" name="subject">');
 home = home.replace(/<form class="quote" onsubmit="[^"]*">/, '<form class="quote">');
@@ -940,12 +1088,65 @@ home = home.replace('<canvas id="ctaCanvas" aria-hidden="true">', '<canvas class
 home = home.replace('<input id="f-wa" type="text"', '<input id="f-wa" name="contact" type="text" autocomplete="email"');
 home = home.replace('<input id="f-date" type="date">', '<input id="f-date" name="deadline" type="date">');
 home = home.replace('<input id="f-words" type="number" placeholder="e.g. 3000" min="0">', '<input id="f-words" name="words" type="number" inputmode="numeric" placeholder="e.g. 3000" min="1">');
+
+/* ======================= homepage sections (rebuilt from data on every run) ======================= */
+const SEC = n => '<!-- ================= ' + n + ' ================= -->';
+function swapSection(name, html) {
+  const a = home.indexOf(SEC(name)); if (a < 0) throw new Error('homepage section not found: ' + name);
+  let z = home.indexOf('<!-- =================', a + 10); const m = home.indexOf('</main>', a);
+  if (z < 0 || m < z) z = m;
+  home = home.slice(0, a) + SEC(name) + '\n' + html.trim() + '\n\n' + home.slice(z);
+}
+const HOME_FAQ = [
+  GENERAL_FAQ[0], GENERAL_FAQ[1],
+  ['What are live sessions?', 'Live sessions are 1:1 video calls with a subject mentor. Use them to understand a difficult topic, get feedback on your own draft, learn a piece of software or prepare for an exam or viva.'],
+  ['Which software and tools do you teach?', 'More than ' + ALL_TOOLS.length + ', including SPSS, R, Python, Power BI, Tableau, Excel, Java, React, Node.js, MySQL, MongoDB, Cisco, Kali Linux, SolidWorks, CATIA, AutoCAD, ANSYS and MATLAB.'],
+  ['Do you support students at Indian universities?', 'Yes. We run dedicated final-year project mentoring for B.Tech, BE, BCA, MCA, M.Tech, MBA and M.Sc students, and research and publication guidance for PhD scholars.'],
+  GENERAL_FAQ[2], GENERAL_FAQ[3], GENERAL_FAQ[4],
+];
+{
+  // hero copy
+  home = home.replace(/<span class="line"><span>Academic work,<\/span><\/span>\s*<span class="line"><span>done to a<\/span><\/span>\s*<span class="line"><span><span class="serif">distinction(<svg[\s\S]*?<\/svg>)<\/span> standard\.<\/span><\/span>/,
+    '<span class="line"><span>Learn from experts.</span></span>\n        <span class="line"><span>Do your own</span></span>\n        <span class="line"><span><span class="serif">best$1</span> work.</span></span>');
+  home = home.replace(/<p class="lead h-fade">[\s\S]*?<\/p>/, '<p class="lead h-fade">Dissertation mentoring, writing coaching and hands-on training in ' + ALL_TOOLS.length + '+ tools, from SPSS and Python to SolidWorks, with <b>subject specialists in 10+ disciplines</b>. You do the work. We make sure you do it brilliantly.</p>');
+  home = home.replace(/(<div class="hero-ctas h-fade">\s*<a href="#quote" class="btn btn-primary magnetic">)[^<]*/, '$1Book a free consultation ');
+  home = home.replace(/<div class="hero-proof h-fade">[\s\S]*?<\/div>\s*<\/div>\s*<div class="hero-visual"/, '<div class="hero-proof h-fade">\n        <div><b>5k<em>+</em></b><span>Students mentored</span></div>\n        <div><b>' + ALL_TOOLS.length + '<em>+</em></b><span>Tools we teach</span></div>\n        <div><b>24<em>/7</em></b><span>WhatsApp support</span></div>\n      </div>\n    </div>\n    <div class="hero-visual"');
+  home = home.replace(/<div><b>Written 100% by humans<\/b><span>Zero AI\. Zero recycling\.<\/span><\/div>/, '<div><b>Integrity first</b><span>We teach. You create.</span></div>');
+  home = home.replace(/<form class="quote"[\s\S]*?<\/form>/, quoteForm().replace(' id="quote"', '').replace(/\n {8}/g, '\n        '));
+  home = home.replace('<span class="lbl">Your project <em>On track</em></span><strong id="stage">Brief reviewed</strong>', '<span class="lbl">Your progress <em>On track</em></span><strong id="stage">Goals mapped</strong>');
+  home = home.split(encodeURIComponent("Hi EducationMent, I'd like a quote for my assignment.").replace(/'/g, "'")).join(encodeURIComponent(WA_TEXT));
+
+  swapSection('STATS', STATS);
+
+  const feat = MAIN_SVC[0];
+  const card = (s, i) => '<article class="svc tilt">\n        <span class="idx">' + String(i + 1).padStart(2, '0') + '</span>' + (s.live ? '\n        <span class="live-pill">LIVE</span>' : '') + '\n        <span class="ic">' + ic(s.icon) + '</span>\n        <h3>' + esc(s.name) + '</h3>\n        <p>' + esc(s.short) + '</p>\n        <a class="more" href="services/' + s.slug + '.html">' + (s.live ? 'Book a session' : 'Learn more') + ' <i>' + ARR + '</i></a>\n      </article>';
+  swapSection('SERVICES', '<section class="sec services" id="services" style="background:var(--paper)">\n  <div class="wrap">\n    <div class="sec-head">\n      <div><span class="eyebrow">What we do</span><h2 class="split">Expert guidance for <span class="serif">every</span> stage of your degree.</h2></div>\n      <p class="lead reveal">Mentoring, tutoring and software training from a specialist in your exact subject. You stay the author of your work; we help you make it the best it can be.</p>\n    </div>\n    <div class="svc-grid">\n      <article class="svc feature tilt">\n        <span class="idx">01</span>\n        <span class="ic">' + ic(feat.icon) + '</span>\n        <h3>' + esc(feat.name) + '</h3>\n        <p>A mentor with a PhD or Master\'s in your field guides you from proposal to viva: shaping your question and method, training you in your analysis software and giving detailed feedback on every chapter you write.</p>\n        <ul class="chapters" aria-hidden="true">\n          <li class="ok"><i></i>Research question agreed<small>Done</small></li>\n          <li class="ok"><i></i>Literature map reviewed<small>Done</small></li>\n          <li class="ok"><i></i>Methodology session<small>Done</small></li>\n          <li class="now"><i></i>SPSS analysis training<small>This week</small></li>\n          <li><i></i>Mock viva<small>Next</small></li>\n        </ul>\n        <div class="tags"><span>Undergraduate</span><span>Master\'s</span><span>PhD</span><span>Viva prep</span></div>\n        <a class="more" href="services/' + feat.slug + '.html" style="margin-top:26px">Meet your mentor <i>' + ARR + '</i></a>\n      </article>\n      ' + MAIN_SVC.slice(1).map((s, i) => card(s, i + 1)).join('\n      ') + '\n    </div>\n  </div>\n</section>\n\n' + indiaBlock(''));
+
+  swapSection('STATEMENT', '<section class="statement">\n  <div class="wrap">\n    <span class="eyebrow">Our standard</span>\n    <p id="statement" style="margin-top:22px">Five years. Thousands of students across eight regions. And one standard we refuse to lower: <span class="acc">we</span> <span class="acc">teach,</span> <span class="acc">you</span> <span class="acc">create.</span></p>\n  </div>\n</section>\n\n' + photoBand('assets/img/home-library.webp', 'Real research. Real skills. <span class="serif">Real mentors.</span>', ['10+ subjects', '8 regions', '5 years of mentoring']) + '\n\n' + toolsBlock('', null, true));
+
+  swapSection('PROCESS', PROCESS);
+  home = home.replace("<p class=\"lead reveal\">Your work is only ever handled by an expert with a degree in your field, who knows its conventions, its sources and what examiners look for.</p>", "<p class=\"lead reveal\">You learn from a mentor with a degree in your field, who knows its conventions, its sources and what examiners look for.</p>");
+
+  const seal = (home.match(/<svg class="seal"[\s\S]*?<\/svg>/) || [''])[0].split('PASS GUARANTEE').join('INTEGRITY FIRST');
+  const why = (k, h, p) => '<div class="why-item"><span class="ic">' + ic(k) + '</span><h3>' + h + '</h3><p>' + p + '</p></div>';
+  swapSection('WHY', '<section class="sec why" id="why">\n  <div class="wrap why-grid">\n    <div class="why-left">\n      <span class="eyebrow">Why EducationMent</span>\n      <h2 class="split" style="margin-top:18px">Mentoring you can <span class="serif">trust,</span> by design.</h2>\n      <p class="lead reveal">Students and parents choose us because we are clear about what we do, and what we never do.</p>\n      <div class="guarantee reveal">\n        ' + seal + '\n        <h3>Our integrity promise</h3>\n        <p>We teach, coach and give feedback. We never write work for you to submit, so everything you hand in is genuinely yours.</p>\n      </div>\n    </div>\n    <div class="why-list reveal-group">\n      ' + [
+    why('award', 'Real specialists', 'Mentors with Master\'s and PhD degrees, matched to your exact subject and level.'),
+    why('video', 'Live and 1:1', 'Screen-shared sessions where you learn by doing, at a time that suits your time zone.'),
+    why('monitor', ALL_TOOLS.length + '+ tools', 'From SPSS and Python to SolidWorks and Cisco, taught by people who use them every day.'),
+    why('shield', 'Strictly confidential', 'Your identity, files and conversations stay private and are never shared.'),
+    why('edit', 'Feedback that teaches', 'Detailed comments on your own drafts and code, with clear next steps.'),
+    why('chat', '24/7 support', 'Real people on WhatsApp around the clock, in every time zone we serve.'),
+  ].join('\n      ') + '\n      <div class="why-item wide">\n        <span class="ic">' + ic('check') + '</span>\n        <table class="compare">\n          <thead><tr><th></th><th>EducationMent</th><th>Typical sites</th></tr></thead>\n          <tbody>\n            <tr><td>Mentor in your subject</td><td>Always</td><td>Generalists</td></tr>\n            <tr><td>Live 1:1 teaching</td><td>Included</td><td>Rarely</td></tr>\n            <tr><td>You stay the author</td><td>Always</td><td>Not always</td></tr>\n            <tr><td>Direct WhatsApp access</td><td>24/7</td><td>Ticket queues</td></tr>\n          </tbody>\n        </table>\n      </div>\n    </div>\n  </div>\n</section>');
+
+  swapSection('FAQ', faq(HOME_FAQ).replace('<a href="#" class="btn btn-dark', '<a href="' + WA_URL + '" target="_blank" rel="noopener" class="btn btn-dark'));
+  swapSection('CTA', cta('').replace(' style="padding-top:clamp(90px,10vw,130px)"', '').replace('<a href="#" class="btn btn-ghost', '<a href="' + WA_URL + '" target="_blank" rel="noopener" class="btn btn-ghost'));
+}
 // homepage head (SEO, social, structured data) and self hosted scripts, regenerated on every build
 const homeFaq = [...home.matchAll(/<div class="qa[^"]*"><button>([\s\S]*?)<i><\/i><\/button><div class="a"><p>([\s\S]*?)<\/p>/g)].map(m => [m[1], m[2]]);
 let bodyRest = home.slice(home.indexOf('<body>') + 6).replace(/^\s*<a class="skip"[^>]*>[^<]*<\/a>\s*/, '\n');
 bodyRest = bodyRest.slice(0, bodyRest.indexOf('<script src=')).trimEnd() + '\n' + scripts('');
-home = head('', 'EducationMent | Expert Academic Support for University Students',
-  'Research papers, dissertations, case studies, business plans, presentations and live sessions with subject specialists in 10+ disciplines. Original work, written by humans, for students in the UK, USA, Australia, UAE, New Zealand, Canada, Europe and India.',
+home = head('', 'EducationMent | Academic Mentoring, Tutoring & Software Training',
+  `Dissertation mentoring, writing coaching and hands-on training in ${ALL_TOOLS.length}+ tools, from SPSS and Python to SolidWorks, with subject specialists. Final-year project and PhD publication guidance for Indian universities.`,
   { path: '/', og: 'default', priority: 1.0, home: true, ld: [WEBSITE_LD, faqLD(homeFaq)] }) + bodyRest.replace(/^\n+/, '');
 fs.writeFileSync(path.join(ROOT, 'index.html'), finalize(home));
 
@@ -957,10 +1158,10 @@ fs.writeFileSync(path.join(ROOT, 'index.html'), finalize(home));
   <div class="wrap">
     <div class="nf-actions reveal">
       <a href="/index.html" class="btn btn-dark magnetic">Back to the homepage <span class="arr">${ARR}</span></a>
-      <a href="/contact.html#quote" class="btn btn-primary magnetic">Get an instant quote <span class="arr">${ARR}</span></a>
+      <a href="/contact.html#quote" class="btn btn-primary magnetic">Book a free consultation <span class="arr">${ARR}</span></a>
     </div>
     <h2 class="nf-h">Popular services</h2>
-    <div class="chips reveal-group">${SERVICES.map(s => `<a href="/services/${s.slug}.html">${ic(s.icon)}${esc(s.menu)}</a>`).join('')}</div>
+    <div class="chips reveal-group"><a href="/tools.html">${ic('monitor')}Tools we teach</a>${SERVICES.map(s => `<a href="/services/${s.slug}.html">${ic(s.icon)}${esc(s.menu)}</a>`).join('')}</div>
     <h2 class="nf-h">Subjects</h2>
     <div class="chips reveal-group">${SUBJECTS.map(s => `<a href="/subjects/${s.slug}.html">${ic(s.icon)}${esc(s.name)}</a>`).join('')}</div>
   </div>
@@ -986,17 +1187,15 @@ Sitemap: ${SITE}/sitemap.xml
 `);
 W('llms.txt', `# EducationMent
 
-> EducationMent provides expert academic support for university students. Subject specialists write original work, entirely by humans, across 10+ disciplines, and run live 1:1 sessions. Students are served in the United Kingdom, United States, Australia, Dubai (UAE), New Zealand, Canada, Europe and India.
+> EducationMent provides academic mentoring, tutoring and software training for university students. Subject specialists coach students through dissertations, research and writing, and teach ${ALL_TOOLS.length}+ tools from SPSS and Python to SolidWorks. Students are served in the United Kingdom, United States, Australia, Dubai (UAE), New Zealand, Canada, Europe and India, with dedicated final-year project and PhD publication programmes for Indian universities.
 
 Key facts:
 
-* 5,000+ students supported over the last 5 years
-* 15,000+ projects completed
-* More than 80% of work graded at distinction level
-* 100% pass guarantee on every project
-* Work is written by humans with no AI writing tools, and checked for originality
+* 5,000+ students mentored over the last 5 years
+* Live 1:1 sessions, written feedback on students' own drafts, and hands-on software training
+* Students always produce and submit their own work; EducationMent does not write assignments, theses or papers for submission
+* First consultation free
 * Support on WhatsApp 24/7
-* Work is provided as an expert model to support each student's own learning, in line with their university's academic integrity policy
 
 ## Services
 
@@ -1009,7 +1208,8 @@ ${SUBJECTS.map(s => `* [${s.disp || s.name}](${SITE}/subjects/${s.slug}): ${s.to
 ## Company
 
 * [About EducationMent](${SITE}/about): story, values and the regions served
-* [Contact and instant quote](${SITE}/contact): request a quote or message the team
+* [Tools we teach](${SITE}/tools): every software package and technology, grouped by field
+* [Contact](${SITE}/contact): book a free consultation or message the team
 * [Privacy policy](${SITE}/privacy)
 * [Terms of service](${SITE}/terms)
 
@@ -1019,7 +1219,7 @@ ${SUBJECTS.map(s => `* [${s.disp || s.name}](${SITE}/subjects/${s.slug}): ${s.to
 * Email: ${EMAIL}
 `);
 W('site.webmanifest', JSON.stringify({
-  name: 'EducationMent', short_name: 'EducationMent', description: 'Expert academic support for university students.',
+  name: 'EducationMent', short_name: 'EducationMent', description: 'Academic mentoring, tutoring and software training for university students.',
   start_url: '/', display: 'standalone', background_color: '#050F27', theme_color: '#050F27',
   icons: [{ src: '/assets/icons/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/icons/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/assets/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }],
 }, null, 2) + '\n');
@@ -1027,7 +1227,7 @@ console.log('wrote sitemap.xml (' + urls.length + ' urls), robots.txt, llms.txt,
 
 /* ======================= social preview images + app icons (run: node build/build.js --og) ======================= */
 if (process.argv.includes('--og')) (async () => {
-  const LB = path.join(ROOT, '../educationment-logos/final/build/node_modules');
+  const LB = process.env.OG_LIBS || path.join(ROOT, '../educationment-logos/final/build/node_modules');
   const sharp = require(path.join(LB, 'sharp'));
   const opentype = require(path.join(LB, 'opentype.js'));
   const FD = path.join(LB, '@fontsource/plus-jakarta-sans/files');
@@ -1051,9 +1251,9 @@ if (process.argv.includes('--og')) (async () => {
       ${textPath(eyebrow.toUpperCase(), F700, 72, top - size - 18, 22, '#F57C1F', 3)}
       ${lines.map((l, i) => textPath(l, F800, 72, top + i * lh, size, '#FFFFFF')).join('')}
       <rect x="72" y="${H0 - 92}" width="300" height="2" fill="rgba(255,255,255,0.15)"/>
-      ${textPath('Written by humans  ·  Plagiarism free  ·  100% pass guarantee', F700, 72, H0 - 54, 22, 'rgba(255,255,255,0.75)')}
+      ${textPath('Specialist mentors  ·  1:1 and live  ·  Integrity first', F700, 72, H0 - 54, 22, 'rgba(255,255,255,0.75)')}
       <rect x="${W0 - 72 - 282}" y="${H0 - 92}" width="282" height="56" rx="28" fill="#F57C1F"/>
-      ${textPath('Get an instant quote', F700, W0 - 72 - 282 + 34, H0 - 56, 22, '#FFFFFF')}
+      ${textPath('Free consultation', F700, W0 - 72 - 282 + 34, H0 - 56, 22, '#FFFFFF')}
     </svg>`;
     const base = photo
       ? await sharp(rd(photo)).resize(W0, H0, { fit: 'cover' }).modulate({ saturation: 0.6, brightness: 0.75 }).toBuffer()
@@ -1061,12 +1261,13 @@ if (process.argv.includes('--og')) (async () => {
     const out = await sharp(base).composite([{ input: Buffer.from(svg) }, { input: logo, left: 56, top: 40 }]).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
     wr(`assets/og/${name}.jpg`, out);
   }
-  await card('default', 'Expert academic support', 'Academic work, done to a distinction standard.', 'assets/img/home-library.webp');
+  await card('default', 'Mentoring & tutoring', 'Learn from experts. Do your best work.', 'assets/img/home-library.webp');
   await card('services', 'Our services', 'Every kind of academic work, handled by a specialist.', 'assets/img/svc-research-papers.webp');
   await card('subjects', '10+ subjects', 'Specialists for every discipline.', 'assets/img/subj-mathematics.webp');
-  await card('about', 'About EducationMent', 'Five years of distinction, one student at a time.', 'assets/img/about-campus.webp');
-  await card('contact', 'Contact us', 'Get an instant quote from a subject expert.', 'assets/img/svc-live-sessions.webp');
-  for (const s of SERVICES) await card(`svc-${s.slug}`, s.name, strip(s.h1), `assets/img/svc-${s.slug}.webp`);
+  await card('about', 'About EducationMent', 'Five years of mentoring, one student at a time.', 'assets/img/about-campus.webp');
+  await card('contact', 'Contact us', 'Book a free consultation with a mentor.', 'assets/img/svc-live-sessions.webp');
+  for (const s of SERVICES) await card(`svc-${s.slug}`, s.name, strip(s.h1), `assets/img/${s.img}.webp`);
+  await card('tools', 'Software & tools training', `${ALL_TOOLS.length}+ tools, taught by people who use them.`, 'assets/img/subj-computer-science.webp');
   for (const s of SUBJECTS) await card(`subj-${s.slug}`, `${s.disp || s.name} experts`, `${s.disp || s.name} support from real specialists.`, `assets/img/subj-${s.slug}.webp`);
   // app icons from the navy rounded square icon
   const icon = fs.readFileSync(path.join(ROOT, '../educationment-logos/final/png/educationment-icon-app-1024px.png'));

@@ -1,7 +1,7 @@
 {
   "name": "EducationMent",
   "short_name": "EducationMent",
-  "description": "Expert academic support for university students.",
+  "description": "Academic mentoring, tutoring and software training for university students.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#050F27",
