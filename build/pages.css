@@ -736,3 +736,45 @@ p .more-link{display:flex;width:max-content;max-width:100%;margin:14px 0 0}
   .f-areas b{grid-column:1/-1;margin:0 0 4px!important;display:block}
   .f-areas a{display:flex!important;align-items:center;justify-content:center;gap:6px;margin:0!important;padding:10px 6px!important;border-radius:12px!important;text-align:center;white-space:nowrap;font-size:13px}
 }
+
+/* ================= engagement pass ================= */
+.why .lead .acc-line{color:var(--orange);font-weight:700}
+/* sticky consultation bar (phones) */
+.m-cta{display:none}
+@media (max-width:640px){
+  /* hero quick stats repeat the stats band right below it (5,000+, 43+, 24/7 is in Why us) */
+  .hero-proof{display:none}
+
+  .m-cta{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;gap:8px;padding:8px;border-radius:20px;background:rgba(8,16,38,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 18px 40px -12px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08);transform:translateY(140%);transition:transform .5s var(--ease)}
+  .m-cta.show{transform:none}
+  .m-cta a{display:flex;align-items:center;justify-content:center;border-radius:14px;font-weight:700;font-size:15px;min-height:48px}
+  .m-cta .m-book{flex:1;gap:8px;color:#fff;background:linear-gradient(145deg,var(--orange-2),var(--orange))}
+  .m-cta .m-book svg{width:18px;height:18px}
+  .m-cta .m-wa{width:52px;flex:none;background:#25D366;color:#fff}
+  .m-cta .m-wa svg{width:24px;height:24px}
+  body.m-cta-on .wa{opacity:0;pointer-events:none;transform:scale(.6)}
+  .wa{transition:opacity .3s,transform .3s}
+
+  /* How it works: a line that draws down the left side as you scroll */
+  .steps{grid-template-columns:1fr;row-gap:0;padding:4px 0 0 0;position:relative}
+  .steps .rail{display:block;position:absolute;left:21px;right:auto;top:22px;bottom:22px;width:2px;height:auto;background:rgba(255,255,255,.1)}
+  .steps .rail i{transform-origin:50% 0;transform:scaleY(0);background:linear-gradient(180deg,var(--orange),var(--orange-2))}
+  .step{display:grid;grid-template-columns:44px 1fr;column-gap:18px;align-items:start;padding-bottom:30px}
+  .step:last-child{padding-bottom:0}
+  .step .node{display:grid;width:44px;height:44px;margin:0;font-size:14px}
+  .step .card{padding:0;background:none;box-shadow:none;border-radius:0;overflow:visible}
+  .step .big,.step .sic{display:none}
+  .step .card h3{margin-top:9px}
+  .step .card p{margin:6px 0 12px;font-size:14.5px}
+  .step .card .tag{margin-top:0}
+}
+/* floating hero badges only where there is room beside the form */
+@media (max-width:1100px){.float-card{display:none!important}}
+/* form tabs: keep both labels inside their own half */
+@media (max-width:640px){
+  .quote .tabs{gap:0}
+  .quote .tabs button{font-size:13px;gap:6px;padding:12px 4px;white-space:normal;line-height:1.15;text-align:center}
+  .quote .tabs button svg{width:14px;height:14px}
+}
+@media (max-width:360px){.quote .tabs button svg{display:none}}
+@media (max-width:640px){.step .card::before,.step .card::after{display:none}}

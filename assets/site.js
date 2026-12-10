@@ -555,6 +555,7 @@ if (window.gsap && !reduced) {
   // Entrance motion uses the independent CSS `translate` property (via --ry), never `transform`,
   // so it can't fight the hover lift / tilt transitions that cards apply to `transform`.
   $$('.reveal, .reveal-group > *, .svc, .step').forEach(el=>el.classList.add('rv'));
+  $$('main .eyebrow, main section h2:not(.split)').forEach(el=>{ if(el.closest('.reveal,.reveal-group,.page-hero,.hero')) return; gsap.from(el,{y:22,opacity:0,duration:.9,ease:'expo.out',clearProps:'transform,opacity',scrollTrigger:{trigger:el,start:'top 90%'}}); });
   const rise=(targets,dist,extra)=>gsap.from(targets,{'--ry':dist+'px',opacity:0,ease:'expo.out',clearProps:'--ry,opacity',...extra});
   $$('.reveal').forEach(el=>rise(el,30,{duration:1,scrollTrigger:{trigger:el,start:'top 92%'}}));
   $$('.reveal-group').forEach(g=>rise(g.children,40,{duration:1,stagger:.07,scrollTrigger:{trigger:g,start:'top 88%'}}));
@@ -574,8 +575,8 @@ if (window.gsap && !reduced) {
   }
 
   if(has('#steps')){
-    gsap.to('.steps .rail i',{scaleX:1,ease:'none',scrollTrigger:{trigger:'#steps',start:'top 75%',end:'bottom 55%',scrub:true}});
-    $$('.step').forEach((s,i)=>ScrollTrigger.create({trigger:'#steps',start:()=>`top+=${i*40} 70%`,onEnter:()=>s.classList.add('on'),onLeaveBack:()=>s.classList.remove('on')}));
+    gsap.matchMedia().add('(min-width:641px)',()=>{gsap.fromTo('.steps .rail i',{scaleX:0,scaleY:1},{scaleX:1,ease:'none',scrollTrigger:{trigger:'#steps',start:'top 75%',end:'bottom 55%',scrub:true}})}).add('(max-width:640px)',()=>{gsap.fromTo('.steps .rail i',{scaleY:0,scaleX:1},{scaleY:1,ease:'none',scrollTrigger:{trigger:'#steps',start:'top 70%',end:'bottom 60%',scrub:true}})});
+    $$('.step').forEach((s,i)=>ScrollTrigger.create({trigger:innerWidth<=640?s:'#steps',start:()=>innerWidth<=640?'top 65%':`top+=${i*40} 70%`,onEnter:()=>s.classList.add('on'),onLeaveBack:()=>s.classList.remove('on')}));
     rise('.step',50,{duration:1,stagger:.12,scrollTrigger:{trigger:'#steps',start:'top 80%'}});
   }
   /* the seal spins in CSS (pages.css), centred on the SVG view box */
@@ -584,7 +585,7 @@ if (window.gsap && !reduced) {
   $$('.count').forEach(el=>el.textContent=(+el.dataset.to).toLocaleString('en'));
   $$('.step').forEach(s=>s.classList.add('on'));
   endIntro();
-  $$('.steps .rail i').forEach(i=>i.style.transform='scaleX(1)');
+  $$('.steps .rail i').forEach(i=>i.style.transform='none');
 }
 
 /* footer lists open on tap on phones */
@@ -600,3 +601,22 @@ const fill=bar.firstChild;let ticking=false;
 const upd=()=>{const d=document.documentElement,max=d.scrollHeight-innerHeight;fill.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';ticking=false};
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();
 document.querySelectorAll('#services .svc-grid>.svc').forEach((c,i)=>c.style.setProperty('--i',i));})();
+
+
+/* phones: book a consultation bar after the hero, hidden near forms and the footer */
+(()=>{if(!matchMedia('(max-width:640px)').matches)return;
+if(/contact\.html$/.test(location.pathname))return;
+const logo=document.querySelector('header a.logo');const root=logo?logo.getAttribute('href').replace(/index\.html$/,''):'';
+const form=document.querySelector('#quote');
+const wa=document.querySelector('a.wa');
+const bar=document.createElement('div');bar.className='m-cta';bar.setAttribute('role','region');bar.setAttribute('aria-label','Book a free consultation');
+bar.innerHTML='<a class="m-book" href="'+(form?'#quote':root+'contact.html')+'">Book a free consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+(wa?'<a class="m-wa" href="'+wa.href+'" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">'+((wa.querySelector('svg')||{}).outerHTML||'')+'</a>':'');
+document.body.appendChild(bar);
+if(form)bar.querySelector('.m-book').addEventListener('click',e=>{e.preventDefault();form.scrollIntoView({behavior:'smooth',block:'start'})});
+const hide=new Set();
+const io=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?hide.add(x.target):hide.delete(x.target));upd()},{threshold:0.05});
+document.querySelectorAll('#quote, .quote, .cta-sec, footer').forEach(el=>io.observe(el));
+const hero=document.querySelector('.hero, .page-hero');
+let t=false;
+function upd(){const past=hero?hero.getBoundingClientRect().bottom<0:scrollY>innerHeight;const on=past&&hide.size===0;bar.classList.toggle('show',on);document.body.classList.toggle('m-cta-on',on);t=false}
+addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passive:true});upd();})();
