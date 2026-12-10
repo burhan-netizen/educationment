@@ -497,14 +497,14 @@ function footer(R) {
       </div>
       <div><h4>Services</h4><ul>${SERVICES.map(s => `<li><a href="${R}services/${s.slug}.html">${esc(s.menu)}</a></li>`).join('')}</ul></div>
       <div><h4>Subjects</h4><ul>${SUBJECTS.map(s => `<li><a href="${R}subjects/${s.slug}.html">${esc(s.name === 'International Business Management' ? 'International Business' : s.name)}</a></li>`).join('')}</ul></div>
-      <div><h4>Company</h4><ul><li><a href="${R}about.html">About us</a></li><li><a href="${R}tools.html">Tools we teach</a></li><li><a href="${R}courses.html">Software courses</a></li><li><a href="${R}tutors.html">Find a tutor</a></li><li><a href="${R}guides.html">Free study guides</a></li><li><a href="${R}partners.html">Partner with us</a></li><li><a href="${R}become-a-mentor.html">Become a mentor</a></li><li><a href="${R}index.html#process">How it works</a></li><li><a href="${R}index.html#why">Why us</a></li><li><a href="${R}contact.html">Contact</a></li><li><a href="${R}privacy.html">Privacy policy</a></li><li><a href="${R}terms.html">Terms of service</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="${R}about.html">About us</a></li><li><a href="${R}tools.html">Tools we teach</a></li><li><a href="${R}courses.html">Software courses</a></li><li><a href="${R}tutors.html">Find a tutor</a></li><li><a href="${R}guides.html">Free study guides</a></li><li><a href="${R}universities.html">Universities we support</a></li><li><a href="${R}partners.html">Partner with us</a></li><li><a href="${R}become-a-mentor.html">Become a mentor</a></li><li><a href="${R}index.html#process">How it works</a></li><li><a href="${R}index.html#why">Why us</a></li><li><a href="${R}contact.html">Contact</a></li><li><a href="${R}privacy.html">Privacy policy</a></li><li><a href="${R}terms.html">Terms of service</a></li></ul></div>
       <div class="f-contact"><h4>Talk to us</h4>
         <a href="#">${WA}WhatsApp: add number</a>
         <a href="#">${ic('mail', 2)}Email: add address</a>
         <p style="margin-top:6px">Support available 24/7</p>
       </div>
     </div>
-    <p class="f-areas"><b>Online tutoring and mentoring in</b>${COUNTRIES.map(k => `<a href="${R}locations/${k.slug}.html">${k.flag} ${k.short}</a>`).join('')}</p>
+    <p class="f-areas"><b>Online tutoring and mentoring in</b>${COUNTRIES.map(k => `<a href="${R}locations/${k.slug}.html">${k.flag} ${k.short}</a>`).join('')}<a href="${R}locations.html">All locations</a><a href="${R}universities.html">Universities</a></p>
     <p class="f-note">EducationMent provides tutoring, mentoring, feedback and software training. Students always produce and submit their own work. We do not write assignments, theses or papers for submission, and our guidance is designed to align with university academic integrity policies. Software names and logos belong to their owners and are shown only to identify the tools we teach.</p>
     <div class="f-bottom"><span>© 2026 EducationMent. All rights reserved.</span><a class="credit" href="https://www.magolabs.in" target="_blank" rel="noopener">Website by <b>Mago Labs</b></a></div>
   </div>
@@ -703,7 +703,7 @@ function indiaBlock(R) {
 const pages = [];
 
 // keyword content: free guides, subject tutors, software courses, country pages
-const GUIDES = [...require('./content/guides-a.js'), ...require('./content/guides-b.js')];
+const GUIDES = [...require('./content/guides-a.js'), ...require('./content/guides-b.js'), ...require('./content/guides-c.js')];
 const { TUTORS, COURSES, COUNTRIES } = require('./content/landing.js');
 const shortTitle = g => g.title.split(/[:(]/)[0].trim();
 const guideCard = (R, g) => `<a class="svc tilt" href="${R}guides/${g.slug}.html">
@@ -1387,6 +1387,8 @@ ${COURSES.map(c => `* [${c.name} course](${SITE}/courses/${c.slug}): ${c.modules
 
 ## Locations
 
+* [Universities and colleges](${SITE}/universities): independent coaching for students at universities and colleges across the UK, Canada, Australia, USA, UAE and New Zealand (not affiliated)
+* [All locations](${SITE}/locations): every country and city we serve, all online
 ${COUNTRIES.map(k => `* [${k.name}](${SITE}/locations/${k.slug}): ${k.title}`).join('\n')}
 
 ## Company

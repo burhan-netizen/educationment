@@ -58,6 +58,7 @@
   <url><loc>https://educationment.vercel.app/locations/australia</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://educationment.vercel.app/locations/canada</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://educationment.vercel.app/locations/uae</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/new-zealand</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://educationment.vercel.app/locations/india</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://educationment.vercel.app/guides/how-to-write-a-dissertation</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://educationment.vercel.app/guides/how-to-write-a-literature-review</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
@@ -76,8 +77,120 @@
   <url><loc>https://educationment.vercel.app/guides/statement-of-purpose</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://educationment.vercel.app/guides/ats-friendly-resume</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://educationment.vercel.app/guides/interview-preparation</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://educationment.vercel.app/guides/first-university-assignment</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://educationment.vercel.app/guides/masters-dissertation-timeline</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://educationment.vercel.app/guides/academic-writing-international-students</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://educationment.vercel.app/about</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://educationment.vercel.app/locations</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://educationment.vercel.app/universities</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://educationment.vercel.app/become-a-mentor</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/uk/london</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/uk/manchester</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/uk/birmingham</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/uk/leeds</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/uk/glasgow</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/uk/edinburgh</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/uk/liverpool</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/uk/bristol</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/uk/sheffield</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/uk/nottingham</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/uk/newcastle</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/uk/leicester</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/uk/coventry</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/uk/southampton</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/uk/cardiff</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/uk/belfast</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/usa/new-york</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/usa/los-angeles</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/usa/chicago</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/usa/boston</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/usa/san-francisco</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/usa/seattle</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/usa/san-diego</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/usa/houston</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/usa/dallas</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/usa/austin</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/usa/atlanta</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/usa/philadelphia</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/usa/washington-dc</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/usa/miami</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/usa/phoenix</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/australia/sydney</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/australia/melbourne</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/australia/brisbane</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/australia/perth</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/australia/adelaide</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/australia/canberra</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/australia/gold-coast</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/australia/hobart</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/canada/toronto</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/canada/vancouver</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/canada/montreal</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/canada/ottawa</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/canada/calgary</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/canada/edmonton</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/canada/waterloo</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/canada/hamilton</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/canada/winnipeg</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/canada/halifax</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/uae/dubai</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/uae/abu-dhabi</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/uae/sharjah</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/uae/ajman</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/uae/al-ain</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/uae/ras-al-khaimah</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/new-zealand/auckland</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/new-zealand/wellington</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/new-zealand/christchurch</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/new-zealand/hamilton-nz</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/new-zealand/dunedin</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/india/delhi</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/india/noida</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/india/gurugram</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/india/mumbai</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/india/pune</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/india/bangalore</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/india/hyderabad</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/india/chennai</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/india/coimbatore</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/india/kochi</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/india/kolkata</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/india/bhubaneswar</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/india/ahmedabad</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/india/vadodara</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/india/surat</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/india/jaipur</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/india/lucknow</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/india/chandigarh</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/india/indore</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/india/bhopal</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/india/nagpur</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/locations/india/visakhapatnam</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/ulster-university-london</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/northumbria-university-london</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/teesside-university-london</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/university-of-hertfordshire</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/coventry-university</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/university-of-east-london</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/university-of-greenwich</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/middlesex-university</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/de-montfort-university</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/northeastern-university</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/arizona-state-university</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/ut-dallas</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/university-of-north-texas</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/federation-university</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/cquniversity</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/deakin-university</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/monash-university</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/conestoga-college</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/lambton-college</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/seneca-polytechnic</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/humber-polytechnic</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/university-canada-west</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/bits-pilani-dubai</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/middlesex-university-dubai</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://educationment.vercel.app/universities/aut</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://educationment.vercel.app/privacy</loc><lastmod>2026-12-10</lastmod><priority>0.3</priority></url>
   <url><loc>https://educationment.vercel.app/terms</loc><lastmod>2026-12-10</lastmod><priority>0.3</priority></url>
 </urlset>

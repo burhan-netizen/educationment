@@ -56,6 +56,9 @@ Key facts:
 * [How to Write a Statement of Purpose](https://educationment.vercel.app/guides/statement-of-purpose): What admissions committees look for in an SOP, a paragraph-by-paragraph structure, ideal length and the mistakes that make statements forgettable
 * [ATS Friendly Resume](https://educationment.vercel.app/guides/ats-friendly-resume): How applicant tracking systems read your resume, the formatting rules that keep it readable, how to use keywords from the job description, and the difference between a CV and a resume
 * [Interview Preparation](https://educationment.vercel.app/guides/interview-preparation): How to research the role, answer common interview questions with the STAR method, prepare for technical rounds and use mock interviews to improve fast
+* [How to Write Your First University Assignment](https://educationment.vercel.app/guides/first-university-assignment): How to read an assignment brief, use the marking criteria, research and reference properly, structure your answer and use feedback, written for first-year bachelor's students and anyone new to studying in the UK, Australia, Canada or the US
+* [One-Year Master's Dissertation](https://educationment.vercel.app/guides/masters-dissertation-timeline): A realistic plan for writing a Master's dissertation in a one-year course, from choosing a topic while modules are still running to submitting in late summer, for students in the UK, Australia, Canada, the UAE and elsewhere
+* [Academic Writing for International Students](https://educationment.vercel.app/guides/academic-writing-international-students): What universities in the UK, Australia, Canada, the US and the UAE expect from your writing, and how it may differ from what you learned at home: critical thinking, your own voice, referencing, plagiarism rules and AI policies
 
 ## Online tutors
 
@@ -88,11 +91,14 @@ Key facts:
 
 ## Locations
 
+* [Universities and colleges](https://educationment.vercel.app/universities): independent coaching for students at universities and colleges across the UK, Canada, Australia, USA, UAE and New Zealand (not affiliated)
+* [All locations](https://educationment.vercel.app/locations): every country and city we serve, all online
 * [United Kingdom](https://educationment.vercel.app/locations/uk): Dissertation Help and Online Tutoring in the UK
 * [United States](https://educationment.vercel.app/locations/usa): Online Tutoring and Thesis Coaching for US College Students
 * [Australia](https://educationment.vercel.app/locations/australia): Assignment Coaching and Online Tutoring in Australia
 * [Canada](https://educationment.vercel.app/locations/canada): Online Tutoring and Research Coaching for Students in Canada
 * [United Arab Emirates](https://educationment.vercel.app/locations/uae): Tutoring, Dissertation Mentoring and Software Training in Dubai and the UAE
+* [New Zealand](https://educationment.vercel.app/locations/new-zealand): Online Tutoring and Assignment Coaching in New Zealand
 * [India](https://educationment.vercel.app/locations/india): Final Year Project Guidance, PhD Support and Online Tutoring in India
 
 ## Company

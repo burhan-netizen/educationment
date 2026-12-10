@@ -1,0 +1,68 @@
+// Free guides, part C: starting university and studying abroad (bachelor's and master's).
+module.exports = [
+  {
+    slug: 'first-university-assignment', icon: 'edit', svc: 'research-writing-coaching', read: 8,
+    title: 'How to Write Your First University Assignment: A Step-by-Step Guide',
+    h1: 'Your first university assignment, <span class="serif">step by step.</span>',
+    lead: 'How to read an assignment brief, use the marking criteria, research and reference properly, structure your answer and use feedback, written for first-year bachelor\'s students and anyone new to studying in the UK, Australia, Canada or the US.',
+    takeaways: ['Read the brief and marking criteria before you read anything else.', 'Answer the exact question; description alone earns few marks.', 'Reference every idea you take from a source, in your course\'s style.', 'Start early and use feedback from each assignment on the next one.'],
+    sections: [
+      ['Step 1: Decode the assignment brief', `<p>Underline the task words (discuss, evaluate, compare, analyse), the topic and any limits such as word count, sources or format. "Discuss" and "evaluate" ask for argument and judgement, not just description. If anything is unclear, ask your module leader or tutor early; that is what they are there for.</p>`],
+      ['Step 2: Use the marking criteria', `<p>The marking criteria or rubric tells you exactly what earns marks: usually understanding, use of evidence, critical analysis, structure and referencing. Before you submit, check your draft against each row and ask what a higher band would look like.</p>`],
+      ['Step 3: Research with the right sources', `<ul><li>Start with your reading list and lecture slides.</li><li>Use your library search and Google Scholar for peer-reviewed journal articles.</li><li>Avoid relying on random websites or unreferenced blogs.</li><li>Take notes in your own words and record full reference details as you go.</li></ul>`],
+      ['Step 4: Plan a clear structure', `<p>For an essay: an introduction that answers the question in brief and outlines your argument, body paragraphs that each make one point with evidence and analysis, and a conclusion that sums up your answer. For a report: headings such as introduction, findings, discussion and recommendations, as your brief requires.</p>`],
+      ['Step 5: Write, reference and edit', `<p>Write a rough first draft, then edit for argument, clarity and flow. Reference every idea, statistic or quote you take from a source, using your course\'s style (often Harvard or APA). Our <a href="harvard-referencing.html">Harvard</a> and <a href="apa-citation-guide.html">APA</a> guides show how. Check your university\'s rules on AI tools before you use them.</p>`],
+      ['Step 6: Learn from feedback', `<p>When marks come back, read the comments carefully and list two or three things to change next time. Most students improve fastest by fixing the same few issues: answering the question directly, adding critical analysis, and referencing consistently.</p>`],
+    ],
+    faqs: [
+      ['How long should I spend on a university assignment?', 'Start as soon as it is set. For a 2,000-word assignment, many students spend two to three weeks reading, planning, drafting and editing.'],
+      ['What is critical analysis?', 'Going beyond describing what sources say: comparing them, questioning their evidence and explaining what it means for your question.'],
+      ['What happens if I reference incorrectly?', 'Weak referencing usually loses marks; copying without acknowledgement can be treated as plagiarism. Learn your style early and apply it consistently.'],
+      ['Can you help me with my assignment?', 'Yes, through coaching: we explain the brief and marking criteria, teach the concepts and give feedback on your own draft. We do not write assignments for submission.'],
+    ],
+    related: ['harvard-referencing', 'apa-citation-guide', 'academic-writing-international-students', 'reflective-essay'],
+  },
+  {
+    slug: 'masters-dissertation-timeline', icon: 'clock', svc: 'dissertation-mentoring', read: 8,
+    title: 'One-Year Master\'s Dissertation: A Week-by-Week Timeline',
+    h1: 'A one-year Master\'s dissertation, <span class="serif">week by week.</span>',
+    lead: 'A realistic plan for writing a Master\'s dissertation in a one-year course, from choosing a topic while modules are still running to submitting in late summer, for students in the UK, Australia, Canada, the UAE and elsewhere.',
+    takeaways: ['On a one-year Master\'s, the dissertation starts long before the summer.', 'Agree a narrow, realistic question with your supervisor early.', 'Ethics approval and data collection take longer than most students expect.', 'Leave at least two weeks for editing, referencing and formatting.'],
+    sections: [
+      ['Why one-year Master\'s dissertations feel rushed', `<p>Most one-year Master\'s courses run taught modules until spring and set the dissertation deadline in late summer, so students have roughly three to four months of focused writing time. Many international students also work part time. The students who finish comfortably are the ones who start planning during their modules.</p>`],
+      ['Months 1 to 4: choose a topic and supervisor', `<ul><li>Note ideas from modules you enjoy and gaps you spot in readings.</li><li>Draft two or three possible questions and check data is realistically available.</li><li>Submit your topic form or proposal on time and meet your supervisor.</li></ul><p>See our <a href="how-to-write-a-research-proposal.html">research proposal guide</a>.</p>`],
+      ['Months 5 to 6: proposal, ethics and literature', `<ul><li>Refine your question and objectives with your supervisor.</li><li>Apply for ethics approval if you will collect data from people.</li><li>Build your literature review as you read; see our <a href="how-to-write-a-literature-review.html">literature review guide</a>.</li></ul>`],
+      ['Weeks 1 to 6 of the dissertation period: data', `<p>Collect your data (surveys, interviews or secondary datasets) and start analysing as soon as you can. Draft your <a href="dissertation-methodology.html">methodology chapter</a> while the process is fresh.</p>`],
+      ['Weeks 7 to 11: findings and discussion', `<p>Write your findings with clear tables and themes, then discuss what they mean in relation to your literature review. Send chapters to your supervisor in good time; many will only read a draft once.</p>`],
+      ['Weeks 12 to 14: finish strongly', `<ul><li>Write the introduction and conclusion last.</li><li>Check every reference, table, figure and appendix.</li><li>Proofread, format to your handbook and submit early to avoid upload problems.</li></ul>`],
+    ],
+    faqs: [
+      ['How long is a Master\'s dissertation?', 'In the UK usually 12,000 to 20,000 words; elsewhere it varies by programme. Always follow your handbook.'],
+      ['When should I start my Master\'s dissertation?', 'Start thinking about topics in your first term, and have an agreed question before your taught modules finish.'],
+      ['Can I finish a dissertation while working part time?', 'Yes, with a realistic plan. Block regular study time each week and agree supervisor deadlines early.'],
+      ['Do you offer Master\'s dissertation mentoring?', 'Yes. A mentor in your field coaches you from topic to submission and gives feedback on the chapters you write.'],
+    ],
+    related: ['how-to-write-a-dissertation', 'dissertation-methodology', 'how-to-write-a-literature-review', 'spss-data-analysis'],
+  },
+  {
+    slug: 'academic-writing-international-students', icon: 'globe', svc: 'research-writing-coaching', read: 7,
+    title: 'Academic Writing for International Students: What Changes When You Study Abroad',
+    h1: 'Academic writing for <span class="serif">international</span> students.',
+    lead: 'What universities in the UK, Australia, Canada, the US and the UAE expect from your writing, and how it may differ from what you learned at home: critical thinking, your own voice, referencing, plagiarism rules and AI policies.',
+    takeaways: ['Markers reward your own argument and critical analysis, not memorised content.', 'Every idea from a source needs a citation, even when paraphrased.', 'Clear, simple English scores better than complicated vocabulary.', 'Read your university\'s policy on AI tools before using them.'],
+    sections: [
+      ['From memorising to arguing', `<p>Many students come from systems that reward knowing the textbook. Universities abroad usually reward taking a position: comparing sources, questioning evidence and explaining your own judgement. Phrases like "this suggests", "however" and "a limitation of this study is" are signs of the critical writing markers look for.</p>`],
+      ['Referencing and plagiarism', `<p>Copying sentences, even with small changes, without quotation marks and a citation counts as plagiarism, and similarity checkers such as Turnitin will flag it. Paraphrase properly by understanding the idea, writing it in your own words and still citing the source. Learn the style your course uses, often <a href="harvard-referencing.html">Harvard</a> or <a href="apa-citation-guide.html">APA</a>.</p>`],
+      ['Writing clearly in English', `<ul><li>Prefer short, clear sentences to long, complicated ones.</li><li>Use one main idea per paragraph, starting with a topic sentence.</li><li>Use formal but plain vocabulary; avoid slang and contractions.</li><li>Read your work aloud to catch errors.</li></ul>`],
+      ['AI tools and academic integrity', `<p>Universities have different rules on tools such as ChatGPT: some allow limited use with acknowledgement, others forbid it for assessed work. Breaking the rules, or submitting work written by someone else, can lead to failing a module or worse, and for international students it can affect a visa. Always check your module guidance.</p>`],
+      ['Use the support available', `<p>Most universities offer academic skills or writing centres, library workshops and personal tutors, and they are free. A one-to-one mentor can add focused feedback on your own drafts in your subject.</p>`],
+    ],
+    faqs: [
+      ['Why are my marks lower than they were at home?', 'Often because markers expect more critical analysis and stricter referencing. Both can be learned quickly with targeted feedback.'],
+      ['Is using a paraphrasing tool plagiarism?', 'It can be. Changing words without understanding or citing the source is still plagiarism, and many universities restrict these tools.'],
+      ['How can I improve my academic English quickly?', 'Read good examples in your subject, keep a phrase bank of academic expressions, and get feedback on your own drafts.'],
+      ['Do you help international students?', 'Yes. Many of our students are international bachelor\'s and master\'s students adjusting to a new academic system.'],
+    ],
+    related: ['first-university-assignment', 'harvard-referencing', 'masters-dissertation-timeline', 'reflective-essay'],
+  },
+];

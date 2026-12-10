@@ -194,28 +194,6 @@ $$('form.quote, form.contact-form').forEach(f=>{
 });
 $$('.cf-drop').forEach(d=>{ const inp=$('input[type=file]',d), b=$('b',d); if(inp) inp.addEventListener('change',()=>{ if(inp.files.length) b.textContent=`${inp.files.length} file(s) selected. You can share them in the chat.`; }); });
 
-/* ---------- reviews (placeholders) ---------- */
-(function(){
-  const host=$('#revRows'); if(!host) return;
-  const REVIEWS = [
-    ['My mentor taught me how to structure a literature review properly. My supervisor said my chapter two was the clearest in the cohort.','A. R.','MSc Finance · United Kingdom','#F57C1F'],
-    ['Three SPSS sessions and I finally understood regression. I ran and wrote up every test in my dissertation myself.','S. K.','MSc Public Health · Australia','#2F6FD6'],
-    ['The mock viva was tougher than the real one. I walked in confident and walked out with minor corrections.','M. A.','PhD Management · Dubai','#14965A'],
-    ['My SolidWorks trainer fixed in one hour what I had been stuck on for weeks, and showed me why it worked.','J. T.','BEng Mechanical · Canada','#8B5CF6'],
-    ['Detailed feedback on my essay drafts, not rewrites. My writing improved across every module.','L. M.','MA Psychology · USA','#E11D48'],
-    ['My final-year project mentor helped me plan the architecture and debug my React app. I could answer every question at the review.','R. P.','B.Tech Computer Science · India','#0EA5E9'],
-    ['They helped me shortlist Scopus journals and avoid two predatory ones I had nearly submitted to.','D. N.','PhD Scholar · India','#F59E0B'],
-    ['Fast replies on WhatsApp and a mentor who actually explains. I have recommended them to my whole cohort.','P. S.','MSc Computer Science · Europe','#10B981'],
-  ];
-  const star = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z"/></svg>';
-  const card=([q,n,w,c])=>`<article class="rev"><div class="top"><span class="stars" aria-label="5 stars">${star.repeat(5)}</span><span class="chip">Sample review</span></div><blockquote>“${q}”</blockquote><div class="who"><i style="background:${c}" aria-hidden="true">${n.replace(/[^A-Z]/g,'')}</i><div><b>${n}</b><span>${w}</span></div></div></article>`;
-  const half=Math.ceil(REVIEWS.length/2);
-  [REVIEWS.slice(0,half),REVIEWS.slice(half)].forEach((set,i)=>{
-    const cards=set.map(card).join('');
-    host.insertAdjacentHTML('beforeend',`<div class="rev-row ${i?'r2':''}"><div class="rev-track">${cards}<div class="rev-dup" aria-hidden="true" style="display:contents">${cards}${cards}${cards}</div></div></div>`);
-  });
-})();
-
 /* ---------- FAQ accordions ---------- */
 $$('.qa').forEach((qa,n)=>{
   const a=$('.a',qa), btn=$('button',qa);

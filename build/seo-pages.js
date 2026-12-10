@@ -3,6 +3,11 @@
 module.exports = function build(x) {
   const { pages, head, header, footer, scripts, pageHero, quoteForm, faq, cta, ic, esc, ARR, WA, STATS, PROCESS, SERVICES, SUBJECTS,
     GENERAL_FAQ, crumbLD, faqLD, serviceLD, svcCard, toolTile, TOOLS_OPT, SITE, GUIDES, TUTORS, COURSES, COUNTRIES, guideCard, shortTitle, opts } = x;
+  const CITIES = require('./content/cities.js');
+  const INST_ALL = require('./content/institutions.js');
+  const LIVE = new Set(INST_ALL.LIVE || []);
+  const INST = Object.fromEntries(Object.entries(INST_ALL).filter(([k]) => k !== 'LIVE').map(([k, v]) => [k, LIVE.size ? v.filter(o => LIVE.has(o[0])) : v]));
+  const inK = k => (['uk', 'usa', 'uae'].includes(k.slug) ? 'the ' : '') + k.short;
   const SVC = Object.fromEntries(SERVICES.map(s => [s.slug, s]));
   const G = Object.fromEntries(GUIDES.map(g => [g.slug, g]));
   const T = Object.fromEntries(TUTORS.map(t => [t.slug, t]));
@@ -39,6 +44,7 @@ module.exports = function build(x) {
     ['Dissertations and research', ['how-to-write-a-dissertation', 'how-to-write-a-literature-review', 'how-to-write-a-research-proposal', 'dissertation-methodology', 'how-to-write-a-research-paper', 'scopus-indexed-journals']],
     ['Data analysis', ['spss-data-analysis', 'thematic-analysis']],
     ['Referencing and academic writing', ['harvard-referencing', 'apa-citation-guide', 'annotated-bibliography', 'reflective-essay']],
+    ['Starting university and studying abroad', ['first-university-assignment', 'masters-dissertation-timeline', 'academic-writing-international-students']],
     ['Projects, viva and careers', ['final-year-project-ideas', 'viva-questions', 'statement-of-purpose', 'ats-friendly-resume', 'interview-preparation']],
   ];
   GUIDES.forEach(g => {
@@ -234,7 +240,7 @@ ${cta(R)}`;
   COUNTRIES.forEach(k => {
     const R = '../', p = `/locations/${k.slug}`;
     const kFaq = [...k.faqs, ...GENERAL_FAQ.slice(0, 2)];
-    const body = `${pageHero({ R, crumbs: [['Home', R + 'index.html'], ['Locations'], [esc(k.name)]], eyebrow: `${k.flag} Students in ${esc(k.name === 'United States' ? 'the US' : k.name === 'United Kingdom' ? 'the UK' : k.name === 'United Arab Emirates' ? 'the UAE' : k.name)}`, h1: k.h1, lead: k.lead, side: quoteForm(SVC[k.popular[0]].opt) })}
+    const body = `${pageHero({ R, crumbs: [['Home', R + 'index.html'], ['Locations', R + 'locations.html'], [esc(k.name)]], eyebrow: `${k.flag} Students in ${esc(k.name === 'United States' ? 'the US' : k.name === 'United Kingdom' ? 'the UK' : k.name === 'United Arab Emirates' ? 'the UAE' : k.name)}`, h1: k.h1, lead: k.lead, side: quoteForm(SVC[k.popular[0]].opt) })}
 ${STATS}
 <section class="sec" style="padding-top:40px">
   <div class="wrap">
@@ -246,26 +252,232 @@ ${STATS}
 </section>
 <section class="sec" style="background:#fff">
   <div class="wrap">
-    ${secHead('Most requested', `Popular with students in <span class="serif">${esc(k.short)}.</span>`, `<a href="${R}services.html" style="color:var(--orange);font-weight:700">View all services</a>`)}
+    ${secHead('Most requested', `Popular with students in <span class="serif">${esc(inK(k))}.</span>`, `<a href="${R}services.html" style="color:var(--orange);font-weight:700">View all services</a>`)}
     <div class="svc-grid">
       ${k.popular.map(s => svcCard(R, SVC[s], SERVICES.indexOf(SVC[s]))).join('\n      ')}
     </div>
-    <p class="lead reveal" style="margin:44px 0 16px;font-size:15px">Subject tutors students in ${esc(k.short)} book most:</p>
+    <p class="lead reveal" style="margin:44px 0 16px;font-size:15px">Subject tutors students in ${esc(inK(k))} book most:</p>
     <div class="chips reveal-group">${k.tutors.map(s => T[s]).map(t => `<a href="${R}tutors/${t.slug}.html">${ic(t.icon)}${esc(t.name)}</a>`).join('')}</div>
   </div>
 </section>
+${(CITIES[k.slug] || []).length ? `<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    ${secHead('Cities', `Students we support across <span class="serif">${esc(k.short)}.</span>`, 'All sessions are online, so you can learn with a specialist wherever you study.')}
+    <div class="chips reveal-group">${CITIES[k.slug].map(c => `<a href="${R}locations/${k.slug}/${c[0]}.html">${esc(c[1])}</a>`).join('')}</div>
+  </div>
+</section>` : ''}
+${(INST[k.slug] || []).length ? `<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    ${secHead('Universities and colleges', `Coaching for students at <span class="serif">your</span> institution.`, `<a href="${R}universities.html" style="color:var(--orange);font-weight:700">All universities and colleges</a>`)}
+    <div class="chips reveal-group">${INST[k.slug].map(o => `<a href="${R}universities/${o[0]}.html">${esc(o[1])}</a>`).join('')}</div>
+  </div>
+</section>` : ''}
 ${PROCESS}
 ${faq(kFaq)}
 <section class="sec" style="padding-bottom:0">
   <div class="wrap">
-    ${secHead('Free guides', 'Guides students in <span class="serif">' + esc(k.short) + '</span> read most.', `<a href="${R}guides.html" style="color:var(--orange);font-weight:700">All guides</a>`)}
+    ${secHead('Free guides', 'Guides students in <span class="serif">' + esc(inK(k)) + '</span> read most.', `<a href="${R}guides.html" style="color:var(--orange);font-weight:700">All guides</a>`)}
     ${guideGrid(R, k.guides.map(s => G[s]).slice(0, 3))}
   </div>
 </section>
 ${cta(R)}`;
     page(`locations/${k.slug}.html`, R, `${k.title} | EducationMent`, k.lead, { path: p, priority: 0.8,
-      ld: [serviceLD(k.title, k.lead, p), crumbLD([['Home', '/'], [k.name, p]]), faqLD(kFaq)] }, '', '#quote', body);
+      ld: [serviceLD(k.title, k.lead, p), crumbLD([['Home', '/'], ['Locations', '/locations'], [k.name, p]]), faqLD(kFaq)] }, '', '#quote', body);
   });
+  /* ---------------- cities ---------------- */
+  const CITY_TITLE = {
+    uk: c => [`Dissertation Help and Online Tutors in ${c}`, `Dissertation help and online tutors in <span class="serif">${c}.</span>`, 'dissertation mentoring, assignment coaching, statistics help and subject tutoring'],
+    usa: c => [`Online Tutoring in ${c}: Tutors for College and Grad Students`, `Online tutors for college students in <span class="serif">${c}.</span>`, 'subject tutoring, statistics and coding help, writing coaching and thesis support'],
+    australia: c => [`Assignment Coaching and Online Tutors in ${c}`, `Assignment coaching and tutors for students in <span class="serif">${c}.</span>`, 'assignment coaching, subject tutoring, nursing and law tutoring, and thesis support'],
+    canada: c => [`Online Tutors and Research Coaching in ${c}`, `Online tutors and research coaching in <span class="serif">${c}.</span>`, 'subject tutoring, writing coaching, statistics and programming help, and thesis support'],
+    uae: c => [`Tutors, Dissertation Mentoring and Software Training in ${c}`, `Tutoring, dissertation mentoring and software training in <span class="serif">${c}.</span>`, 'dissertation mentoring, subject tutoring and training in Power BI, AutoCAD, MATLAB and more'],
+    'new-zealand': c => [`Online Tutors and Assignment Coaching in ${c}`, `Online tutors and assignment coaching in <span class="serif">${c}.</span>`, 'subject tutoring, assignment coaching, data analysis training and thesis support'],
+    india: c => [`Final Year Project Guidance, PhD Support and Software Training in ${c}`, `Project guidance, PhD support and software training in <span class="serif">${c}.</span>`, 'final year project guidance, PhD and publication support, and training in Python, Power BI, AutoCAD and more'],
+  };
+  const SVC_CITY = { 'dissertation-mentoring': 'Dissertation help', 'research-writing-coaching': 'Assignment and essay coaching', 'research-proposal-guidance': 'Research proposal help',
+    'data-analysis-training': 'SPSS and statistics help', 'programming-tutoring': 'Programming tutoring', 'engineering-software-training': 'AutoCAD and engineering software training',
+    'live-sessions': 'Online tutoring', 'presentation-viva-coaching': 'Viva and presentation coaching', 'career-readiness': 'CV and interview coaching',
+    'final-year-project-mentoring': 'Final year project guidance', 'phd-publication-guidance': 'PhD and publication guidance' };
+  const cityCard = (R, s, c) => `<a class="svc tilt" href="${R}services/${s.slug}.html">
+        <span class="idx">Online</span>
+        <span class="ic">${ic(s.icon)}</span>
+        <h3>${esc(SVC_CITY[s.slug])} in ${esc(c)}</h3>
+        <p>${esc(s.short)}</p>
+        <span class="more">How it works <i>${ARR}</i></span>
+      </a>`;
+  COUNTRIES.forEach(k => (CITIES[k.slug] || []).forEach(([slug, city, tz, unis, note]) => {
+    const R = '../../', p = `/locations/${k.slug}/${slug}`, [title, h1, what] = CITY_TITLE[k.slug](city);
+    const svcs = [...new Set([...k.popular, 'live-sessions', 'research-proposal-guidance', 'presentation-viva-coaching', 'career-readiness'])].slice(0, 6).map(s => SVC[s]);
+    const lead = `Live, one-to-one ${what} for students at universities in ${city}. Every session is online with a specialist in your subject, scheduled in ${tz}.`;
+    const cFaq = [
+      [`Do you offer in-person tutoring in ${city}?`, `No. All sessions are live and online, which lets us match you with a specialist in your exact subject rather than whoever is nearby. Sessions are scheduled in ${tz}, including evenings and weekends.`],
+      [`Can you help students at ${unis[0]} and other universities in ${city}?`, `Yes. Your mentor works to your own module handbook, marking criteria and referencing style. EducationMent is an independent service and is not affiliated with any university.`],
+      k.faqs[1] || k.faqs[0],
+      ...GENERAL_FAQ.slice(0, 1),
+    ];
+    const others = (CITIES[k.slug] || []).filter(o => o[0] !== slug);
+    const facts = [['clock', 'Time zone', `Sessions scheduled in ${tz}, evenings and weekends included.`], ...k.facts.slice(0, 3).map(([h, d], i) => [['quote', 'award', 'cap'][i], h, d])];
+    const body = `${pageHero({ R, crumbs: [['Home', R + 'index.html'], ['Locations', R + 'locations.html'], [esc(k.name), `${R}locations/${k.slug}.html`], [esc(city)]], eyebrow: `${k.flag} ${esc(city)}, ${esc(k.short)}`, h1, lead, side: quoteForm(SVC[k.popular[0]].opt) })}
+<section class="sec" style="padding-top:70px">
+  <div class="wrap">
+    ${secHead(`Universities in ${esc(city)}`, `Mentoring for students across <span class="serif">${esc(city)}.</span>`, note && !CITIES.INTROS[`${k.slug}/${slug}`] ? esc(note) : `Whichever university you attend in ${esc(city)}, your mentor works to your course handbook, marking criteria and referencing style.`)}
+    ${(CITIES.INTROS[`${k.slug}/${slug}`] || []).map(t => `<p class="lead reveal city-intro">${esc(t)}</p>`).join('')}
+    <div class="chips reveal-group">${unis.map(u => `<span><i class="dot"></i>${esc(u)}</span>`).join('')}</div>
+    ${(INST[k.slug] || []).some(o => o[4] === slug) ? `<p class="lead reveal" style="margin:26px 0 14px;font-size:15px">Coaching for students at:</p><div class="chips reveal-group">${INST[k.slug].filter(o => o[4] === slug).map(o => `<a href="${R}universities/${o[0]}.html">${esc(o[1])}</a>`).join('')}</div>` : ''}
+    <p class="lead reveal" style="margin:22px 0 0;font-size:14px">EducationMent is independent and not affiliated with these universities. We support students at any university in ${esc(city)} and beyond.</p>
+  </div>
+</section>
+<section class="sec" style="background:#fff">
+  <div class="wrap">
+    ${secHead('How we help', `Support for ${esc(city)} students, <span class="serif">online.</span>`, `<a href="${R}services.html" style="color:var(--orange);font-weight:700">View all services</a>`)}
+    <div class="svc-grid three">
+      ${svcs.map(s => cityCard(R, s, city)).join('\n      ')}
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    ${secHead('Local know-how', `Built around how ${({ usa: 'US', australia: 'Australian', canada: 'Canadian', india: 'Indian' })[k.slug] || esc(k.short)} <span class="serif">universities work.</span>`)}
+    <div class="incl-grid reveal-group">
+      ${facts.map(([icon, h, d], i) => `<div class="incl tilt"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="ic">${ic(icon)}</span><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('\n      ')}
+    </div>
+    <p class="lead reveal" style="margin:44px 0 16px;font-size:15px">Online tutors for students in ${esc(city)}:</p>
+    <div class="chips reveal-group">${k.tutors.map(s => T[s]).map(t => `<a href="${R}tutors/${t.slug}.html">${ic(t.icon)}${esc(t.name)}</a>`).join('')}</div>
+    <p class="lead reveal" style="margin:30px 0 16px;font-size:15px">Software courses, live and one to one:</p>
+    <div class="chips reveal-group">${COURSES.map(c => `<a href="${R}courses/${c.slug}.html">${ic(c.icon)}${esc(c.name)}</a>`).join('')}</div>
+  </div>
+</section>
+${PROCESS}
+${faq(cFaq)}
+<section class="sec" style="padding-bottom:0">
+  <div class="wrap">
+    ${secHead('Free guides', 'Popular with students in <span class="serif">' + esc(inK(k)) + '.</span>', `<a href="${R}guides.html" style="color:var(--orange);font-weight:700">All guides</a>`)}
+    ${guideGrid(R, k.guides.map(s => G[s]).slice(0, 3))}
+    <p class="lead reveal" style="margin:44px 0 16px;font-size:15px">Other cities in ${esc(inK(k))}:</p>
+    <div class="chips reveal-group">${others.map(o => `<a href="${R}locations/${k.slug}/${o[0]}.html">${esc(o[1])}</a>`).join('')}<a href="${R}locations/${k.slug}.html">All of ${esc(k.short)}</a></div>
+  </div>
+</section>
+${cta(R)}`;
+    page(`locations/${k.slug}/${slug}.html`, R, `${title} | EducationMent`, lead, { path: p, priority: 0.6,
+      ld: [{ ...serviceLD(title, lead, p), areaServed: { '@type': 'City', name: city, containedInPlace: { '@type': 'Country', name: k.name } } },
+        crumbLD([['Home', '/'], ['Locations', '/locations'], [k.name, `/locations/${k.slug}`], [city, p]]), faqLD(cFaq)] }, '', '#quote', body);
+  }));
+  /* ---------------- locations hub ---------------- */
+  {
+    const R = '';
+    const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Locations']], eyebrow: 'Locations', h1: 'Online mentoring wherever <span class="serif">you study.</span>', lead: 'Live, one-to-one tutoring, dissertation mentoring and software training for students in the UK, USA, Australia, Canada, the UAE, New Zealand and India. Find your country and city below.', solo: true, ctas: false })}
+${COUNTRIES.map((k, i) => `<section class="sec"${i % 2 ? ' style="background:#fff"' : (i === 0 ? ' style="padding-top:70px"' : '')}>
+  <div class="wrap">
+    ${secHead(`${k.flag} ${esc(k.name)}`, `<a href="locations/${k.slug}.html">${esc(k.title)}</a>`)}
+    <div class="chips reveal-group">${(CITIES[k.slug] || []).map(c => `<a href="locations/${k.slug}/${c[0]}.html">${esc(c[1])}</a>`).join('')}</div>
+  </div>
+</section>`).join('\n')}
+${cta(R)}`;
+    page('locations.html', R, 'Locations: Online Tutoring and Mentoring by Country and City | EducationMent', 'Find online tutoring, dissertation mentoring, assignment coaching and software training for students in the UK, USA, Australia, Canada, UAE, New Zealand and India, city by city.', { path: '/locations', priority: 0.7,
+      ld: [crumbLD([['Home', '/'], ['Locations', '/locations']])] }, '', 'contact.html#quote', body);
+  }
+  /* ---------------- universities and colleges ---------------- */
+  const UK_UG = ["Bachelor's students", "BA and BSc degrees, foundation years and top-up degrees: essays, reports, presentations, exams and a final-year dissertation or project, usually around 8,000 to 12,000 words."];
+  const UK_PG = ["Master's students", "One-year MSc, MA, MBA and LLM courses: module essays, reports and case studies, then a 12,000 to 20,000 word dissertation, usually written over the summer."];
+  const LEVELS = {
+    uk: () => [UK_UG, UK_PG],
+    canada: t => t === 'college'
+      ? [["Diploma and bachelor's students", "Diplomas, advanced diplomas and applied bachelor's degrees: assignments, lab reports, group projects, presentations and exams."], ['Graduate certificate students', "One or two-year postgraduate certificates for graduates: applied courses with case studies, business reports and a capstone project, often studied alongside part-time work."]]
+      : [["Bachelor's students", "Four-year bachelor's degrees: papers, lab reports, problem sets, exams and, in honours programmes, a thesis."], ["Master's and MBA students", "Course-based and thesis-based master's degrees and MBAs: case studies, research papers, a major research project or a thesis."]],
+    australia: () => [["Bachelor's students", "Three-year bachelor's degrees: essays, reports, reflective writing, case studies, group assignments and exams, graded from Fail to High Distinction."], ["Master's students", "Coursework master's degrees, usually 1.5 to 2 years: case studies, business reports, research projects and capstone units."]],
+    usa: () => [['Undergraduate students', "Four-year bachelor's degrees: problem sets, lab reports, papers, coding assignments and exams, with a GPA on a 4.0 scale."], ['Graduate students', "Master's degrees, often in STEM: programming and data projects, research papers, capstone projects and an optional thesis."]],
+    uae: () => [["Bachelor's students", "Bachelor's degrees taught to your parent university's system: essays, reports, projects and exams, with grading and referencing set by that institution."], ["Master's and MBA students", "Master's and MBA programmes, many studied part time alongside work: case studies, business reports and a dissertation or capstone."]],
+    'new-zealand': () => [["Bachelor's and diploma students", "Bachelor's degrees and diplomas: essays, reports, lab work, practical projects and exams, graded from A+ to E."], ['Postgraduate students', "Graduate diplomas, postgraduate diplomas and master's degrees: applied projects, reports, research essays and theses."]],
+  };
+  const REF = { uk: 'Harvard on most courses (often Cite Them Right), with OSCOLA for law and APA in psychology and some health courses.', canada: 'APA 7 on most college and business courses, with MLA or IEEE in some programmes.', australia: 'Harvard or APA 7 depending on the faculty, with AGLC for law and IEEE in engineering.', usa: 'APA, MLA, Chicago or IEEE depending on your field.', uae: 'The style set by your parent university, most often Harvard or APA.', 'new-zealand': 'APA 7 on most courses, with other styles in some departments.' };
+  const TYPE_LABEL = { uni: 'University', campus: 'City campus', college: 'College', private: 'Private institution', branch: 'Branch campus' };
+  const instTitle = (n) => `${n}: Assignment Help, Dissertation Coaching and Tutors`;
+  const instCard = (R, s, short) => `<a class="svc tilt" href="${R}services/${s.slug}.html">
+        <span class="idx">1:1</span>
+        <span class="ic">${ic(s.icon)}</span>
+        <h3>${esc(SVC_CITY[s.slug])} for ${esc(short)} students</h3>
+        <p>${esc(s.short)}</p>
+        <span class="more">How it works <i>${ARR}</i></span>
+      </a>`;
+  const ALL_INST = [];
+  COUNTRIES.forEach(k => (INST[k.slug] || []).forEach(([slug, name, short, cityLabel, citySlug, type, note]) => {
+    ALL_INST.push({ k, slug, name, short, cityLabel, citySlug, type });
+    const R = '../', p = `/universities/${slug}`, title = instTitle(name);
+    const levels = LEVELS[k.slug](type);
+    const lead = `Independent, one-to-one coaching for ${name} students, bachelor's and master's: assignment coaching with feedback on your own drafts, dissertation mentoring, subject tutoring and software training, live online.`;
+    const svcs = [...new Set(['research-writing-coaching', 'dissertation-mentoring', ...k.popular, 'live-sessions', 'career-readiness'])].slice(0, 6).map(s => SVC[s]);
+    const cityHref = citySlug ? `${R}locations/${k.slug}/${citySlug}.html` : `${R}locations/${k.slug}.html`;
+    const peers = (INST[k.slug] || []).filter(o => o[0] !== slug && (o[4] && o[4] === citySlug)).slice(0, 12);
+    const iFaq = [
+      [`Do you offer assignment help for ${name} students?`, `Yes, through coaching. Your mentor explains the brief and marking criteria, teaches the concepts and gives feedback on your own draft, so you submit work that is genuinely yours. We do not write assignments for submission.`],
+      [`Is EducationMent part of ${short}?`, `No. EducationMent is an independent mentoring and tutoring service and is not affiliated with, endorsed by or connected to ${name}. Use your university's own support services too; they are free.`],
+      [`Can you help with a ${short} dissertation or final project?`, `Yes. A mentor in your subject coaches you through the question, methodology, analysis and writing, and gives feedback on the chapters you write, working to your module handbook.`],
+      [`Do you help both bachelor's and master's students at ${short}?`, `Yes. We support first-year undergraduates adjusting to university study through to master's students writing their dissertation, and ${k.slug === 'canada' ? 'diploma and graduate certificate students as well' : 'postgraduate students on taught and research programmes'}.`],
+      [`Which referencing style does ${short} use?`, `Most courses use ${REF[k.slug].replace(/\.$/, '')}, but always check your module handbook. Your mentor works to whatever your course requires.`],
+    ];
+    const facts = [['cap', ...levels[0]], ['award', ...levels[1]], ['quote', 'Referencing', REF[k.slug]], ['clock', 'Session times', 'Live online sessions scheduled in your time zone, including evenings and weekends, so they fit around classes and work.']];
+    const body = `${pageHero({ R, crumbs: [['Home', R + 'index.html'], ['Universities', R + 'universities.html'], [esc(short)]], eyebrow: `${k.flag} ${esc(TYPE_LABEL[type])} · ${esc(cityLabel)}`, h1: `Assignment coaching and tutors for <span class="serif">${esc(short)}</span> students.`, lead, side: quoteForm('Writing Coaching') })}
+<section class="sec" style="padding-top:70px">
+  <div class="wrap">
+    ${secHead(`Studying at ${esc(short)}`, `Support for every <span class="serif">level.</span>`, note ? esc(note) : `Whether you are in your first year or writing your master's dissertation, your mentor works to your ${esc(short)} module handbook and marking criteria.`)}
+    <div class="incl-grid reveal-group">
+      ${facts.map(([icon, h, d], i) => `<div class="incl tilt"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="ic">${ic(icon)}</span><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+<section class="sec" style="background:#fff">
+  <div class="wrap">
+    ${secHead('How we help', `Coaching for ${esc(short)} <span class="serif">students.</span>`, `<a href="${R}services.html" style="color:var(--orange);font-weight:700">View all services</a>`)}
+    <div class="svc-grid three">
+      ${svcs.map(s => instCard(R, s, short)).join('\n      ')}
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap split2">
+    <div>
+      <span class="eyebrow">Subjects and software</span>
+      <h2 class="split" style="margin-top:18px">A specialist in <span class="serif">your</span> course.</h2>
+      <p class="lead reveal">Business, computing, data, engineering, health and law are the subjects ${esc(short)} students ask us about most.</p>
+      <div class="chips reveal-group">${TUTORS.map(t => `<a href="${R}tutors/${t.slug}.html">${ic(t.icon)}${esc(t.name)}</a>`).join('')}</div>
+      <p class="lead reveal" style="margin:26px 0 14px;font-size:15px">Software courses, live and one to one:</p>
+      <div class="chips reveal-group">${COURSES.map(c => `<a href="${R}courses/${c.slug}.html">${ic(c.icon)}${esc(c.name)}</a>`).join('')}</div>
+    </div>
+    <div class="recv reveal">
+      <h3>What we do, and what we don't</h3>
+      <ul><li><i></i>Explain your brief and marking criteria</li><li><i></i>Teach the concepts, methods and software</li><li><i></i>Give feedback on drafts you have written</li><li><i></i>Never write work for you to submit</li><li><i></i>Never sit exams or tests for you</li></ul>
+      <a href="#quote" class="btn btn-primary magnetic">Book a free consultation <span class="arr">${ARR}</span></a>
+    </div>
+  </div>
+</section>
+${PROCESS}
+${faq(iFaq)}
+<section class="sec" style="padding-bottom:0">
+  <div class="wrap">
+    ${secHead('Free guides', 'Read before your <span class="serif">next deadline.</span>', `<a href="${R}guides.html" style="color:var(--orange);font-weight:700">All guides</a>`)}
+    ${guideGrid(R, ['first-university-assignment', 'masters-dissertation-timeline', 'academic-writing-international-students'].map(s => G[s]))}
+    <p class="lead reveal" style="margin:44px 0 16px;font-size:15px">${peers.length ? `Other institutions in ${esc(cityLabel.split(/,| and /)[0])}:` : `More in ${esc(inK(k))}:`}</p>
+    <div class="chips reveal-group">${peers.map(o => `<a href="${R}universities/${o[0]}.html">${esc(o[1])}</a>`).join('')}<a href="${cityHref}">${citySlug ? 'Students in ' + esc((CITIES[k.slug].find(c => c[0] === citySlug) || [0, k.short])[1]) : 'Students in ' + esc(inK(k))}</a><a href="${R}universities.html">All universities and colleges</a></div>
+  </div>
+</section>
+${cta(R)}`;
+    page(`universities/${slug}.html`, R, `${title} | EducationMent`, `Independent 1:1 coaching for ${name} students: assignment coaching on your own drafts, dissertation mentoring, tutoring and software training. Not affiliated with ${short}.`, { path: p, priority: 0.55,
+      ld: [{ ...serviceLD(title, lead, p), audience: { '@type': 'EducationalAudience', educationalRole: 'student', audienceType: `Students at ${name}` } },
+        crumbLD([['Home', '/'], ['Universities', '/universities'], [short, p]]), faqLD(iFaq)] }, '', '#quote', body);
+  }));
+  {
+    const R = '';
+    const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Universities']], eyebrow: 'Universities and colleges', h1: 'Support for students at <span class="serif">your</span> university.', lead: 'Independent, one-to-one assignment coaching, dissertation mentoring, tutoring and software training for bachelor\'s, master\'s, diploma and graduate certificate students at universities and colleges in the UK, Canada, Australia, the USA, the UAE and New Zealand. We are not affiliated with any of the institutions listed.', solo: true, ctas: false })}
+${COUNTRIES.filter(k => (INST[k.slug] || []).length).map((k, i) => `<section class="sec"${i % 2 ? ' style="background:#fff"' : (i === 0 ? ' style="padding-top:70px"' : '')}>
+  <div class="wrap">
+    ${secHead(`${k.flag} ${esc(k.name)}`, `Universities and colleges in <span class="serif">${esc(inK(k))}.</span>`, `<a href="locations/${k.slug}.html" style="color:var(--orange);font-weight:700">Students in ${esc(inK(k))}</a>`)}
+    <div class="chips reveal-group">${INST[k.slug].map(o => `<a href="universities/${o[0]}.html">${esc(o[1])}</a>`).join('')}</div>
+  </div>
+</section>`).join('\n')}
+${cta(R)}`;
+    page('universities.html', R, 'Universities and Colleges We Support: Assignment Coaching and Tutors | EducationMent', 'Independent assignment coaching, dissertation mentoring and tutoring for students at universities and colleges across the UK, Canada, Australia, the USA, the UAE and New Zealand.', { path: '/universities', priority: 0.7,
+      ld: [crumbLD([['Home', '/'], ['Universities', '/universities']])] }, '', 'contact.html#quote', body);
+  }
   /* ---------------- become a mentor (tutor recruitment) ---------------- */
   {
     const R = '';
