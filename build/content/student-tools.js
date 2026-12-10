@@ -10,9 +10,9 @@ module.exports = [
     slug: 'cgpa-to-percentage', icon: 'sigma', svc: 'final-year-project-mentoring', name: 'CGPA to percentage converter',
     title: 'CGPA to Percentage Converter (CBSE, VTU, GTU, Anna University)',
     h1: 'CGPA to percentage <span class="serif">converter.</span>',
-    lead: 'Convert your CGPA or SGPA on a 10-point scale to a percentage using your university\'s formula, or turn a percentage back into CGPA. Free, instant and private.',
+    lead: 'Convert your CGPA or SGPA on a 10 point scale to a percentage using your university\'s formula, or turn a percentage back into CGPA. Free, instant and private.',
     desc: 'Free CGPA to percentage converter with CBSE (×9.5), VTU, GTU and Anna University formulas, plus percentage to CGPA. Instant results.',
-    html: `${row(field('Your CGPA (10-point scale)', '<input id="cg" type="number" inputmode="decimal" step="0.01" min="0" max="10" value="8.2">') + field('Conversion formula', `<select id="fm">
+    html: `${row(field('Your CGPA (10 point scale)', '<input id="cg" type="number" inputmode="decimal" step="0.01" min="0" max="10" value="8.2">') + field('Conversion formula', `<select id="fm">
       <option value="95">CGPA × 9.5 (CBSE and many universities)</option>
       <option value="10">CGPA × 10 (Anna University and others)</option>
       <option value="gtu">(CGPA − 0.5) × 10 (GTU)</option>
@@ -37,7 +37,7 @@ module.exports = [
       ['cg', 'fm', 'cm', 'pp'].forEach(id => { $(id).addEventListener('input', go); $(id).addEventListener('change', go); }); go();
     },
     how: [
-      ['How CGPA to percentage conversion works', `<p>Indian universities that grade on a 10-point scale publish their own formula for turning CGPA into a percentage. The most widely used is <b>CGPA × 9.5</b>, which CBSE introduced and many universities follow. Others use different formulas, so always check the one printed on your marksheet or in your university's regulations.</p>
+      ['How CGPA to percentage conversion works', `<p>Indian universities that grade on a 10 point scale publish their own formula for turning CGPA into a percentage. The most widely used is <b>CGPA × 9.5</b>, which CBSE introduced and many universities follow. Others use different formulas, so always check the one printed on your marksheet or in your university's regulations.</p>
       <ul><li><b>CBSE and many universities:</b> Percentage = CGPA × 9.5</li><li><b>Anna University and several others:</b> Percentage = CGPA × 10</li><li><b>GTU (Gujarat Technological University):</b> Percentage = (CGPA − 0.5) × 10</li><li><b>VTU (Visvesvaraya Technological University):</b> Percentage = (CGPA − 0.75) × 10</li></ul>`],
       ['Example', `<p>A CGPA of 8.2 is 77.9% with the CBSE formula (8.2 × 9.5), 82% with the ×10 formula, 77% with the GTU formula and 74.5% with the VTU formula. The same CGPA can give quite different percentages, which is why employers and universities abroad usually ask for the formula your university uses.</p>`],
       ['Applying abroad?', `<p>Universities in the UK, USA, Canada and Australia often ask for your CGPA as it appears on your transcript, sometimes with a conversion certificate from your university. Many convert grades themselves using services such as WES. Send what the application asks for, and attach your university's official conversion letter if you have one.</p>`],
@@ -75,7 +75,7 @@ module.exports = [
     how: [
       ['How CGPA is calculated from SGPA', `<p>Your CGPA is the average of your semester grade point averages. If every semester carries the same weight, it is a simple average: add your SGPAs and divide by the number of semesters.</p>
       <p>Many universities weight each semester by its credits instead: <b>CGPA = Σ(SGPA × credits) ÷ Σ credits</b>. Tick the credits box if your marksheet shows semester credits, so semesters with more credits count for more.</p>`],
-      ['Example', `<p>Three semesters with SGPAs of 8.1 (22 credits), 7.6 (24 credits) and 8.4 (22 credits) give a credit-weighted CGPA of 8.02, or a simple average of 8.03.</p>`],
+      ['Example', `<p>Three semesters with SGPAs of 8.1 (22 credits), 7.6 (24 credits) and 8.4 (22 credits) give a credit weighted CGPA of 8.02, or a simple average of 8.03.</p>`],
     ],
     faqs: [
       ['How do I calculate CGPA from SGPA?', 'Add the SGPA of each semester and divide by the number of semesters. If your university weights by credits, multiply each SGPA by that semester\'s credits, add them up and divide by the total credits.'],
@@ -116,11 +116,11 @@ module.exports = [
       ['How UK degree classifications are worked out', `<p>Most UK universities calculate a weighted average of your Level 5 (second year) and Level 6 (final year) marks, weighting each module by its credits. The final year usually counts for more. Common weightings are 20:80, 25:75, 30:70 and 1:2, and some universities count the final year only. Your first year usually does not count.</p>
       <ul><li><b>First:</b> 70% and above</li><li><b>Upper second (2:1):</b> 60–69%</li><li><b>Lower second (2:2):</b> 50–59%</li><li><b>Third:</b> 40–49%</li></ul>
       <p>For taught Master's degrees, all modules including the dissertation are averaged by credits: 70% and above is usually a Distinction, 60–69% a Merit and 50–59% a Pass.</p>`],
-      ['Borderline marks and other rules', `<p>Many universities also look at the <b>preponderance</b> of your marks (for example, whether at least half of your final-year credits are in the higher band) or discount your lowest module marks. If your average is within about 2% of a boundary, check your programme regulations or ask your personal tutor how borderline cases are decided.</p>`],
+      ['Borderline marks and other rules', `<p>Many universities also look at the <b>preponderance</b> of your marks (for example, whether at least half of your final year credits are in the higher band) or discount your lowest module marks. If your average is within about 2% of a boundary, check your programme regulations or ask your personal tutor how borderline cases are decided.</p>`],
     ],
     faqs: [
-      ['What percentage is a 2:1?', 'A 2:1 (upper second-class honours) is an average of 60–69%. A First is 70% or above.'],
-      ['Does first year count towards my degree?', 'At most UK universities, no. First-year marks usually only need to be passed. Scottish four-year degrees and some programmes are different, so check your regulations.'],
+      ['What percentage is a 2:1?', 'A 2:1 (upper second class honours) is an average of 60–69%. A First is 70% or above.'],
+      ['Does first year count towards my degree?', 'At most UK universities, no. First year marks usually only need to be passed. Scottish four year degrees and some programmes are different, so check your regulations.'],
       ['How is a Master\'s Distinction calculated?', 'Usually an average of 70% or more across all modules, weighted by credits, and often with a minimum mark on the dissertation. Rules vary by university.'],
       ['Can a mentor help me move up a classification?', 'Yes. A mentor can teach you what the higher marking bands look for and give feedback on your own drafts, especially on your dissertation, which often carries the most credits.'],
     ],
@@ -130,11 +130,11 @@ module.exports = [
     slug: 'wam-gpa-calculator', icon: 'target', svc: 'research-writing-coaching', name: 'WAM and GPA calculator (Australia)',
     title: 'WAM and GPA Calculator for Australian Universities',
     h1: 'WAM and GPA <span class="serif">calculator.</span>',
-    lead: 'Calculate your weighted average mark (WAM) and 7-point GPA from your unit marks and credit points, with High Distinction, Distinction, Credit and Pass bands.',
-    desc: 'Free WAM and GPA calculator for Australian universities. Enter unit marks and credit points to get your WAM, 7-point GPA and grade.',
+    lead: 'Calculate your weighted average mark (WAM) and 7 point GPA from your unit marks and credit points, with High Distinction, Distinction, Credit and Pass bands.',
+    desc: 'Free WAM and GPA calculator for Australian universities. Enter unit marks and credit points to get your WAM, 7 point GPA and grade.',
     html: `<div class="rows" id="rw"></div>
     <div class="calc-actions"><button type="button" class="btn btn-dark" id="ad">Add unit</button></div>
-    <div class="out two"><div><span class="ol">WAM</span><span class="big" id="wm">–</span><span class="os" id="gb"></span></div><div><span class="ol">GPA (7-point)</span><span class="big" id="gp">–</span><span class="os">HD 7 · D 6 · C 5 · P 4 · F 0</span></div></div>`,
+    <div class="out two"><div><span class="ol">WAM</span><span class="big" id="wm">–</span><span class="os" id="gb"></span></div><div><span class="ol">GPA (7 point)</span><span class="big" id="gp">–</span><span class="os">HD 7 · D 6 · C 5 · P 4 · F 0</span></div></div>`,
     run() {
       const $ = id => document.getElementById(id), rw = $('rw');
       const add = (m = '', c = '6') => { if (rw.children.length >= 24) return; rw.insertAdjacentHTML('beforeend', '<div class="row r"><div><label>Unit mark (%)<input type="number" inputmode="decimal" min="0" max="100" class="m" value="' + m + '"></label></div><div><label>Credit points<input type="number" inputmode="decimal" min="0" class="c" value="' + c + '"></label></div></div>'); };
@@ -146,7 +146,7 @@ module.exports = [
     },
     how: [
       ['How WAM is calculated', `<p>Your weighted average mark is the average of your unit marks, weighted by credit points: <b>WAM = Σ(mark × credit points) ÷ Σ credit points</b>. Some universities also weight units by year level, or exclude failed or ungraded units, so check your university's WAM rules.</p>`],
-      ['How the 7-point GPA works', `<p>Most Australian universities convert each grade to grade points: High Distinction 7, Distinction 6, Credit 5, Pass 4 and Fail 0. Your GPA is the credit-weighted average of those points. A few universities use a 4-point scale instead.</p>
+      ['How the 7 point GPA works', `<p>Most Australian universities convert each grade to grade points: High Distinction 7, Distinction 6, Credit 5, Pass 4 and Fail 0. Your GPA is the credit weighted average of those points. A few universities use a 4 point scale instead.</p>
       <ul><li><b>High Distinction (HD):</b> 85–100</li><li><b>Distinction (D):</b> 75–84</li><li><b>Credit (C):</b> 65–74</li><li><b>Pass (P):</b> 50–64</li><li><b>Fail (N/F):</b> below 50</li></ul>`],
     ],
     faqs: [
@@ -157,11 +157,11 @@ module.exports = [
     guides: ['first-university-assignment', 'academic-writing-international-students', 'reflective-essay'],
   },
   {
-    slug: 'reference-generator', icon: 'quote', mail: { label: 'Email me this reference', source: '#ro, #ri', need: '#ro', what: 'your reference and in-text citation' }, svc: 'research-writing-coaching', name: 'Harvard and APA reference generator',
+    slug: 'reference-generator', icon: 'quote', mail: { label: 'Email me this reference', source: '#ro, #ri', need: '#ro', what: 'your reference and in text citation' }, svc: 'research-writing-coaching', name: 'Harvard and APA reference generator',
     title: 'Free Harvard and APA 7 Reference Generator',
     h1: 'Harvard and APA <span class="serif">reference generator.</span>',
-    lead: 'Create a reference list entry and in-text citation for a book, journal article or website in Harvard (Cite Them Right) or APA 7th edition. Copy it straight into your document.',
-    desc: 'Free reference generator for Harvard (Cite Them Right) and APA 7. Books, journal articles and websites, with in-text citations. Copy in one click.',
+    lead: 'Create a reference list entry and in text citation for a book, journal article or website in Harvard (Cite Them Right) or APA 7th edition. Copy it straight into your document.',
+    desc: 'Free reference generator for Harvard (Cite Them Right) and APA 7. Books, journal articles and websites, with in text citations. Copy in one click.',
     html: `${row(field('Referencing style', '<select id="st"><option value="h">Harvard (Cite Them Right)</option><option value="a">APA 7th edition</option></select>') + field('Source type', '<select id="ty"><option value="j">Journal article</option><option value="b">Book</option><option value="w">Website or web page</option></select>'))}
     ${row(field('Authors (one per line: Surname, Initials)', '<textarea id="au" rows="3">Braun, V.\nClarke, V.</textarea>') + field('Year', '<input id="yr" value="2006">'))}
     ${row(field('Title', '<input id="ti" value="Using thematic analysis in psychology">'))}
@@ -169,7 +169,7 @@ module.exports = [
     <div data-t="b">${row(field('Edition (leave blank for 1st)', '<input id="ed">') + field('Place of publication', '<input id="pl">') + field('Publisher', '<input id="pb">'))}</div>
     <div data-t="w">${row(field('Website name', '<input id="ws">') + field('Date accessed', '<input id="ac" type="date">'))}</div>
     ${row(field('DOI or URL', '<input id="ur" value="https://doi.org/10.1191/1478088706qp063oa">'))}
-    <div class="out ref"><span class="ol">Reference list entry</span><p class="refout" id="ro"></p><span class="ol">In-text citation</span><p class="refout" id="ri"></p><button type="button" class="btn btn-primary" id="cp">Copy reference</button></div>`,
+    <div class="out ref"><span class="ol">Reference list entry</span><p class="refout" id="ro"></p><span class="ol">In text citation</span><p class="refout" id="ri"></p><button type="button" class="btn btn-primary" id="cp">Copy reference</button></div>`,
     run() {
       const $ = id => document.getElementById(id), v = id => $(id).value.trim();
       const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -209,9 +209,9 @@ module.exports = [
       ['Always check the result', `<p>Universities use slightly different versions of Harvard, so compare the result with your module handbook. Check capitalisation of titles, which the generator keeps as you type them. Our <a href="../guides/harvard-referencing.html">Harvard referencing guide</a> and <a href="../guides/apa-citation-guide.html">APA 7 guide</a> explain every rule with examples.</p>`],
     ],
     faqs: [
-      ['Is this reference generator free?', 'Yes. It runs in your browser, with no sign-up, and nothing you type is sent to us.'],
-      ['What is the difference between Harvard and APA?', 'Both are author-date styles. Harvard (Cite Them Right) puts the year in brackets without a full stop after it and uses "Available at:" for links; APA 7 puts a full stop after the year, italicises the journal volume and gives DOIs as links.'],
-      ['How do I cite a source with more than three authors?', 'In Harvard (Cite Them Right), four or more authors become the first author followed by et al. In APA 7, in-text citations use et al. for three or more authors, and the reference list names up to 20 authors.'],
+      ['Is this reference generator free?', 'Yes. It runs in your browser, with no sign up, and nothing you type is sent to us.'],
+      ['What is the difference between Harvard and APA?', 'Both are author date styles. Harvard (Cite Them Right) puts the year in brackets without a full stop after it and uses "Available at:" for links; APA 7 puts a full stop after the year, italicises the journal volume and gives DOIs as links.'],
+      ['How do I cite a source with more than three authors?', 'In Harvard (Cite Them Right), four or more authors become the first author followed by et al. In APA 7, in text citations use et al. for three or more authors, and the reference list names up to 20 authors.'],
     ],
     guides: ['harvard-referencing', 'apa-citation-guide', 'annotated-bibliography'],
   },
@@ -240,10 +240,10 @@ module.exports = [
     },
     how: [
       ['How the plan is built', `<p>The planner divides the time between your start date and deadline using the proportions most supervisors recommend: roughly a quarter on reading and your literature review, a third on collecting and analysing data, a quarter on writing up, and the last week or two on editing, referencing and proofreading. Stages overlap, because in practice you keep reading while you collect data.</p>`],
-      ['Make it work for you', `<ul><li>Add your supervisor meetings and any chapter deadlines they set.</li><li>Ethics approval can take several weeks, so apply as early as possible.</li><li>Plan around exams, holidays and part-time work.</li><li>Leave a buffer: most students underestimate the time editing takes.</li></ul><p>For a full explanation of each stage, read our <a href="../guides/masters-dissertation-timeline.html">Master's dissertation timeline</a> and <a href="../guides/how-to-write-a-dissertation.html">how to write a dissertation</a> guides.</p>`],
+      ['Make it work for you', `<ul><li>Add your supervisor meetings and any chapter deadlines they set.</li><li>Ethics approval can take several weeks, so apply as early as possible.</li><li>Plan around exams, holidays and part time work.</li><li>Leave a buffer: most students underestimate the time editing takes.</li></ul><p>For a full explanation of each stage, read our <a href="../guides/masters-dissertation-timeline.html">Master's dissertation timeline</a> and <a href="../guides/how-to-write-a-dissertation.html">how to write a dissertation</a> guides.</p>`],
     ],
     faqs: [
-      ['How long does it take to write a dissertation?', 'Most undergraduate dissertations take 4 to 8 months alongside other modules. On a one-year Master\'s, the main writing period is usually 3 to 4 months over the summer.'],
+      ['How long does it take to write a dissertation?', 'Most undergraduate dissertations take 4 to 8 months alongside other modules. On a one year Master\'s, the main writing period is usually 3 to 4 months over the summer.'],
       ['How many words should I write per day?', 'Writing 300 to 500 good words a day is realistic for most students, with extra days for reading, analysis and editing.'],
       ['Can a mentor keep me on track?', 'Yes. Dissertation mentoring includes regular sessions with deadlines, feedback on the chapters you write and help when you get stuck.'],
     ],
@@ -265,13 +265,13 @@ module.exports = [
       ['wc', 'fo', 'sp'].forEach(id => { $(id).addEventListener('input', go); $(id).addEventListener('change', go); }); go();
     },
     how: [
-      ['How many words is a page?', `<p>On A4 paper with 2.5 cm margins and 12-point text, a single-spaced page holds roughly 440 to 500 words depending on the font, and a double-spaced page about half that. Headings, paragraphs, tables and references all change the real number, so treat the result as an estimate.</p>
-      <ul><li><b>1,000 words:</b> about 2 pages single-spaced, 4 pages double-spaced</li><li><b>2,000 words:</b> about 4 pages single-spaced, 8 pages double-spaced</li><li><b>10,000 words:</b> about 20 pages single-spaced, 40 pages double-spaced</li></ul>`],
-      ['Word count rules', `<p>Most universities set limits by words, not pages, and many allow 10% either side. Check whether your reference list, tables and appendices are included. Presenting? A 10-minute presentation is roughly 1,300 words spoken at a steady pace.</p>`],
+      ['How many words is a page?', `<p>On A4 paper with 2.5 cm margins and 12 point text, a single spaced page holds roughly 440 to 500 words depending on the font, and a double spaced page about half that. Headings, paragraphs, tables and references all change the real number, so treat the result as an estimate.</p>
+      <ul><li><b>1,000 words:</b> about 2 pages single spaced, 4 pages double spaced</li><li><b>2,000 words:</b> about 4 pages single spaced, 8 pages double spaced</li><li><b>10,000 words:</b> about 20 pages single spaced, 40 pages double spaced</li></ul>`],
+      ['Word count rules', `<p>Most universities set limits by words, not pages, and many allow 10% either side. Check whether your reference list, tables and appendices are included. Presenting? A 10 minute presentation is roughly 1,300 words spoken at a steady pace.</p>`],
     ],
     faqs: [
-      ['How many pages is 1,500 words?', 'About 3 pages single-spaced or 6 pages double-spaced in 12-point Times New Roman.'],
-      ['How many words is a 10-minute presentation?', 'About 1,300 words at a comfortable 130 words a minute. Leave time for slides, pauses and questions.'],
+      ['How many pages is 1,500 words?', 'About 3 pages single spaced or 6 pages double spaced in 12 point Times New Roman.'],
+      ['How many words is a 10 minute presentation?', 'About 1,300 words at a comfortable 130 words a minute. Leave time for slides, pauses and questions.'],
       ['Does the reference list count towards the word count?', 'Usually not, but rules vary. Check your module handbook.'],
     ],
     guides: ['first-university-assignment', 'how-to-write-a-research-paper', 'reflective-essay'],

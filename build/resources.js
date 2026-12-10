@@ -15,9 +15,9 @@ module.exports = function resources(x, h) {
 
   const TEMPLATES = [
     { file: 'dissertation-template.docx', name: 'Dissertation template', icon: 'book', for: 'Undergraduate and Master\'s', desc: 'Title page, declaration, abstract and all six chapters with headings, suggested word counts and guidance notes on what to write in each section.' },
-    { file: 'research-proposal-template.docx', name: 'Research proposal template', icon: 'edit', for: 'Dissertation and PhD applicants', desc: 'Ten sections from working title to methodology and ethics, with a ready-made timeline table and notes on what supervisors look for.' },
+    { file: 'research-proposal-template.docx', name: 'Research proposal template', icon: 'edit', for: 'Dissertation and PhD applicants', desc: 'Ten sections from working title to methodology and ethics, with a ready made timeline table and notes on what supervisors look for.' },
     { file: 'literature-review-matrix.docx', name: 'Literature review matrix', icon: 'layers', for: 'Anyone writing a literature review', desc: 'A landscape table to record each source\'s aim, method, findings, strengths and themes, with a worked example, so patterns and gaps stand out.' },
-    { file: 'ats-cv-template.docx', name: 'ATS-friendly CV template', icon: 'user', for: 'Graduates and job seekers', desc: 'A clean one-column CV that applicant tracking systems can read, with sections and example bullet points for students and graduates.' },
+    { file: 'ats-cv-template.docx', name: 'ATS friendly CV template', icon: 'user', for: 'Graduates and job seekers', desc: 'A clean one column CV that applicant tracking systems can read, with sections and example bullet points for students and graduates.' },
   ];
 
   const toolCard = (R, t) => `<a class="svc tilt" href="${R}student-tools/${t.slug}.html">
@@ -82,7 +82,7 @@ module.exports = function resources(x, h) {
   TOOLS.forEach(t => {
     const R = '../', p = `/student-tools/${t.slug}`, svc = SVC[t.svc];
     const js = '(function' + t.run.toString().replace(/^run\s*/, '') + ')();';
-    const body = `${pageHero({ R, crumbs: [['Home', R + 'index.html'], ['Free tools', R + 'student-tools.html'], [esc(t.name.charAt(0).toUpperCase() + t.name.slice(1))]], eyebrow: 'Free student tool · no sign-up', h1: t.h1, lead: t.lead, solo: true, ctas: false })}
+    const body = `${pageHero({ R, crumbs: [['Home', R + 'index.html'], ['Free tools', R + 'student-tools.html'], [esc(t.name.charAt(0).toUpperCase() + t.name.slice(1))]], eyebrow: 'Free student tool · no sign up', h1: t.h1, lead: t.lead, solo: true, ctas: false })}
 <section class="sec tool-sec">
   <div class="wrap">
     <div class="calc" id="tool">
@@ -167,7 +167,7 @@ ${cta(R, 'Picked your idea? <span class="serif">Plan it with a mentor.</span>', 
   /* ---------------- hubs ---------------- */
   {
     const R = '';
-    const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Free tools']], eyebrow: 'Free student tools', h1: 'Free tools for <span class="serif">students.</span>', lead: 'Grade calculators, a reference generator, a dissertation planner and more. Free, instant, no sign-up, and nothing you type leaves your browser.', solo: true, ctas: false })}
+    const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Free tools']], eyebrow: 'Free student tools', h1: 'Free tools for <span class="serif">students.</span>', lead: 'Grade calculators, a reference generator, a dissertation planner and more. Free, instant, no sign up, and nothing you type leaves your browser.', solo: true, ctas: false })}
 <section class="sec" style="padding-top:70px">
   <div class="wrap">
     ${secHead('Calculators and generators', 'Pick a <span class="serif">tool.</span>', '')}
@@ -210,7 +210,7 @@ ${cta(R, 'Found an idea? <span class="serif">Plan it with a mentor.</span>')}`;
     const R = '';
     const links = TEMPLATES.map(t => `<a class="btn btn-primary" href="assets/downloads/${t.file}" download>${ic('doc')} ${esc(t.name)} (.docx)</a>`).join('');
     const tfq = [['Are the templates really free?', 'Yes. Leave your name and email or WhatsApp number so we can send you the occasional study tip if you want them, and the download links appear straight away.'], ['Which software do they work with?', 'They are Word (.docx) files that open in Microsoft Word, Google Docs, Pages and LibreOffice.'], ['Can I submit the template as it is?', 'The templates give you a structure and guidance notes only. Delete the notes and write every section yourself, following your university\'s handbook.']];
-    const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Free templates']], eyebrow: 'Free downloads', h1: 'Free dissertation and CV <span class="serif">templates.</span>', lead: 'Word templates with the structure, headings and guidance notes students ask us for most: a full dissertation, a research proposal, a literature review matrix and an ATS-friendly CV.', solo: true, ctas: false })}
+    const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Free templates']], eyebrow: 'Free downloads', h1: 'Free dissertation and CV <span class="serif">templates.</span>', lead: 'Word templates with the structure, headings and guidance notes students ask us for most: a full dissertation, a research proposal, a literature review matrix and an ATS friendly CV.', solo: true, ctas: false })}
 <section class="sec" style="padding-top:70px">
   <div class="wrap dl-grid">
     <div class="svc-grid two">${TEMPLATES.map((t, i) => `<div class="svc">
@@ -257,7 +257,7 @@ var data={access_key:K,subject:'Template download: '+n,from_name:'EducationMent 
 if(c.indexOf('@')>0)data.replyto=c;
 if(typeof toSheet==='function')toSheet({type:'Template download',name:n,email:c.indexOf('@')>0?c:'',whatsapp:c.indexOf('@')>0?'':c,level:f.level.value,tips:f.tips.checked?'yes':'no',page:location.pathname});
 fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)}).catch(function(){}).then(show)});})();</script>`;
-    page('templates.html', R, 'Free Dissertation, Research Proposal and CV Templates (Word) | EducationMent', 'Free Word templates: dissertation template with guidance notes, research proposal template, literature review matrix and an ATS-friendly CV template.', { path: '/templates', og: 'templates', priority: 0.8,
+    page('templates.html', R, 'Free Dissertation, Research Proposal and CV Templates (Word) | EducationMent', 'Free Word templates: dissertation template with guidance notes, research proposal template, literature review matrix and an ATS friendly CV template.', { path: '/templates', og: 'templates', priority: 0.8,
       ld: [crumbLD([['Home', '/'], ['Free templates', '/templates']]), faqLD(tfq)] }, 'free', 'contact.html#quote', body);
   }
 
@@ -265,7 +265,7 @@ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':
   {
     const R = '';
     const tfFaq = [['Is the topic finder really free?', 'Yes. There is no charge and no obligation. A mentor in your subject reads your answers and suggests three topic ideas that fit your course, interests and deadline.'], ['How quickly will I hear back?', 'Usually within 24 hours, Monday to Saturday, by email or WhatsApp. Around deadlines it can take a little longer.'], ['Will you write my proposal or dissertation?', 'No. We suggest ideas and, if you want ongoing help, a mentor can coach you through your proposal and dissertation. The research and writing are yours, and your supervisor has the final say on your topic.'], ['What happens to my details?', 'We use them to send your ideas and, only if you tick the box, occasional study tips. See our privacy policy for details.']];
-    const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Free topic finder']], eyebrow: 'Free topic finder', h1: 'Get 3 topic ideas from <span class="serif">a mentor.</span>', lead: 'Stuck choosing a dissertation, thesis or final-year project topic? Tell us about your course and interests, and a mentor in your subject will send you three tailored topic ideas, usually within 24 hours. Free, no obligation.', solo: true, ctas: false })}
+    const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Free topic finder']], eyebrow: 'Free topic finder', h1: 'Get 3 topic ideas from <span class="serif">a mentor.</span>', lead: 'Stuck choosing a dissertation, thesis or final year project topic? Tell us about your course and interests, and a mentor in your subject will send you three tailored topic ideas, usually within 24 hours. Free, no obligation.', solo: true, ctas: false })}
 <section class="sec" style="padding-top:70px">
   <div class="wrap lf-wrap">
     <div class="lead-card reveal" id="finder">
@@ -276,7 +276,7 @@ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':
         ${fld('course', 'Course or subject', '<input id="lf-course" name="course" required data-msg="Please tell us your course or subject." placeholder="e.g. MSc Finance, B.Tech CSE, BSc Nursing">', true)}
         ${fld('interests', 'What interests you?', '<textarea id="lf-interests" name="interests" rows="4" required data-msg="Tell us a little about your interests." placeholder="Modules you enjoyed, industries or problems you care about, methods you prefer (surveys, interviews, coding, lab work), any ideas you already have"></textarea>', true)}
         ${fld('deadline', 'When is your proposal or project due? <span class="opt">(optional)</span>', '<input id="lf-deadline" name="deadline" type="month">')}
-        ${fld('type', 'What do you need a topic for?', '<select id="lf-type" name="project_type"><option>Dissertation or thesis</option><option>Final-year project</option><option>Research proposal</option><option>PhD research</option><option>Assignment or essay</option></select>')}
+        ${fld('type', 'What do you need a topic for?', '<select id="lf-type" name="project_type"><option>Dissertation or thesis</option><option>Final year project</option><option>Research proposal</option><option>PhD research</option><option>Assignment or essay</option></select>')}
         <div class="field wide">${consent()}</div>
         <div class="field wide"><button class="btn btn-primary" type="submit">Send me 3 topic ideas <span class="arr">${ARR}</span></button><p class="lead-err" role="alert"></p>${legal(R)}</div>
       </form>
@@ -297,21 +297,21 @@ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':
 </section>
 ${faq(tfFaq)}
 ${cta(R, 'Want a mentor for the <span class="serif">whole project?</span>')}`;
-    page('topic-finder.html', R, 'Free Dissertation Topic Finder: 3 Ideas from a Mentor | EducationMent', 'Free topic finder: tell us your course and interests and a mentor sends 3 tailored dissertation, thesis or final-year project topic ideas, usually within 24 hours.', { path: '/topic-finder', og: 'topic-finder', priority: 0.85,
+    page('topic-finder.html', R, 'Free Dissertation Topic Finder: 3 Ideas from a Mentor | EducationMent', 'Free topic finder: tell us your course and interests and a mentor sends 3 tailored dissertation, thesis or final year project topic ideas, usually within 24 hours.', { path: '/topic-finder', og: 'topic-finder', priority: 0.85,
       ld: [crumbLD([['Home', '/'], ['Free topic finder', '/topic-finder']]), faqLD(tfFaq)] }, 'free', 'contact.html#quote', body);
   }
 
   /* ---------------- free PDF starter kits ---------------- */
   const KITS = [
-    { id: 'dissertation', file: 'dissertation-starter-kit.pdf', name: 'Dissertation Starter Kit', icon: 'book', for: 'Undergraduate and Master\'s', items: ['Topic checklist and question builder', '12-week plan', 'Chapter by chapter guide', 'Supervisor meeting sheet', 'Pre-submission checklist'] },
-    { id: 'project', file: 'final-year-project-kit.pdf', name: 'Final-Year Project Kit + 100 viva questions', icon: 'gear', for: 'B.Tech, BE, BCA, MCA, B.Sc, diploma', items: ['Project selection checklist', 'Report structure', 'Semester plan and demo checklist', '100 viva questions by topic'] },
-    { id: 'abroad', file: 'study-abroad-sop-cv-pack.pdf', name: 'Study Abroad SOP and CV Pack', icon: 'globe', for: 'Applying to the UK, USA, Canada, Australia', items: ['SOP structure and planning worksheet', 'Application CV guide', 'Recommendation letter checklist', '12-month timeline and documents'] },
+    { id: 'dissertation', file: 'dissertation-starter-kit.pdf', name: 'Dissertation Starter Kit', icon: 'book', for: 'Undergraduate and Master\'s', items: ['Topic checklist and question builder', '12 week plan', 'Chapter by chapter guide', 'Supervisor meeting sheet', 'Presubmission checklist'] },
+    { id: 'project', file: 'final-year-project-kit.pdf', name: 'Final Year Project Kit + 100 viva questions', icon: 'gear', for: 'B.Tech, BE, BCA, MCA, B.Sc, diploma', items: ['Project selection checklist', 'Report structure', 'Semester plan and demo checklist', '100 viva questions by topic'] },
+    { id: 'abroad', file: 'study-abroad-sop-cv-pack.pdf', name: 'Study Abroad SOP and CV Pack', icon: 'globe', for: 'Applying to the UK, USA, Canada, Australia', items: ['SOP structure and planning worksheet', 'Application CV guide', 'Recommendation letter checklist', '12 month timeline and documents'] },
   ];
   {
     const R = '';
     const links = KITS.map(k => `<a class="btn btn-primary" href="assets/downloads/${k.file}" download>${ic('doc')} ${esc(k.name)} (PDF)</a>`).join('');
     const kFaq = [['Are the kits free?', 'Yes. Fill in the short form once and all three download links appear straight away. We also email you the links if you give us your email.'], ['Can I share the PDFs?', 'Yes, you can share them unchanged with classmates.'], ['Do the kits write my work for me?', 'No. They give you structure, checklists and practice questions. Your dissertation, project report and SOP must be your own work.']];
-    const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Free starter kits']], eyebrow: 'Free downloads', h1: 'Free starter kits for <span class="serif">students.</span>', lead: 'Three practical PDF kits: a Dissertation Starter Kit, a Final-Year Project Kit with 100 viva questions, and a Study Abroad SOP and CV Pack. Download all three free.', solo: true, ctas: false })}
+    const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Free starter kits']], eyebrow: 'Free downloads', h1: 'Free starter kits for <span class="serif">students.</span>', lead: 'Three practical PDF kits: a Dissertation Starter Kit, a Final Year Project Kit with 100 viva questions, and a Study Abroad SOP and CV Pack. Download all three free.', solo: true, ctas: false })}
 <section class="sec" style="padding-top:70px">
   <div class="wrap dl-grid">
     <div class="kit-list">${KITS.map(k => `<div class="kit reveal">
@@ -339,7 +339,7 @@ ${faq(kFaq)}
   </div>
 </section>
 ${cta(R)}`;
-    page('free-kits.html', R, 'Free Dissertation, Final-Year Project and SOP Kits (PDF) | EducationMent', 'Free PDF kits: Dissertation Starter Kit, Final-Year Project Kit with 100 viva questions, and a Study Abroad SOP and CV Pack. Download all three free.', { path: '/free-kits', og: 'free-kits', priority: 0.8,
+    page('free-kits.html', R, 'Free Dissertation, Final Year Project and SOP Kits (PDF) | EducationMent', 'Free PDF kits: Dissertation Starter Kit, Final Year Project Kit with 100 viva questions, and a Study Abroad SOP and CV Pack. Download all three free.', { path: '/free-kits', og: 'free-kits', priority: 0.8,
       ld: [crumbLD([['Home', '/'], ['Free starter kits', '/free-kits']]), faqLD(kFaq)] }, 'free', 'contact.html#quote', body);
   }
 

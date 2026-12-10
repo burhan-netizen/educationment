@@ -1,5 +1,5 @@
 // City pages: [slug, city, time zone, universities, optional local note], grouped by country slug.
-// Sessions are always online; pages never imply a local office or in-person tutoring.
+// Sessions are always online; pages never imply a local office or in person tutoring.
 const ET = 'Eastern Time (ET)', CT = 'Central Time (CT)', MT = 'Mountain Time (MT)', PT = 'Pacific Time (PT)';
 module.exports = {
   uk: [
@@ -7,8 +7,8 @@ module.exports = {
     ['manchester', 'Manchester', 'GMT/BST', ['University of Manchester', 'Manchester Metropolitan University', 'University of Salford']],
     ['birmingham', 'Birmingham', 'GMT/BST', ['University of Birmingham', 'Aston University', 'Birmingham City University', 'University College Birmingham']],
     ['leeds', 'Leeds', 'GMT/BST', ['University of Leeds', 'Leeds Beckett University', 'Leeds Trinity University']],
-    ['glasgow', 'Glasgow', 'GMT/BST', ['University of Glasgow', 'University of Strathclyde', 'Glasgow Caledonian University'], 'Scottish universities usually run four-year honours degrees, so dissertations often fall in the fourth year.'],
-    ['edinburgh', 'Edinburgh', 'GMT/BST', ['University of Edinburgh', 'Heriot-Watt University', 'Edinburgh Napier University', 'Queen Margaret University'], 'Scottish universities usually run four-year honours degrees, so dissertations often fall in the fourth year.'],
+    ['glasgow', 'Glasgow', 'GMT/BST', ['University of Glasgow', 'University of Strathclyde', 'Glasgow Caledonian University'], 'Scottish universities usually run four year honours degrees, so dissertations often fall in the fourth year.'],
+    ['edinburgh', 'Edinburgh', 'GMT/BST', ['University of Edinburgh', 'Heriot-Watt University', 'Edinburgh Napier University', 'Queen Margaret University'], 'Scottish universities usually run four year honours degrees, so dissertations often fall in the fourth year.'],
     ['liverpool', 'Liverpool', 'GMT/BST', ['University of Liverpool', 'Liverpool John Moores University', 'Liverpool Hope University']],
     ['bristol', 'Bristol', 'GMT/BST', ['University of Bristol', 'UWE Bristol']],
     ['sheffield', 'Sheffield', 'GMT/BST', ['University of Sheffield', 'Sheffield Hallam University']],
@@ -103,19 +103,19 @@ module.exports = {
 // Hand-written introductions for the most important cities, shown above the university list.
 module.exports.INTROS = {
   'uk/london': [
-    'London has more universities than any other city in the UK, and a large share of its students are international postgraduates on one-year Master\'s courses. That timetable is tight: taught modules run until spring, and the dissertation is usually written over the summer for a deadline in late August or September, often alongside part-time work.',
+    'London has more universities than any other city in the UK, and a large share of its students are international postgraduates on one year Master\'s courses. That timetable is tight: taught modules run until spring, and the dissertation is usually written over the summer for a deadline in late August or September, often alongside part time work.',
     'Our London students most often ask for help planning that dissertation summer, getting to grips with SPSS, R or NVivo for their analysis, and adjusting to UK marking criteria and Harvard referencing. Law students at London schools usually reference in OSCOLA instead. Sessions run in UK time, including evenings and weekends, so they fit around lectures and shifts.',
   ],
   'uae/dubai': [
     'Most university students in Dubai study at international branch campuses, so the rules that matter come from the home university in the UK, Australia, India or elsewhere, not from a local standard. Two students in the same building can follow completely different handbooks, grading scales and referencing styles.',
-    'Many of our Dubai students are also working professionals studying part time for a Master\'s or MBA, fitting dissertations and coursework around full-time jobs. Requests we see most are dissertation mentoring, help with business research methods and statistics, and hands-on training in Power BI, Excel, AutoCAD and MATLAB. Sessions run in Gulf Standard Time, with evening and weekend slots for people who work.',
+    'Many of our Dubai students are also working professionals studying part time for a Master\'s or MBA, fitting dissertations and coursework around full time jobs. Requests we see most are dissertation mentoring, help with business research methods and statistics, and hands on training in Power BI, Excel, AutoCAD and MATLAB. Sessions run in Gulf Standard Time, with evening and weekend slots for people who work.',
   ],
   'india/delhi': [
-    'Delhi is home to some of India\'s largest universities, from the University of Delhi and JNU to GGSIPU and its many affiliated engineering and management colleges. Undergraduates at the University of Delhi now follow the four-year programme introduced under NEP 2020, where the fourth year can include a research project or dissertation, while B.Tech students at GGSIPU colleges complete a major project in their final year.',
-    'PhD scholars at Delhi universities often come to us for research design, data analysis and manuscript feedback before their pre-submission seminar. Departmental publication expectations vary, so always check what yours requires. Sessions run in IST, live and one to one, with evening slots for students who attend classes or work during the day.',
+    'Delhi is home to some of India\'s largest universities, from the University of Delhi and JNU to GGSIPU and its many affiliated engineering and management colleges. Undergraduates at the University of Delhi now follow the four year programme introduced under NEP 2020, where the fourth year can include a research project or dissertation, while B.Tech students at GGSIPU colleges complete a major project in their final year.',
+    'PhD scholars at Delhi universities often come to us for research design, data analysis and manuscript feedback before their presubmission seminar. Departmental publication expectations vary, so always check what yours requires. Sessions run in IST, live and one to one, with evening slots for students who attend classes or work during the day.',
   ],
   'india/bangalore': [
     'Bengaluru\'s colleges sit in the middle of India\'s biggest technology hub, and it shows in what students want from their final year project. Most engineering colleges in the city are affiliated to VTU, which splits project work into phases with reviews and a viva. Students increasingly want projects that use the same tools as industry: Python, machine learning, React, cloud services and IoT hardware.',
-    'Alongside project guidance, Bengaluru students ask us most for placement preparation, including data structures, coding interview practice and ATS-friendly resumes, and for working professionals moving into data roles, hands-on training in Python, SQL, Power BI and machine learning. Every session is live and online in IST, so it fits around college hours or a full-time job.',
+    'Alongside project guidance, Bengaluru students ask us most for placement preparation, including data structures, coding interview practice and ATS friendly resumes, and for working professionals moving into data roles, hands on training in Python, SQL, Power BI and machine learning. Every session is live and online in IST, so it fits around college hours or a full time job.',
   ],
 };

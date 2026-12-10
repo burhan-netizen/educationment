@@ -1,11 +1,11 @@
 # EducationMent
 
-> EducationMent provides academic mentoring, tutoring and software training for university students. Subject specialists coach students through dissertations, research and writing, and teach 43+ tools from SPSS and Python to SolidWorks. Students are served in the United Kingdom, United States, Australia, Dubai (UAE), New Zealand, Canada, Europe and India, with dedicated final-year project and PhD publication programmes for Indian universities.
+> EducationMent provides academic mentoring, tutoring and software training for university students. Subject specialists coach students through dissertations, research and writing, and teach 43+ tools from SPSS and Python to SolidWorks. Students are served in the United Kingdom, United States, Australia, Dubai (UAE), New Zealand, Canada, Europe and India, with dedicated final year project and PhD publication programmes for Indian universities.
 
 Key facts:
 
 * 5,000+ students mentored over the last 5 years
-* Live 1:1 sessions, written feedback on students' own drafts, and hands-on software training
+* Live 1:1 sessions, written feedback on students' own drafts, and hands on software training
 * Students always produce and submit their own work; EducationMent does not write assignments, theses or papers for submission
 * First consultation free
 * Support on WhatsApp 24/7
@@ -20,8 +20,8 @@ Key facts:
 * [Engineering Software Training](https://educationment.com/services/engineering-software-training): SolidWorks, CATIA, AutoCAD, ANSYS, MATLAB and Simulink.
 * [1:1 Live Tutoring](https://educationment.com/services/live-sessions): Video sessions with an expert in your exact subject.
 * [Presentation & Viva Coaching](https://educationment.com/services/presentation-viva-coaching): Design better slides and present with confidence.
-* [CV & Interview Coaching](https://educationment.com/services/career-readiness): ATS-ready CVs, LinkedIn and interview practice.
-* [Final-Year Project Mentoring](https://educationment.com/services/final-year-project-mentoring): For B.Tech, BE, BCA, MCA, M.Tech, MBA and M.Sc students.
+* [CV & Interview Coaching](https://educationment.com/services/career-readiness): ATS ready CVs, LinkedIn and interview practice.
+* [Final Year Project Mentoring](https://educationment.com/services/final-year-project-mentoring): For B.Tech, BE, BCA, MCA, M.Tech, MBA and M.Sc students.
 * [PhD & Publication Guidance](https://educationment.com/services/phd-publication-guidance): Research design, manuscript feedback and Scopus journal selection.
 
 ## Subjects
@@ -44,20 +44,20 @@ Key facts:
 * [How to Write a Research Proposal](https://educationment.com/guides/how-to-write-a-research-proposal): The sections every research proposal needs, how long each should be, an example outline you can adapt, and what supervisors and PhD admissions panels look for
 * [Dissertation Methodology](https://educationment.com/guides/dissertation-methodology): Research philosophy, approach, design, data collection, sampling, analysis and ethics, explained in plain English with a structure you can follow
 * [How to Write a Research Paper](https://educationment.com/guides/how-to-write-a-research-paper): From choosing a topic to submitting a journal manuscript: the IMRaD structure, how to write each section, and how to prepare your paper for publication
-* [Harvard Referencing Guide](https://educationment.com/guides/harvard-referencing): How to cite books, journal articles, websites and reports in Harvard style, with in-text citation rules, reference list formats and the mistakes that cost marks
-* [APA Citation Guide](https://educationment.com/guides/apa-citation-guide): How to cite journal articles, books, websites and reports in APA 7, with in-text citation rules, reference list examples and student paper formatting
+* [Harvard Referencing Guide](https://educationment.com/guides/harvard-referencing): How to cite books, journal articles, websites and reports in Harvard style, with in text citation rules, reference list formats and the mistakes that cost marks
+* [APA Citation Guide](https://educationment.com/guides/apa-citation-guide): How to cite journal articles, books, websites and reports in APA 7, with in text citation rules, reference list examples and student paper formatting
 * [How to Write an Annotated Bibliography](https://educationment.com/guides/annotated-bibliography): What an annotated bibliography is, the three parts of a good annotation, formatting in APA and Harvard, and a worked example
 * [How to Write a Reflective Essay](https://educationment.com/guides/reflective-essay): How reflective writing works, the Gibbs, Driscoll and Kolb models, a structure you can follow and an example paragraph
 * [Viva Questions and Answers](https://educationment.com/guides/viva-questions): The questions examiners ask most often in dissertation vivas, PhD thesis defences and B.Tech or MCA project vivas, with tips on preparing and answering under pressure
 * [Final Year Project Ideas for CSE, ECE, EEE, Mechanical, Civil and MBA Students](https://educationment.com/guides/final-year-project-ideas): Project and mini project ideas for B.Tech, BE, MCA, BCA and MBA students, grouped by branch, plus how to choose a topic you can build, explain and defend in your viva
 * [Scopus Indexed Journals](https://educationment.com/guides/scopus-indexed-journals): How to verify whether a journal is really indexed in Scopus, how to pick the right journal for your paper, how to avoid predatory and hijacked journals, and what the publication process looks like
-* [SPSS Data Analysis Guide](https://educationment.com/guides/spss-data-analysis): How to set up your data, check assumptions, choose the right statistical test and report results in APA style, with a quick test-selection table for t-tests, ANOVA, chi-square, correlation and regression
+* [SPSS Data Analysis Guide](https://educationment.com/guides/spss-data-analysis): How to set up your data, check assumptions, choose the right statistical test and report results in APA style, with a quick test selection table for t-tests, ANOVA, chi-square, correlation and regression
 * [Thematic Analysis](https://educationment.com/guides/thematic-analysis): How to analyse interview and focus group data using Braun and Clarke's six phases of thematic analysis, with coding examples and tips for using NVivo
 * [How to Write a Statement of Purpose](https://educationment.com/guides/statement-of-purpose): What admissions committees look for in an SOP, a paragraph by paragraph structure, ideal length and the mistakes that make statements forgettable
 * [ATS Friendly Resume](https://educationment.com/guides/ats-friendly-resume): How applicant tracking systems read your resume, the formatting rules that keep it readable, how to use keywords from the job description, and the difference between a CV and a resume
 * [Interview Preparation](https://educationment.com/guides/interview-preparation): How to research the role, answer common interview questions with the STAR method, prepare for technical rounds and use mock interviews to improve fast
-* [How to Write Your First University Assignment, Step by Step](https://educationment.com/guides/first-university-assignment): How to read an assignment brief, use the marking criteria, research and reference properly, structure your answer and use feedback, written for first-year bachelor's students and anyone new to studying in the UK, Australia, Canada or the US
-* [One-Year Master's Dissertation](https://educationment.com/guides/masters-dissertation-timeline): A realistic plan for writing a Master's dissertation in a one-year course, from choosing a topic while modules are still running to submitting in late summer, for students in the UK, Australia, Canada, the UAE and elsewhere
+* [How to Write Your First University Assignment, Step by Step](https://educationment.com/guides/first-university-assignment): How to read an assignment brief, use the marking criteria, research and reference properly, structure your answer and use feedback, written for first year bachelor's students and anyone new to studying in the UK, Australia, Canada or the US
+* [One Year Master's Dissertation](https://educationment.com/guides/masters-dissertation-timeline): A realistic plan for writing a Master's dissertation in a one year course, from choosing a topic while modules are still running to submitting in late summer, for students in the UK, Australia, Canada, the UAE and elsewhere
 * [Academic Writing for International Students](https://educationment.com/guides/academic-writing-international-students): What universities in the UK, Australia, Canada, the US and the UAE expect from your writing, and how it may differ from what you learned at home: critical thinking, your own voice, referencing, plagiarism rules and AI policies
 
 ## Online tutors
@@ -68,7 +68,7 @@ Key facts:
 * [Online physics tutor](https://educationment.com/tutors/physics-tutor): Classical mechanics, Electromagnetism, Thermodynamics, Waves and optics and more
 * [Online economics tutor](https://educationment.com/tutors/economics-tutor): Microeconomics, Macroeconomics, Econometrics, Game theory and more
 * [Online academic english tutor](https://educationment.com/tutors/english-tutor): Essay structure, Building an argument, Academic vocabulary and style, Grammar and punctuation and more
-* [Online nursing tutor](https://educationment.com/tutors/nursing-tutor): Care planning, Reflective writing (Gibbs), Evidence-based practice, Pharmacology and more
+* [Online nursing tutor](https://educationment.com/tutors/nursing-tutor): Care planning, Reflective writing (Gibbs), Evidence based practice, Pharmacology and more
 * [Online law tutor](https://educationment.com/tutors/law-tutor): Contract law, Tort law, Criminal law, Constitutional and administrative law and more
 * [Online python tutor](https://educationment.com/tutors/python-tutor): Python fundamentals, Functions and OOP, Data structures and algorithms, File handling and APIs and more
 * [Online coding tutor](https://educationment.com/tutors/coding-tutor): Java and OOP, C and C++, C#, JavaScript and React and more
@@ -77,7 +77,7 @@ Key facts:
 ## Software courses
 
 * [Data Science course](https://educationment.com/courses/data-science-course): Python for data, Statistics foundations, Data cleaning, Visualisation
-* [Python course](https://educationment.com/courses/python-course): Python basics, Functions and modules, Data structures, Object-oriented programming
+* [Python course](https://educationment.com/courses/python-course): Python basics, Functions and modules, Data structures, Object oriented programming
 * [Power BI course](https://educationment.com/courses/power-bi-course): Power BI basics, Power Query, Data modelling, DAX
 * [Machine Learning course](https://educationment.com/courses/machine-learning-course): Foundations, Supervised learning, Unsupervised learning, Model evaluation
 * [SQL course](https://educationment.com/courses/sql-course): SQL basics, Joins and aggregation, Advanced queries, Database design
@@ -92,9 +92,9 @@ Key facts:
 ## Free tools, templates and topic ideas
 
 * [Free student tools](https://educationment.com/student-tools): CGPA to percentage converter, SGPA to CGPA calculator, UK degree classification calculator, WAM and GPA calculator (Australia), Harvard and APA reference generator, dissertation timeline planner, word count to pages converter
-* [Free topic finder](https://educationment.com/topic-finder): a mentor sends 3 tailored dissertation, thesis or final-year project topic ideas, free, usually within 24 hours
-* [Free PDF starter kits](https://educationment.com/free-kits): Dissertation Starter Kit, Final-Year Project Kit with 100 viva questions, Study Abroad SOP and CV Pack
-* [Free Word templates](https://educationment.com/templates): dissertation template, research proposal template, literature review matrix, ATS-friendly CV template
+* [Free topic finder](https://educationment.com/topic-finder): a mentor sends 3 tailored dissertation, thesis or final year project topic ideas, free, usually within 24 hours
+* [Free PDF starter kits](https://educationment.com/free-kits): Dissertation Starter Kit, Final Year Project Kit with 100 viva questions, Study Abroad SOP and CV Pack
+* [Free Word templates](https://educationment.com/templates): dissertation template, research proposal template, literature review matrix, ATS friendly CV template
 * [Dissertation topics and final year project ideas](https://educationment.com/topics): business, marketing, HRM, finance, nursing, psychology, education, law, computer science, and CSE, ECE, mechanical and civil engineering project ideas
 
 ## Locations

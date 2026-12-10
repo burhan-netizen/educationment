@@ -586,3 +586,17 @@ if (window.gsap && !reduced) {
   endIntro();
   $$('.steps .rail i').forEach(i=>i.style.transform='scaleX(1)');
 }
+
+/* footer lists open on tap on phones */
+(()=>{const mq=matchMedia('(max-width:640px)');
+document.querySelectorAll('.f-grid.f6>div:not(:first-child):not(.f-contact)').forEach(col=>{const h=col.querySelector('h4');if(!h)return;
+  h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-expanded','false');
+  const t=()=>{if(!mq.matches)return;const o=col.classList.toggle('open');h.setAttribute('aria-expanded',o)};
+  h.addEventListener('click',t);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});});})();
+
+/* reading progress bar + stacking order for homepage service cards */
+(()=>{const bar=document.createElement('div');bar.className='read-progress';bar.setAttribute('aria-hidden','true');bar.innerHTML='<i></i>';document.body.appendChild(bar);
+const fill=bar.firstChild;let ticking=false;
+const upd=()=>{const d=document.documentElement,max=d.scrollHeight-innerHeight;fill.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';ticking=false};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();
+document.querySelectorAll('#services .svc-grid>.svc').forEach((c,i)=>c.style.setProperty('--i',i));})();

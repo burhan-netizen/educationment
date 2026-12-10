@@ -1092,3 +1092,73 @@ p .more-link{display:flex;width:max-content;max-width:100%;margin:14px 0 0}
 .partner-card li{align-items:center;gap:11px;padding:12px 14px;border-radius:14px;background:#f7f6f2;box-shadow:inset 0 0 0 1px rgba(11,22,48,.06);font-size:14px;line-height:1.35;transition:background .3s,box-shadow .3s}
 .partner-card li svg{box-sizing:content-box;width:12px;height:12px;margin:0;padding:5px;border-radius:50%;background:var(--orange);color:#fff}
 .partner-card:hover li{background:#fff7ef;box-shadow:inset 0 0 0 1px rgba(245,124,31,.18)}
+
+/* ================= mobile polish (phones) ================= */
+.toast{visibility:hidden;opacity:0;transition:transform .6s var(--ease),opacity .3s,visibility 0s .6s}
+.toast.show{visibility:visible;opacity:1;transition:transform .6s var(--ease),opacity .3s}
+@media (max-width:640px){
+  /* calmer rhythm between sections */
+  .sec{padding-top:64px;padding-bottom:64px}
+  .sec-head{margin-bottom:28px}
+  /* floating hero cards overlap the form on small screens */
+  .float-card{display:none}
+  /* card rows become swipeable carousels with a peek of the next card */
+  .svc-grid,.svc-grid.three,.incl-grid{display:flex;align-items:stretch;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-18px;margin-right:-18px;padding:4px 18px 16px;scroll-padding-left:18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .svc-grid::-webkit-scrollbar,.incl-grid::-webkit-scrollbar{display:none}
+  .svc-grid>*,.incl-grid>*{flex:0 0 84%;scroll-snap-align:start;min-height:0}
+  .svc{padding:24px 22px 20px}
+  .svc .ic{width:48px;height:48px;margin-bottom:18px}
+  .svc .more{margin-top:16px;padding-top:14px}
+  .svc.feature{padding:24px 22px}
+  .svc.feature .chapters{display:none}
+  .incl{padding:24px 22px}
+  /* why us: tighter tiles */
+  .why-list{gap:10px}
+  .why-item{padding:20px 20px}
+  .compare{font-size:13px}
+  .compare th{font-size:10px;letter-spacing:.06em}
+  .compare td{padding:10px 6px 10px 0}
+  /* footer: tap to open each list */
+  .f-grid.f6{grid-template-columns:1fr;gap:0}
+  .f-grid.f6>div:first-child{margin-bottom:18px}
+  .f-grid.f6>div:not(:first-child):not(.f-contact){border-top:1px solid var(--line-d)}
+  .f-grid.f6>div:not(:first-child):not(.f-contact) h4{display:flex;justify-content:space-between;align-items:center;margin:0;padding:16px 0;cursor:pointer}
+  .f-grid.f6>div:not(:first-child):not(.f-contact) h4::after{content:"+";font-size:22px;font-weight:400;color:var(--orange-2);transition:transform .3s}
+  .f-grid.f6>div.open h4::after{transform:rotate(45deg)}
+  .f-grid.f6>div:not(:first-child):not(.f-contact) ul{display:none;padding-bottom:14px}
+  .f-grid.f6>div.open ul{display:block}
+  .f-grid.f6 li a{display:inline-block;padding:7px 0}
+  .f-grid.f6>.f-contact{border-top:1px solid var(--line-d);padding-top:20px}
+  .f-legal a{padding:6px 0}
+}
+
+/* ================= reading progress bar ================= */
+.read-progress{position:fixed;left:0;top:0;right:0;height:3px;z-index:120;pointer-events:none;background:transparent}
+.read-progress i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--orange),var(--orange-2));box-shadow:0 0 8px rgba(255,122,26,.45)}
+
+@media (max-width:640px){
+  /* homepage services: cards stack on top of each other while scrolling */
+  #services .svc-grid{display:block;overflow:visible;margin:0;padding:0}
+  #services .svc-grid>.svc{position:sticky;top:calc(96px + var(--i,0) * 10px);margin-bottom:16px;min-height:0;box-shadow:0 0 0 1px var(--line),0 -10px 30px -12px rgba(11,22,48,.18);transform-origin:50% 0}
+  #services .svc-grid>.svc:last-child{margin-bottom:0}
+  #services .svc p{flex:none}
+
+  /* compare table becomes simple rows */
+  .compare thead{display:none}
+  .compare,.compare tbody{display:block}
+  .compare tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 0;border-bottom:1px solid var(--line-d)}
+  .compare tr:last-child{border-bottom:0}
+  .compare td{border:0;padding:0}
+  .compare td:first-child{grid-column:1/-1;font-weight:700;color:#fff;font-size:14.5px}
+  .compare td:nth-child(2),.compare td:nth-child(3){border-radius:12px;padding:9px 12px;font-size:13.5px;line-height:1.3}
+  .compare td:nth-child(2){background:rgba(52,211,153,.12);color:#4ade80;font-weight:700}
+  .compare td:nth-child(3){background:rgba(255,255,255,.05);color:rgba(255,255,255,.6)}
+  .compare td:nth-child(2)::before,.compare td:nth-child(3)::before{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:3px;opacity:.75}
+  .compare td:nth-child(2)::before{content:"EducationMent"}
+  .compare td:nth-child(3)::before{content:"Typical sites"}
+
+  /* footer locations: heading on its own line, tidy grid of chips */
+  .f-areas{border-top:0!important;margin-top:8px!important;padding-top:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important;align-items:stretch}
+  .f-areas b{grid-column:1/-1;margin:0 0 4px!important;display:block}
+  .f-areas a{display:flex!important;align-items:center;justify-content:center;gap:6px;margin:0!important;padding:10px 6px!important;border-radius:12px!important;text-align:center;white-space:nowrap;font-size:13px}
+}

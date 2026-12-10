@@ -55,7 +55,7 @@ module.exports = { UPDATED, PAGES: [
       ]],
       ['13. Ending our service', [
         'You can stop using our services at any time; refunds for unused sessions are set out in our <a href="refund-policy.html">Refund and Cancellation Policy</a>.',
-        'We may suspend or end our services if you break these terms, in particular by asking for work to submit as your own, by abusive behaviour, or by non-payment. If we end the service because of a breach, refunds are limited as described in that policy.',
+        'We may suspend or end our services if you break these terms, in particular by asking for work to submit as your own, by abusive behaviour, or by non payment. If we end the service because of a breach, refunds are limited as described in that policy.',
       ]],
       ['14. Liability', [
         'Nothing in these terms limits liability for death or personal injury caused by negligence, for fraud, or for anything else that cannot be limited by law.',
@@ -104,7 +104,7 @@ module.exports = { UPDATED, PAGES: [
       ['5. Who we share it with', [
         'We share personal information only where needed:',
         ['<b>Your mentor</b>, who sees only the information and files needed to support you and is bound to keep them confidential.',
-          '<b>Service providers</b> who help us run EducationMent: Vercel (website hosting), Web3Forms (delivering website form submissions to our inbox), Google (email, and Google Sheets and Apps Script, where we keep a record of free-resource requests and send the emails you ask for), WhatsApp / Meta (messaging), our video calling tool and our payment provider. They process data on our behalf or under their own privacy terms.',
+          '<b>Service providers</b> who help us run EducationMent: Vercel (website hosting), Web3Forms (delivering website form submissions to our inbox), Google (email, and Google Sheets and Apps Script, where we keep a record of free resource requests and send the emails you ask for), WhatsApp / Meta (messaging), our video calling tool and our payment provider. They process data on our behalf or under their own privacy terms.',
           '<b>Authorities or advisers</b> where the law requires it, or to protect our rights.'],
         'We never share your information with your university unless you ask us to, or the law requires it.',
       ]],
@@ -115,7 +115,7 @@ module.exports = { UPDATED, PAGES: [
         ['Enquiries that do not lead to a booking: up to 12 months.', 'Files you share for feedback: deleted within 90 days after your sessions end, or sooner if you ask.', 'Student records and messages: up to 3 years after your last session, so we can support you again and deal with any questions.', 'Payment and invoice records: as long as tax and accounting laws require, usually up to 8 years.', 'Mentor applications: up to 12 months if unsuccessful.', 'Template download requests: up to 24 months, or until you ask us to delete them or opt out of study tips.'],
       ]],
       ['8. Keeping it safe', [
-        'We limit access to people who need it, use secure, password-protected accounts with reputable providers, and ask mentors to delete your files once they no longer need them. No online service is completely secure, so please tell us at once if you think your information has been put at risk.',
+        'We limit access to people who need it, use secure, password protected accounts with reputable providers, and ask mentors to delete your files once they no longer need them. No online service is completely secure, so please tell us at once if you think your information has been put at risk.',
       ]],
       ['9. Your rights', [
         'Depending on where you live, you may have the right to:',
@@ -145,7 +145,7 @@ module.exports = { UPDATED, PAGES: [
         ['Explain your assignment brief, marking criteria and the concepts behind them', 'Teach methods, theories, statistics, software and programming step by step', 'Help you plan and structure your own ideas', 'Read drafts you have written and give feedback as comments and questions', 'Show how referencing works and point out where citations are missing', 'Walk you through example problems that are different from your assessed tasks', 'Help you prepare for presentations, vivas and interviews through practice'],
       ]],
       ['What our mentors will not do', [
-        ['Write, rewrite or paraphrase any part of an assignment, essay, dissertation, thesis or paper for you to submit', 'Write or complete code, analyses or calculations that will be submitted for assessment', 'Take exams, quizzes, online tests or assessments for anyone', 'Log in to your university accounts or learning platforms', 'Produce AI-generated work for you to submit', 'Help you get around similarity checkers or AI detectors'],
+        ['Write, rewrite or paraphrase any part of an assignment, essay, dissertation, thesis or paper for you to submit', 'Write or complete code, analyses or calculations that will be submitted for assessment', 'Take exams, quizzes, online tests or assessments for anyone', 'Log in to your university accounts or learning platforms', 'Produce AI generated work for you to submit', 'Help you get around similarity checkers or AI detectors'],
         'We will politely decline any request of this kind, and repeated requests may lead us to end our service.',
       ]],
       ['How we give feedback', [
@@ -155,7 +155,7 @@ module.exports = { UPDATED, PAGES: [
         'Universities have different rules on tools such as ChatGPT. Our mentors can explain how your institution\'s rules apply and how to use AI responsibly where it is allowed, for example for brainstorming or checking understanding. We never use AI to produce work for you to submit, and we encourage you to acknowledge any AI use your course requires.',
       ]],
       ['Your responsibility', [
-        'You are responsible for following your institution\'s academic integrity rules. If your course restricts outside help, such as for a take-home exam or an individual project, tell your mentor so they can keep within those limits. If you are unsure, ask your module leader.',
+        'You are responsible for following your institution\'s academic integrity rules. If your course restricts outside help, such as for a take home exam or an individual project, tell your mentor so they can keep within those limits. If you are unsure, ask your module leader.',
       ]],
       ['Transparency with your university', [
         'There is nothing secret about our support. You are free to tell your university that you receive tutoring or mentoring from EducationMent. With your written permission, we can confirm the type of support we provided.',
@@ -176,7 +176,7 @@ module.exports = { UPDATED, PAGES: [
         ['Reschedule free of charge with at least 24 hours\' notice.', 'Sessions cancelled with less than 24 hours\' notice, or missed without notice, count as used.', 'If your mentor cancels or misses a session, we rebook it at no cost or refund it, whichever you prefer.'],
       ]],
       ['Cancelling a booking', [
-        ['<b>Before your first paid session:</b> a full refund.', '<b>After sessions have started:</b> a refund for unused sessions in your package, at the per-session price in your quote.', '<b>Feedback on drafts:</b> a full refund if we have not started reviewing your work; no refund once the feedback has been delivered.', '<b>Software courses:</b> a refund for modules not yet started.'],
+        ['<b>Before your first paid session:</b> a full refund.', '<b>After sessions have started:</b> a refund for unused sessions in your package, at the per session price in your quote.', '<b>Feedback on drafts:</b> a full refund if we have not started reviewing your work; no refund once the feedback has been delivered.', '<b>Software courses:</b> a refund for modules not yet started.'],
         'Unused sessions are valid for 6 months from the date of purchase unless your quote says otherwise.',
       ]],
       ['If you are not happy', [

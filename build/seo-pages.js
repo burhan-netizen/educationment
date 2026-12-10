@@ -102,7 +102,7 @@ ${cta(R, 'Stuck even with the guide? <span class="serif">Talk to a mentor.</span
   }
 
   /* ---------------- subject tutors ---------------- */
-  const HOW = [['video', 'Live 1:1 sessions', 'Screen-shared video sessions with the same specialist, at times that suit you.'], ['doc', 'Built on your course', 'Bring your module outline, lecture slides and problem sheets; sessions follow them.'], ['edit', 'Practice and feedback', 'Work through examples together, then get feedback on your own attempts.'], ['clock', 'Flexible booking', 'One revision session before an exam, or a regular weekly slot all term.']];
+  const HOW = [['video', 'Live 1:1 sessions', 'Screen shared video sessions with the same specialist, at times that suit you.'], ['doc', 'Built on your course', 'Bring your module outline, lecture slides and problem sheets; sessions follow them.'], ['edit', 'Practice and feedback', 'Work through examples together, then get feedback on your own attempts.'], ['clock', 'Flexible booking', 'One revision session before an exam, or a regular weekly slot all term.']];
   TUTORS.forEach(t => {
     const R = '../', p = `/tutors/${t.slug}`, subj = t.subj && SUBJECTS.find(s => s.slug === t.subj);
     const others = TUTORS.filter(o => o !== t);
@@ -199,13 +199,13 @@ ${STATS}
     <div>
       <span class="eyebrow">Who it's for</span>
       <h2 class="split" style="margin-top:18px">Made for <span class="serif">students</span> and switchers.</h2>
-      <p class="lead reveal">No fixed batches and no pre-recorded videos. You learn at your pace, on the problems that matter to you.</p>
+      <p class="lead reveal">No fixed batches and no prerecorded videos. You learn at your pace, on the problems that matter to you.</p>
       <div class="chips reveal-group">${c.who.map(l => `<span><i class="dot"></i>${esc(l)}</span>`).join('')}</div>
       <p class="lead reveal" style="margin:30px 0 0;font-size:15px">Part of our <a href="${R}services/${svc.slug}.html" class="text-link">${esc(svc.name)}</a>. See every tool we teach on the <a href="${R}tools.html" class="text-link">tools page</a>.</p>
     </div>
     <div class="recv reveal">
       <h3>How the course works</h3>
-      <ul><li><i></i>A trainer who uses ${esc(c.name)} in real work</li><li><i></i>Live 1:1 sessions, scheduled around you</li><li><i></i>Hands-on practice on your own computer</li><li><i></i>Notes and practice tasks after each session</li><li><i></i>A project you can show employers or examiners</li></ul>
+      <ul><li><i></i>A trainer who uses ${esc(c.name)} in real work</li><li><i></i>Live 1:1 sessions, scheduled around you</li><li><i></i>Hands on practice on your own computer</li><li><i></i>Notes and practice tasks after each session</li><li><i></i>A project you can show employers or examiners</li></ul>
       <a href="#quote" class="btn btn-primary magnetic">Book a free consultation <span class="arr">${ARR}</span></a>
     </div>
   </div>
@@ -236,7 +236,7 @@ ${STATS}
   </div>
 </section>
 ${PROCESS}
-${faq([['Are the courses live or recorded?', 'Every course is live and one to one. There are no pre-recorded videos or fixed batches.'], ['Can I start from zero?', 'Yes. Many students start with no experience at all.'], ['Can I combine a course with my coursework or project?', 'Yes. Most students learn on their own data, code or models.'], ...GENERAL_FAQ.slice(2, 4)])}
+${faq([['Are the courses live or recorded?', 'Every course is live and one to one. There are no prerecorded videos or fixed batches.'], ['Can I start from zero?', 'Yes. Many students start with no experience at all.'], ['Can I combine a course with my coursework or project?', 'Yes. Most students learn on their own data, code or models.'], ...GENERAL_FAQ.slice(2, 4)])}
 ${cta(R)}`;
     page('courses.html', R, 'Online Software Courses: Data Science, Python, Power BI, AutoCAD and More | EducationMent', 'Live one to one courses in data science, Python, Power BI, machine learning, SQL, Tableau, AutoCAD, SolidWorks, MATLAB, ANSYS, cybersecurity and web development.', { path: '/courses', og: 'courses', priority: 0.9,
       ld: [crumbLD([['Home', '/'], ['Courses', '/courses']])] }, 'tools', '#quote', body);
@@ -250,7 +250,7 @@ ${cta(R)}`;
 ${STATS}
 <section class="sec" style="padding-top:40px">
   <div class="wrap">
-    ${secHead('Local know-how', `Mentors who know <span class="serif">your system.</span>`, 'Your mentor works to your university\'s handbook, marking criteria and referencing style, not a generic template.')}
+    ${secHead('Local know how', `Mentors who know <span class="serif">your system.</span>`, 'Your mentor works to your university\'s handbook, marking criteria and referencing style, not a generic template.')}
     <div class="incl-grid reveal-group">
       ${k.facts.map(([h, d], i) => `<div class="incl tilt"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="ic">${ic(['quote', 'award', 'cap', 'clock'][i])}</span><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('\n      ')}
     </div>
@@ -316,7 +316,7 @@ ${cta(R)}`;
     const svcs = [...new Set([...k.popular, 'live-sessions', 'research-proposal-guidance', 'presentation-viva-coaching', 'career-readiness'])].slice(0, 6).map(s => SVC[s]);
     const lead = `Live, one to one ${what} for students at universities in ${city}. Every session is online with a specialist in your subject, scheduled in ${tz}.`;
     const cFaq = [
-      [`Do you offer in-person tutoring in ${city}?`, `No. All sessions are live and online, which lets us match you with a specialist in your exact subject rather than whoever is nearby. Sessions are scheduled in ${tz}, including evenings and weekends.`],
+      [`Do you offer in person tutoring in ${city}?`, `No. All sessions are live and online, which lets us match you with a specialist in your exact subject rather than whoever is nearby. Sessions are scheduled in ${tz}, including evenings and weekends.`],
       [`Can you help students at ${unis[0]} and other universities in ${city}?`, `Yes. Your mentor works to your own module handbook, marking criteria and referencing style. EducationMent is an independent service and is not affiliated with any university.`],
       k.faqs[1] || k.faqs[0],
       ...GENERAL_FAQ.slice(0, 1),
@@ -343,7 +343,7 @@ ${cta(R)}`;
 </section>
 <section class="sec">
   <div class="wrap">
-    ${secHead('Local know-how', `Built around how ${({ usa: 'US', australia: 'Australian', canada: 'Canadian', india: 'Indian' })[k.slug] || esc(k.short)} <span class="serif">universities work.</span>`)}
+    ${secHead('Local know how', `Built around how ${({ usa: 'US', australia: 'Australian', canada: 'Canadian', india: 'Indian' })[k.slug] || esc(k.short)} <span class="serif">universities work.</span>`)}
     <div class="incl-grid reveal-group">
       ${facts.map(([icon, h, d], i) => `<div class="incl tilt"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="ic">${ic(icon)}</span><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('\n      ')}
     </div>
@@ -383,15 +383,15 @@ ${cta(R)}`;
       ld: [crumbLD([['Home', '/'], ['Locations', '/locations']])] }, '', 'contact.html#quote', body);
   }
   /* ---------------- universities and colleges ---------------- */
-  const UK_UG = ["Bachelor's students", "BA and BSc degrees, foundation years and top-up degrees: essays, reports, presentations, exams and a final-year dissertation or project, usually around 8,000 to 12,000 words."];
-  const UK_PG = ["Master's students", "One-year MSc, MA, MBA and LLM courses: module essays, reports and case studies, then a 12,000 to 20,000 word dissertation, usually written over the summer."];
+  const UK_UG = ["Bachelor's students", "BA and BSc degrees, foundation years and top up degrees: essays, reports, presentations, exams and a final year dissertation or project, usually around 8,000 to 12,000 words."];
+  const UK_PG = ["Master's students", "One year MSc, MA, MBA and LLM courses: module essays, reports and case studies, then a 12,000 to 20,000 word dissertation, usually written over the summer."];
   const LEVELS = {
     uk: () => [UK_UG, UK_PG],
     canada: t => t === 'college'
-      ? [["Diploma and bachelor's students", "Diplomas, advanced diplomas and applied bachelor's degrees: assignments, lab reports, group projects, presentations and exams."], ['Graduate certificate students', "One or two-year postgraduate certificates for graduates: applied courses with case studies, business reports and a capstone project, often studied alongside part-time work."]]
-      : [["Bachelor's students", "Four-year bachelor's degrees: papers, lab reports, problem sets, exams and, in honours programmes, a thesis."], ["Master's and MBA students", "Course-based and thesis-based master's degrees and MBAs: case studies, research papers, a major research project or a thesis."]],
-    australia: () => [["Bachelor's students", "Three-year bachelor's degrees: essays, reports, reflective writing, case studies, group assignments and exams, graded from Fail to High Distinction."], ["Master's students", "Coursework master's degrees, usually 1.5 to 2 years: case studies, business reports, research projects and capstone units."]],
-    usa: () => [['Undergraduate students', "Four-year bachelor's degrees: problem sets, lab reports, papers, coding assignments and exams, with a GPA on a 4.0 scale."], ['Graduate students', "Master's degrees, often in STEM: programming and data projects, research papers, capstone projects and an optional thesis."]],
+      ? [["Diploma and bachelor's students", "Diplomas, advanced diplomas and applied bachelor's degrees: assignments, lab reports, group projects, presentations and exams."], ['Graduate certificate students', "One or two year postgraduate certificates for graduates: applied courses with case studies, business reports and a capstone project, often studied alongside part time work."]]
+      : [["Bachelor's students", "Four year bachelor's degrees: papers, lab reports, problem sets, exams and, in honours programmes, a thesis."], ["Master's and MBA students", "Course based and thesis based master's degrees and MBAs: case studies, research papers, a major research project or a thesis."]],
+    australia: () => [["Bachelor's students", "Three year bachelor's degrees: essays, reports, reflective writing, case studies, group assignments and exams, graded from Fail to High Distinction."], ["Master's students", "Coursework master's degrees, usually 1.5 to 2 years: case studies, business reports, research projects and capstone units."]],
+    usa: () => [['Undergraduate students', "Four year bachelor's degrees: problem sets, lab reports, papers, coding assignments and exams, with a GPA on a 4.0 scale."], ['Graduate students', "Master's degrees, often in STEM: programming and data projects, research papers, capstone projects and an optional thesis."]],
     uae: () => [["Bachelor's students", "Bachelor's degrees taught to your parent university's system: essays, reports, projects and exams, with grading and referencing set by that institution."], ["Master's and MBA students", "Master's and MBA programmes, many studied part time alongside work: case studies, business reports and a dissertation or capstone."]],
     'new-zealand': () => [["Bachelor's and diploma students", "Bachelor's degrees and diplomas: essays, reports, lab work, practical projects and exams, graded from A+ to E."], ['Postgraduate students', "Graduate diplomas, postgraduate diplomas and master's degrees: applied projects, reports, research essays and theses."]],
   };
@@ -418,7 +418,7 @@ ${cta(R)}`;
       [`Do you offer assignment help for ${name} students?`, `Yes, through coaching. Your mentor explains the brief and marking criteria, teaches the concepts and gives feedback on your own draft, so you submit work that is genuinely yours. We do not write assignments for submission.`],
       [`Is EducationMent part of ${short}?`, `No. EducationMent is an independent mentoring and tutoring service and is not affiliated with, endorsed by or connected to ${name}. Use your university's own support services too; they are free.`],
       [`Can you help with a ${short} dissertation or final project?`, `Yes. A mentor in your subject coaches you through the question, methodology, analysis and writing, and gives feedback on the chapters you write, working to your module handbook.`],
-      [`Do you help both bachelor's and master's students at ${short}?`, `Yes. We support first-year undergraduates adjusting to university study through to master's students writing their dissertation, and ${k.slug === 'canada' ? 'diploma and graduate certificate students as well' : 'postgraduate students on taught and research programmes'}.`],
+      [`Do you help both bachelor's and master's students at ${short}?`, `Yes. We support first year undergraduates adjusting to university study through to master's students writing their dissertation, and ${k.slug === 'canada' ? 'diploma and graduate certificate students as well' : 'postgraduate students on taught and research programmes'}.`],
       [`Which referencing style does ${short} use?`, `Most courses use ${REF[k.slug].replace(/\.$/, '')}, but always check your module handbook. Your mentor works to whatever your course requires.`],
     ];
     const facts = [['cap', ...levels[0]], ['award', ...levels[1]], ['quote', 'Referencing', REF[k.slug]], ['clock', 'Session times', 'Live online sessions scheduled in your time zone, including evenings and weekends, so they fit around classes and work.']];
@@ -504,7 +504,7 @@ ${cta(R)}`;
       ['What happens after I apply?', 'If your profile matches what students are asking for, we invite you to a short call and a demo session. Successful mentors complete a brief onboarding on our teaching and integrity guidelines before taking students.'],
     ];
     const step = (n, icon, h, p, tag) => `<div class="step"><div class="node">${n}</div><div class="card"><span class="big" aria-hidden="true">${n}</span><span class="sic">${ic(icon)}</span><h3>${h}</h3><p>${p}</p><span class="tag">${ic('check', 3)}${tag}</span></div></div>`;
-    const side = `<div class="ph-card"><h3>Who we're looking for</h3><ul class="mentor-req">${['A degree in the subject you teach', 'Master\'s or PhD for research mentoring', 'Hands-on skill in the software you train', 'Clear spoken and written English', 'A stable internet connection and a quiet space', 'A commitment to academic integrity'].map(x => `<li>${ic('check', 3)}${x}</li>`).join('')}</ul><a href="#apply" class="btn btn-primary" style="margin-top:20px;width:100%;justify-content:center">Apply to become a mentor <span class="arr">${ARR}</span></a></div>`;
+    const side = `<div class="ph-card"><h3>Who we're looking for</h3><ul class="mentor-req">${['A degree in the subject you teach', 'Master\'s or PhD for research mentoring', 'Hands on skill in the software you train', 'Clear spoken and written English', 'A stable internet connection and a quiet space', 'A commitment to academic integrity'].map(x => `<li>${ic('check', 3)}${x}</li>`).join('')}</ul><a href="#apply" class="btn btn-primary" style="margin-top:20px;width:100%;justify-content:center">Apply to become a mentor <span class="arr">${ARR}</span></a></div>`;
     const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Become a mentor']], eyebrow: 'Online tutoring jobs', h1: 'Teach what you know. <span class="serif">Mentor online.</span>', lead: 'We are looking for subject experts, researchers and software trainers to tutor and mentor university students online, one to one, from anywhere. Part time, flexible and built on real teaching, never on doing students\' work for them.', side, ctas: false })}
 <section class="sec" style="padding-top:70px">
   <div class="wrap">
