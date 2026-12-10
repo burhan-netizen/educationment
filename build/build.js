@@ -468,6 +468,7 @@ function header(R, active, quoteHref) {
       <li class="has-mega mega-sub"><a href="${R}subjects.html"${on('subjects')}>Subjects${CARET}</a>
         <div class="mega"><div class="mega-in"><div class="mega-grid">${megaSub}</div>
           <div class="mega-foot"><span>We cover far more than these ten.</span><div><a href="${R}contact.html#quote">Check your subject ${ARR}</a><a href="${R}subjects.html">All subjects ${ARR}</a></div></div></div></div></li>
+      <li><a href="${R}partners.html"${on('partners')}>Partners</a></li>
       <li><a href="${R}about.html"${on('about')}>About</a></li>
       <li><a href="${R}contact.html"${on('contact')}>Contact</a></li>
     </ul></nav>
@@ -478,7 +479,7 @@ function header(R, active, quoteHref) {
   </div>
 </header>
 <div class="mobile-menu" aria-hidden="true">
-  <a href="${R}services.html">Services</a><a href="${R}services.html#india">India programmes</a><a href="${R}tools.html">Tools</a><a href="${R}subjects.html">Subjects</a><a href="${R}about.html">About</a><a href="${R}contact.html">Contact</a>
+  <a href="${R}services.html">Services</a><a href="${R}services.html#india">India programmes</a><a href="${R}tools.html">Tools</a><a href="${R}subjects.html">Subjects</a><a href="${R}partners.html">Partners</a><a href="${R}about.html">About</a><a href="${R}contact.html">Contact</a>
   <a href="${quoteHref}" class="btn btn-primary">Book a free consultation</a>
 </div>
 <!--/HEADER-->`;
@@ -495,7 +496,7 @@ function footer(R) {
       </div>
       <div><h4>Services</h4><ul>${SERVICES.map(s => `<li><a href="${R}services/${s.slug}.html">${esc(s.menu)}</a></li>`).join('')}</ul></div>
       <div><h4>Subjects</h4><ul>${SUBJECTS.map(s => `<li><a href="${R}subjects/${s.slug}.html">${esc(s.name === 'International Business Management' ? 'International Business' : s.name)}</a></li>`).join('')}</ul></div>
-      <div><h4>Company</h4><ul><li><a href="${R}about.html">About us</a></li><li><a href="${R}tools.html">Tools we teach</a></li><li><a href="${R}index.html#process">How it works</a></li><li><a href="${R}index.html#why">Why us</a></li><li><a href="${R}contact.html">Contact</a></li><li><a href="${R}privacy.html">Privacy policy</a></li><li><a href="${R}terms.html">Terms of service</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="${R}about.html">About us</a></li><li><a href="${R}tools.html">Tools we teach</a></li><li><a href="${R}partners.html">Partner with us</a></li><li><a href="${R}index.html#process">How it works</a></li><li><a href="${R}index.html#why">Why us</a></li><li><a href="${R}contact.html">Contact</a></li><li><a href="${R}privacy.html">Privacy policy</a></li><li><a href="${R}terms.html">Terms of service</a></li></ul></div>
       <div class="f-contact"><h4>Talk to us</h4>
         <a href="#">${WA}WhatsApp: add number</a>
         <a href="#">${ic('mail', 2)}Email: add address</a>
@@ -837,6 +838,120 @@ ${PROCESS}
 ${faq([['Do I need to install anything first?', 'Your trainer will help you install the right version before your first session, including free student editions where they exist.'], ['Can I learn a tool from scratch?', 'Yes. Many students start with no experience at all. Sessions start from where you are.'], ['Can you help me with the tool on my own project?', 'Yes. Training on your own dataset, code or model is the fastest way to learn, and it is how most of our sessions work.'], ...GENERAL_FAQ.slice(2, 4)])}
 ${cta(R)}`;
   pages.push(['tools.html', head(R, 'Software & Tools Training | EducationMent', `Live training in ${ALL_TOOLS.length}+ tools: SPSS, R, Python, Power BI, Tableau, Excel, Java, React, Node.js, MySQL, MongoDB, Cisco, Kali Linux, SolidWorks, CATIA, AutoCAD, ANSYS, MATLAB and more.`, { path: '/tools', priority: 0.9, ld: [crumbLD([['Home', '/'], ['Tools', '/tools']])] }) + header(R, 'tools', '#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
+}
+
+// partners page
+{
+  const R = '';
+  const PARTNER_TYPES = [
+    ['users', 'Education consultants & agents', 'Referral partner', 'Give the students you place abroad a trusted support resource from arrival through graduation, with a clear referral arrangement and progress updates you can share with families.', ['Dedicated partner coordinator', 'Referral tracking and reporting', 'Co-branded welcome material', 'Priority matching for your students']],
+    ['globe', 'International student offices', 'Institutional partner', 'A vetted, integrity-first resource to recommend when students are struggling to adjust to new academic expectations, software and assessment styles.', ['Pilot cohort to start', 'Group workshops and 1:1 sessions', 'Termly impact summaries', 'Aligned with your honour code']],
+    ['cap', 'Career & academic support centres', 'Capacity partner', 'Supplemental tutoring capacity when demand peaks, especially for technical software skills your own team cannot always cover.', ['Software training in ' + ALL_TOOLS.length + '+ tools', 'Flexible block bookings', 'Evening and weekend cover', 'Workshops on request']],
+    ['layers', 'Colleges & universities in India', 'Campus partner', 'Structured final-year project mentoring, software workshops and research methodology training for whole batches, built around your university\'s review and viva calendar.', ['Batch-wise project mentoring', 'Hands-on tool workshops', 'Faculty-friendly reporting', 'Research methods for PhD scholars']],
+  ];
+  const pcard = ([icon, h, tag, p, pts]) => '<div class="partner-card tilt"><div class="pc-top"><span class="ic">' + ic(icon) + '</span><span class="pc-tag">' + tag + '</span></div><h3>' + esc(h) + '</h3><p>' + esc(p) + '</p><ul>' + pts.map(x => '<li>' + ic('check', 3) + esc(x) + '</li>').join('') + '</ul></div>';
+  const side = '<div class="ph-card"><h3>Why partners choose us</h3><div class="ph-stats"><div><b>5k<em>+</em></b><span>Students mentored</span></div><div><b>' + ALL_TOOLS.length + '<em>+</em></b><span>Tools we teach</span></div><div><b>8</b><span>Regions served</span></div><div><b>0</b><span>Ghostwriting, ever</span></div></div></div>';
+  const STEPP = (n, icon, h, p, tag) => '<div class="step"><div class="node">' + n + '</div><div class="card"><span class="big" aria-hidden="true">' + n + '</span><span class="sic">' + ic(icon) + '</span><h3>' + h + '</h3><p>' + p + '</p><span class="tag">' + ic('check', 3) + tag + '</span></div></div>';
+  const PFAQ = [
+    ['What does a pilot cohort look like?', 'Typically 15 to 40 students over one term or semester. We agree goals with you up front, run workshops and 1:1 sessions, and share a short impact summary at the end so you can decide whether to continue.'],
+    ['How do you protect academic integrity?', 'We never write papers, theses, code or assignments for submission. Tutors teach the method, explain gaps and mark up students\' own drafts. We are happy to align our session guidelines with your institution\'s honour code.'],
+    ['How do referral arrangements work for agents?', 'We agree a simple referral arrangement with each partner, track every student you introduce and keep you updated on their progress, with the student\'s consent.'],
+    ['Can you run workshops on campus or online?', 'Online workshops are available in every region we serve. On-campus sessions can be arranged in India and selected cities; tell us your location and we will confirm.'],
+    ['Is student information kept confidential?', 'Yes. We share progress information with partners only with the student\'s consent, and never share files or conversations.'],
+  ];
+  const body = pageHero({ R, crumbs: [['Home', 'index.html'], ['Partners']], eyebrow: 'Partner with EducationMent', h1: 'Let\'s help your students <span class="serif">succeed, together.</span>', lead: 'We partner with education consultants, international student offices, support centres and colleges to give students integrity-first tutoring, mentoring and software training, from arrival through graduation.', side, ctas: false }) + `
+<section class="sec" style="padding-top:60px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">The challenge</span><h2 class="split">International students face a <span class="serif">steep</span> academic climb.</h2></div>
+      <p class="lead reveal">Talented students often struggle for reasons that have nothing to do with ability. The right support at the right moment changes everything.</p>
+    </div>
+    <div class="incl-grid reveal-group">
+      <div class="incl tilt"><span class="n">01</span><span class="ic">${ic('pen')}</span><h3>Language & writing gaps</h3><p>Academic English, citation norms and formal research structure are rarely taught before students arrive.</p></div>
+      <div class="incl tilt"><span class="n">02</span><span class="ic">${ic('monitor')}</span><h3>Unfamiliar systems</h3><p>Grading expectations, research methodology and required software differ sharply from what students knew at home.</p></div>
+      <div class="incl tilt"><span class="n">03</span><span class="ic">${ic('shield')}</span><h3>No safety net</h3><p>Far from family and unaware of campus resources, a few bad grades can threaten funding or visa status.</p></div>
+    </div>
+  </div>
+</section>
+<section class="sec partners-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Ways to partner</span><h2 class="split">A partnership model for <span class="serif">every</span> organisation.</h2></div>
+      <p class="lead reveal">Whether you send students abroad, support them on campus or teach them in India, there is a simple way to work together.</p>
+    </div>
+    <div class="partner-grid reveal-group">
+      ${PARTNER_TYPES.map(pcard).join('\n      ')}
+    </div>
+  </div>
+</section>
+<section class="sec" style="background:#fff">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">What your students get</span><h2 class="split">Real skills, <span class="serif">not shortcuts.</span></h2></div>
+      <p class="lead reveal">Every service your students can access through a partnership. <a href="services.html" style="color:var(--orange);font-weight:700">See all services</a></p>
+    </div>
+    <div class="svc-grid three">
+      ${[MAIN_SVC[6], MAIN_SVC[1], MAIN_SVC[3], MAIN_SVC[4], MAIN_SVC[5], MAIN_SVC[8]].map((o, i) => svcCard(R, o, i)).join('\n      ')}
+    </div>
+  </div>
+</section>
+<section class="sec commit-sec">
+  <div class="wrap commit-grid">
+    <div>
+      <span class="eyebrow">Our commitment</span>
+      <h2 class="split" style="margin-top:18px">Students always produce their own work. <span class="serif">We make sure they can do it well.</span></h2>
+    </div>
+    <ul class="commit-list reveal-group">
+      <li><span class="ic">${ic('shield')}</span><div><b>No ghostwriting, ever.</b><p>We do not write papers, theses, code or assignments for submission.</p></div></li>
+      <li><span class="ic">${ic('edit')}</span><div><b>Feedback and instruction only.</b><p>Tutors mark up drafts, explain gaps and teach the method.</p></div></li>
+      <li><span class="ic">${ic('award')}</span><div><b>Aligned with your policies.</b><p>Our guidelines follow university academic integrity and honour code policies.</p></div></li>
+    </ul>
+  </div>
+</section>
+<section class="sec process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">How it works</span><h2 class="split">Start with a <span class="serif">pilot cohort.</span></h2></div>
+      <p class="lead reveal">Low commitment, clear goals and measurable results before you decide on anything longer term.</p>
+    </div>
+    <div class="steps">
+      <div class="rail"><i></i></div>
+      ${STEPP('01', 'chat', 'Intro call', 'We learn about your students, their programmes and where they struggle most.', '30 minutes')}
+      ${STEPP('02', 'target', 'Design the pilot', 'Together we agree a cohort, the services it covers and how success will be measured.', 'Clear goals')}
+      ${STEPP('03', 'video', 'Run the cohort', 'Workshops, 1:1 tutoring and software training, with a partner coordinator on hand throughout.', 'One term')}
+      ${STEPP('04', 'chart', 'Review & scale', 'A short impact summary, then a plan to continue or expand if it worked for you.', 'Shared results')}
+    </div>
+  </div>
+</section>
+<section class="sec" id="partner-form" style="padding-top:clamp(90px,10vw,130px)">
+  <div class="wrap contact-wrap">
+    <form class="contact-form cf">
+      <h2>Become a partner</h2>
+      <p>Tell us about your organisation and the students you support. We will reply within one working day to arrange an intro call.</p>
+      <div class="cf-grid">
+        <div><label for="c-name">Your name</label><input id="c-name" type="text" placeholder="Full name"></div>
+        <div><label for="p-org">Organisation</label><input id="p-org" type="text" placeholder="Company, university or college"></div>
+        <div><label for="p-type">Partnership type</label><select id="p-type">${opts(PARTNER_TYPES.map(t => t[1]).concat('Something else'), PARTNER_TYPES[0][1])}</select></div>
+        <div><label for="p-role">Your role</label><input id="p-role" type="text" placeholder="e.g. Director, Student Success Manager"></div>
+        <div><label for="p-country">Country</label><select id="p-country">${opts(['United Kingdom', 'United States', 'Australia', 'UAE', 'New Zealand', 'Canada', 'Europe', 'India', 'Other'], 'India')}</select></div>
+        <div><label for="p-size">Students per year</label><select id="p-size">${opts(['Under 50', '50 to 200', '200 to 1,000', 'Over 1,000'], 'Under 50')}</select></div>
+        <div class="full"><label for="c-contact">Work email or WhatsApp</label><input id="c-contact" name="contact" type="text" autocomplete="email" placeholder="How should we reach you?"></div>
+        <div class="full"><label for="p-msg">What would you like to achieve?</label><textarea id="p-msg" placeholder="The students you support, the challenges they face and what a successful partnership would look like"></textarea></div>
+      </div>
+      <div class="cf-foot">
+        <small>No obligation · Reply within one working day</small>
+        <button class="btn btn-primary" type="submit">Send partner enquiry <span class="arr">${ARR}</span></button>
+      </div>
+    </form>
+    <div class="side-stack">
+      <div class="side-card dark"><h3>Prefer to talk first?</h3><p>Message our partnerships team on WhatsApp or email and we will set up a short intro call at a time that suits you.</p><div class="hours"><i></i>Typical reply within one working day</div></div>
+      <div class="side-card"><h3>Every partnership includes</h3><ul><li>A dedicated partner coordinator</li><li>Integrity-first session guidelines</li><li>Progress updates, with student consent</li><li>Flexible online or on-campus delivery</li><li>An impact summary for every cohort</li></ul></div>
+    </div>
+  </div>
+</section>
+${faq(PFAQ, 'Partnership questions, <span class="serif">answered.</span>')}
+${cta(R, 'Let\'s run a <span class="serif">pilot cohort</span> together.', '#partner-form').replace('Book a free consultation with a mentor in your subject. No obligation and no pressure, just a clear plan to help you succeed.', 'Start small, measure the results and grow from there. Tell us about your students and we will design a pilot around them.').replace('>Book a free consultation <', '>Become a partner <')}`;
+  pages.push(['partners.html', head(R, 'Partner With Us | EducationMent', 'Partner with EducationMent: integrity-first tutoring, mentoring and software training for the students you support. For education consultants, international student offices, support centres and colleges.', { path: '/partners', og: 'partners', priority: 0.8, ld: [crumbLD([['Home', '/'], ['Partners', '/partners']]), faqLD(PFAQ)] }) + header(R, 'partners', '#partner-form') + '\n<main id="top">\n' + body + '\n</main>\n' + footer(R) + scripts(R)]);
 }
 
 // services overview
@@ -1209,6 +1324,7 @@ ${SUBJECTS.map(s => `* [${s.disp || s.name}](${SITE}/subjects/${s.slug}): ${s.to
 
 * [About EducationMent](${SITE}/about): story, values and the regions served
 * [Tools we teach](${SITE}/tools): every software package and technology, grouped by field
+* [Partner with us](${SITE}/partners): partnerships for education consultants, international student offices, support centres and colleges
 * [Contact](${SITE}/contact): book a free consultation or message the team
 * [Privacy policy](${SITE}/privacy)
 * [Terms of service](${SITE}/terms)
@@ -1267,6 +1383,7 @@ if (process.argv.includes('--og')) (async () => {
   await card('about', 'About EducationMent', 'Five years of mentoring, one student at a time.', 'assets/img/about-campus.webp');
   await card('contact', 'Contact us', 'Book a free consultation with a mentor.', 'assets/img/svc-live-sessions.webp');
   for (const s of SERVICES) await card(`svc-${s.slug}`, s.name, strip(s.h1), `assets/img/${s.img}.webp`);
+  await card('partners', 'Partner with us', 'Let\'s help your students succeed, together.', 'assets/img/about-campus.webp');
   await card('tools', 'Software & tools training', `${ALL_TOOLS.length}+ tools, taught by people who use them.`, 'assets/img/subj-computer-science.webp');
   for (const s of SUBJECTS) await card(`subj-${s.slug}`, `${s.disp || s.name} experts`, `${s.disp || s.name} support from real specialists.`, `assets/img/subj-${s.slug}.webp`);
   // app icons from the navy rounded square icon

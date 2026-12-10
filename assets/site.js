@@ -146,7 +146,7 @@ function sendModal(lines, mode='choose'){
   const T={
     choose:['Almost there','How would you like to send your request?','Your details are ready. Choose WhatsApp for the fastest reply, or email if you prefer.'],
     sending:['One moment','Sending your request…','We are sending your details to our team.'],
-    sent:['Request received','Thank you, we have your details.','A coordinator will reply shortly to set up your free consultation. Want an even faster reply? Continue on WhatsApp, and share any files there.'],
+    sent:['Request received','Thank you, we have your details.','Our team will reply shortly to arrange the next step. Want an even faster reply? Continue on WhatsApp, and share any files there.'],
   }[mode];
   $('.eyebrow',m).textContent=T[0]; $('h3',m).textContent=T[1]; $('.sm-card>p',m).textContent=T[2];
   $('.sm-sum',m).textContent=lines.join('\n');
@@ -160,10 +160,11 @@ function sendModal(lines, mode='choose'){
 }
 async function emailBrief(f, lines){
   const val=re=>{ const l=lines.find(x=>re.test(x)); return l ? l.split(': ').slice(1).join(': ') : ''; };
-  const contact=val(/^(WhatsApp or email|WhatsApp \/ Email): /);
+  const contact=val(/^(WhatsApp or email|WhatsApp \/ Email|Work email or WhatsApp): /);
+  const ptype=val(/^Partnership type: /);
   const payload={
     access_key:CONTACT.web3key,
-    subject:`New consultation request: ${val(/^Service: /)||'Website enquiry'}${val(/^Subject: /)?' · '+val(/^Subject: /):''}`,
+    subject: ptype ? `New partner enquiry: ${ptype}${val(/^Organisation: /)?' · '+val(/^Organisation: /):''}` : `New consultation request: ${val(/^Service: /)||'Website enquiry'}${val(/^Subject: /)?' · '+val(/^Subject: /):''}`,
     from_name:'EducationMent website',
     name:val(/^Your name: /)||'Website visitor',
     contact, page:location.pathname,

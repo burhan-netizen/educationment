@@ -41,6 +41,7 @@ Key facts:
 
 * [About EducationMent](https://educationment.vercel.app/about): story, values and the regions served
 * [Tools we teach](https://educationment.vercel.app/tools): every software package and technology, grouped by field
+* [Partner with us](https://educationment.vercel.app/partners): partnerships for education consultants, international student offices, support centres and colleges
 * [Contact](https://educationment.vercel.app/contact): book a free consultation or message the team
 * [Privacy policy](https://educationment.vercel.app/privacy)
 * [Terms of service](https://educationment.vercel.app/terms)
