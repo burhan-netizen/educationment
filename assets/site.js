@@ -610,7 +610,7 @@ const logo=document.querySelector('header a.logo');const root=logo?logo.getAttri
 const form=document.querySelector('#quote');
 const wa=document.querySelector('a.wa');
 const bar=document.createElement('div');bar.className='m-cta';bar.setAttribute('role','region');bar.setAttribute('aria-label','Book a free consultation');
-bar.innerHTML='<a class="m-book" href="'+(form?'#quote':root+'contact.html')+'">Book a free consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+(wa?'<a class="m-wa" href="'+wa.href+'" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">'+((wa.querySelector('svg')||{}).outerHTML||'')+'</a>':'');
+const href=form?'#quote':root+'contact.html';const waSvg=wa?((wa.querySelector('svg')||{}).outerHTML||''):'';bar.innerHTML='<div class="m-txt"><small><i></i>Mentors online now</small><b>Talk to a mentor, free</b></div>'+(wa?'<a class="m-wa" href="'+wa.href+'" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">'+waSvg+'</a>':'')+'<a class="m-book" href="'+href+'">Get a plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>';
 document.body.appendChild(bar);
 if(form)bar.querySelector('.m-book').addEventListener('click',e=>{e.preventDefault();form.scrollIntoView({behavior:'smooth',block:'start'})});
 const hide=new Set();
@@ -619,4 +619,12 @@ document.querySelectorAll('#quote, .quote, .cta-sec, footer').forEach(el=>io.obs
 const hero=document.querySelector('.hero, .page-hero');
 let t=false;
 function upd(){const past=hero?hero.getBoundingClientRect().bottom<0:scrollY>innerHeight;const on=past&&hide.size===0;bar.classList.toggle('show',on);document.body.classList.toggle('m-cta-on',on);t=false}
+addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passive:true});upd();})();
+
+/* back to top */
+(()=>{const b=document.createElement('button');b.type='button';b.className='to-top';b.setAttribute('aria-label','Back to top');
+b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+document.body.appendChild(b);
+b.addEventListener('click',()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+let t=false;const upd=()=>{b.classList.toggle('show',scrollY>innerHeight*1.5);t=false};
 addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passive:true});upd();})();

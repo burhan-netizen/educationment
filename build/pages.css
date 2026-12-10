@@ -778,3 +778,28 @@ p .more-link{display:flex;width:max-content;max-width:100%;margin:14px 0 0}
 }
 @media (max-width:360px){.quote .tabs button svg{display:none}}
 @media (max-width:640px){.step .card::before,.step .card::after{display:none}}
+
+/* photo band: breathing room from the dark section above */
+.photo-band{padding-top:clamp(48px,7vw,100px)}
+/* back to top */
+.to-top{position:fixed;right:31px;bottom:98px;z-index:49;width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;color:#fff;background:var(--navy-900);box-shadow:0 14px 30px -10px rgba(8,16,38,.55),inset 0 0 0 1px rgba(255,255,255,.12);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .35s,transform .35s var(--ease),background .3s}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:var(--orange)}
+.to-top svg{width:20px;height:20px}
+.to-top:focus-visible{outline:2px solid var(--orange-2);outline-offset:3px}
+@media (max-width:640px){footer .f-bottom{padding-bottom:96px}}
+
+/* phones: navy concierge card (replaces the orange bar) */
+@media (max-width:640px){
+  .m-cta{align-items:center;gap:10px;padding:12px 12px 12px 16px;border-radius:22px;background:radial-gradient(120% 140% at 0% 0%,#1b2c5a 0%,#0b1630 55%,#070f24 100%);box-shadow:0 24px 50px -18px rgba(8,16,38,.7),inset 0 0 0 1px rgba(255,255,255,.08);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .m-cta .m-txt{flex:1;min-width:0;line-height:1.25;color:#fff}
+  .m-cta .m-txt small{display:flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:700;white-space:nowrap}
+  .m-cta .m-txt small i{width:7px;height:7px;border-radius:50%;flex:none;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.22)}
+  .m-cta .m-txt b{display:block;font-size:15px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .m-cta a{min-height:44px}
+  .m-cta .m-wa{width:44px;flex:none;border-radius:14px;background:rgba(37,211,102,.14);color:#25D366;box-shadow:inset 0 0 0 1px rgba(37,211,102,.35)}
+  .m-cta .m-wa svg{width:22px;height:22px}
+  .m-cta .m-book{flex:none;gap:7px;padding:0 14px;border-radius:14px;background:#fff;color:#0b1630;font-size:14px;white-space:nowrap}
+  .m-cta .m-book svg{width:16px;height:16px;color:var(--orange)}
+}
+@media (max-width:359px){.m-cta .m-txt small{display:none}}
