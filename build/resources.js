@@ -77,7 +77,7 @@ ${faq(t.faqs, undefined, R)}
 ${cta(R, 'Prefer to work it out <span class="serif">with a mentor?</span>', R + 'contact.html#quote')}
 <script>${js}</script>`;
     page(`student-tools/${t.slug}.html`, R, `${t.title} | EducationMent`, t.desc, { path: p, priority: 0.8,
-      ld: [appLD(t, p), crumbLD([['Home', '/'], ['Free tools', '/student-tools'], [t.name, p]]), faqLD(t.faqs)] }, '', R + 'contact.html#quote', body);
+      ld: [appLD(t, p), crumbLD([['Home', '/'], ['Free tools', '/student-tools'], [t.name, p]]), faqLD(t.faqs)] }, 'free', R + 'contact.html#quote', body);
   });
 
   /* ---------------- topic pages ---------------- */
@@ -125,7 +125,7 @@ ${cta(R, 'Picked your idea? <span class="serif">Plan it with a mentor.</span>', 
     const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, url: SITE + p, mainEntityOfPage: SITE + p, image: `${SITE}/assets/og/default.jpg`,
       datePublished: '2026-12-10', dateModified: '2026-12-10', inLanguage: 'en', author: { '@type': 'Organization', name: 'EducationMent', url: SITE + '/' }, publisher: { '@id': SITE + '/#org' } };
     page(`topics/${t.slug}.html`, R, `${title} | EducationMent`, desc, { path: p, priority: 0.8,
-      ld: [ld, crumbLD([['Home', '/'], ['Topic ideas', '/topics'], [topicH(t), p]]), faqLD(fq)] }, '', R + 'contact.html#quote', body);
+      ld: [ld, crumbLD([['Home', '/'], ['Topic ideas', '/topics'], [topicH(t), p]]), faqLD(fq)] }, 'free', R + 'contact.html#quote', body);
   });
 
   /* ---------------- hubs ---------------- */
@@ -146,7 +146,7 @@ ${cta(R, 'Picked your idea? <span class="serif">Plan it with a mentor.</span>', 
 </section>
 ${cta(R)}`;
     page('student-tools.html', R, 'Free Student Tools: CGPA, Degree and WAM Calculators, Reference Generator | EducationMent', 'Free student tools: CGPA to percentage, SGPA to CGPA, UK degree classification and WAM calculators, a Harvard and APA reference generator and a dissertation planner.', { path: '/student-tools', priority: 0.85,
-      ld: [crumbLD([['Home', '/'], ['Free tools', '/student-tools']]), { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: TOOLS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/student-tools/${t.slug}`, name: t.name })) }] }, '', 'contact.html#quote', body);
+      ld: [crumbLD([['Home', '/'], ['Free tools', '/student-tools']]), { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: TOOLS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/student-tools/${t.slug}`, name: t.name })) }] }, 'free', 'contact.html#quote', body);
   }
   {
     const R = '';
@@ -157,7 +157,7 @@ ${cta(R)}`;
     <div class="svc-grid three">${TOPICS.filter(t => t.kind === 'dissertation').map(t => topicCard(R, t)).join('\n')}</div>
   </div>
 </section>
-<section class="sec" style="background:#fff">
+<section class="sec" id="projects" style="background:#fff">
   <div class="wrap">
     ${secHead('Engineering and computing', 'Final year project <span class="serif">ideas.</span>', `<a href="guides/final-year-project-ideas.html" style="color:var(--orange);font-weight:700">How to choose a project</a>`)}
     <div class="svc-grid three">${TOPICS.filter(t => t.kind === 'project').map(t => topicCard(R, t)).join('\n')}</div>
@@ -165,7 +165,7 @@ ${cta(R)}`;
 </section>
 ${cta(R, 'Found an idea? <span class="serif">Plan it with a mentor.</span>')}`;
     page('topics.html', R, 'Dissertation Topics and Final Year Project Ideas | EducationMent', 'Hundreds of dissertation topics and final year project ideas for business, marketing, HRM, finance, nursing, psychology, education, law, CSE, ECE, mechanical and civil students.', { path: '/topics', priority: 0.85,
-      ld: [crumbLD([['Home', '/'], ['Topic ideas', '/topics']])] }, '', 'contact.html#quote', body);
+      ld: [crumbLD([['Home', '/'], ['Topic ideas', '/topics']])] }, 'free', 'contact.html#quote', body);
   }
 
   /* ---------------- templates ---------------- */
@@ -220,7 +220,7 @@ var data={access_key:K,subject:'Template download: '+n,from_name:'EducationMent 
 if(c.indexOf('@')>0)data.replyto=c;
 fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)}).catch(function(){}).then(show)});})();</script>`;
     page('templates.html', R, 'Free Dissertation, Research Proposal and CV Templates (Word) | EducationMent', 'Free Word templates: dissertation template with guidance notes, research proposal template, literature review matrix and an ATS-friendly CV template.', { path: '/templates', priority: 0.8,
-      ld: [crumbLD([['Home', '/'], ['Free templates', '/templates']]), faqLD(tfq)] }, '', 'contact.html#quote', body);
+      ld: [crumbLD([['Home', '/'], ['Free templates', '/templates']]), faqLD(tfq)] }, 'free', 'contact.html#quote', body);
   }
 
   /* ---------------- link guides to the tools and templates that go with them ---------------- */

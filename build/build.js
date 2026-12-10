@@ -475,6 +475,12 @@ function header(R, active, quoteHref) {
   const mi = (href, icon, b, small) => `<a class="mi" href="${href}"><span class="mic">${ic(icon)}</span><span><b>${esc(b)}</b><small>${esc(small)}</small></span></a>`;
   const megaSvc = MAIN_SVC.map(s => mi(`${R}services/${s.slug}.html`, s.icon, s.menu, s.short)).join('');
   const megaIndia = INDIA_SVC.map(s => mi(`${R}services/${s.slug}.html`, s.icon, s.menu, s.short)).join('') + mi(`${R}tools.html`, 'monitor', 'Software & Tools Training', `${ALL_TOOLS.length} tools, from Python to SolidWorks.`) + mi(`${R}courses.html`, 'chart', 'Software Courses', 'Data science, Python, Power BI, AutoCAD and more.');
+  const rl = (href, icon, t) => `<a class="rl" href="${href}">${ic(icon)}<span>${esc(t)}</span></a>`;
+  const resCol = (h, links, all) => `<div class="res-col"><span class="mega-label">${h}</span>${links.join('')}${all ? `<a class="rl-all" href="${all[0]}">${all[1]} ${ARR}</a>` : ''}</div>`;
+  const GM = Object.fromEntries(GUIDES.map(g => [g.slug, g]));
+  const megaRes = resCol('Free guides', ['how-to-write-a-dissertation', 'how-to-write-a-literature-review', 'how-to-write-a-research-proposal', 'harvard-referencing', 'apa-citation-guide', 'spss-data-analysis'].filter(s => GM[s]).map(s => rl(`${R}guides/${s}.html`, GM[s].icon, shortTitle(GM[s]).split(':')[0])), [`${R}guides.html`, 'All guides'])
+    + resCol('Free tools', require('./content/student-tools.js').map(t => rl(`${R}student-tools/${t.slug}.html`, t.icon, t.name.charAt(0).toUpperCase() + t.name.slice(1))), [`${R}student-tools.html`, 'All free tools'])
+    + resCol('Downloads and ideas', [rl(`${R}templates.html`, 'doc', 'Free Word templates'), rl(`${R}topics.html`, 'bulb', 'Dissertation topic ideas'), rl(`${R}topics.html#projects`, 'gear', 'Final year project ideas'), rl(`${R}guides/final-year-project-ideas.html`, 'target', 'How to choose a project'), rl(`${R}guides/viva-questions.html`, 'chat', 'Viva questions')]);
   const megaSub = SUBJECTS.map(s => mi(`${R}subjects/${s.slug}.html`, s.icon, s.name, s.short)).join('');
   const on = k => active === k ? ' class="on"' : '';
   return `<!--HEADER-->
@@ -494,12 +500,14 @@ function header(R, active, quoteHref) {
           <div class="mega-foot"><span>Not sure where to start?</span><div><a href="${R}contact.html#quote">Free consultation ${ARR}</a><a href="${R}services.html">All services ${ARR}</a></div></div></div></div></li>
       <li class="has-mega mega-india"><a href="${R}services.html#india"${on('india')}>India${CARET}</a>
         <div class="mega"><div class="mega-in"><span class="mega-label">For students at Indian universities</span><div class="mega-grid">${megaIndia}</div></div></div></li>
-      <li><a href="${R}tools.html"${on('tools')}>Tools</a></li>
-      <li><a href="${R}guides.html"${on('guides')}>Guides</a></li>
+      <li><a href="${R}tools.html"${on('tools')}>Software</a></li>
+
       <li class="has-mega mega-sub"><a href="${R}subjects.html"${on('subjects')}>Subjects${CARET}</a>
         <div class="mega"><div class="mega-in"><div class="mega-grid">${megaSub}</div>
           <div class="mega-foot"><span>We cover far more than these ten.</span><div><a href="${R}tutors.html">Find a tutor ${ARR}</a><a href="${R}subjects.html">All subjects ${ARR}</a></div></div></div></div></li>
-      <li><a href="${R}partners.html"${on('partners')}>Partners</a></li>
+      <li class="has-mega mega-res"><a href="${R}guides.html"${active === 'guides' || active === 'free' ? ' class="on"' : ''}>Resources${CARET}</a>
+        <div class="mega"><div class="mega-in"><div class="res-grid">${megaRes}</div>
+          <div class="mega-foot"><span>Free for every student, no sign-up needed.</span><div><a href="${R}contact.html#quote">Ask a mentor ${ARR}</a></div></div></div></div></li>
       <li><a href="${R}about.html"${on('about')}>About</a></li>
       <li><a href="${R}contact.html"${on('contact')}>Contact</a></li>
     </ul></nav>
@@ -510,7 +518,7 @@ function header(R, active, quoteHref) {
   </div>
 </header>
 <div class="mobile-menu" aria-hidden="true">
-  <a href="${R}services.html">Services</a><a href="${R}services.html#india">India programmes</a><a href="${R}tools.html">Tools</a><a href="${R}courses.html">Courses</a><a href="${R}guides.html">Free guides</a><a href="${R}student-tools.html">Free tools</a><a href="${R}topics.html">Topic ideas</a><a href="${R}subjects.html">Subjects</a><a href="${R}tutors.html">Find a tutor</a><a href="${R}partners.html">Partners</a><a href="${R}become-a-mentor.html">Become a mentor</a><a href="${R}about.html">About</a><a href="${R}contact.html">Contact</a>
+  <a href="${R}services.html">Services</a><a href="${R}services.html#india">India programmes</a><a href="${R}tools.html">Software</a><a href="${R}courses.html">Courses</a><a href="${R}guides.html">Free guides</a><a href="${R}student-tools.html">Free tools</a><a href="${R}topics.html">Topic ideas</a><a href="${R}subjects.html">Subjects</a><a href="${R}tutors.html">Find a tutor</a><a href="${R}partners.html">Partners</a><a href="${R}become-a-mentor.html">Become a mentor</a><a href="${R}about.html">About</a><a href="${R}contact.html">Contact</a>
   <a href="${quoteHref}" class="btn btn-primary">Book a free consultation</a>
 </div>
 <!--/HEADER-->`;
