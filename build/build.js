@@ -444,7 +444,7 @@ ${m.home ? LOADER_FLAG + '\n' : ''}${ld.map(o => `<script type="application/ld+j
 function header(R, active, quoteHref) {
   const mi = (href, icon, b, small) => `<a class="mi" href="${href}"><span class="mic">${ic(icon)}</span><span><b>${esc(b)}</b><small>${esc(small)}</small></span></a>`;
   const megaSvc = MAIN_SVC.map(s => mi(`${R}services/${s.slug}.html`, s.icon, s.menu, s.short)).join('');
-  const megaIndia = INDIA_SVC.map(s => mi(`${R}services/${s.slug}.html`, s.icon, s.menu, s.short)).join('') + mi(`${R}tools.html`, 'monitor', 'Software & Tools Training', `${ALL_TOOLS.length} tools, from Python to SolidWorks.`);
+  const megaIndia = INDIA_SVC.map(s => mi(`${R}services/${s.slug}.html`, s.icon, s.menu, s.short)).join('') + mi(`${R}tools.html`, 'monitor', 'Software & Tools Training', `${ALL_TOOLS.length} tools, from Python to SolidWorks.`) + mi(`${R}courses.html`, 'chart', 'Software Courses', 'Data science, Python, Power BI, AutoCAD and more.');
   const megaSub = SUBJECTS.map(s => mi(`${R}subjects/${s.slug}.html`, s.icon, s.name, s.short)).join('');
   const on = k => active === k ? ' class="on"' : '';
   return `<!--HEADER-->
@@ -465,9 +465,10 @@ function header(R, active, quoteHref) {
       <li class="has-mega mega-india"><a href="${R}services.html#india"${on('india')}>India${CARET}</a>
         <div class="mega"><div class="mega-in"><span class="mega-label">For students at Indian universities</span><div class="mega-grid">${megaIndia}</div></div></div></li>
       <li><a href="${R}tools.html"${on('tools')}>Tools</a></li>
+      <li><a href="${R}guides.html"${on('guides')}>Guides</a></li>
       <li class="has-mega mega-sub"><a href="${R}subjects.html"${on('subjects')}>Subjects${CARET}</a>
         <div class="mega"><div class="mega-in"><div class="mega-grid">${megaSub}</div>
-          <div class="mega-foot"><span>We cover far more than these ten.</span><div><a href="${R}contact.html#quote">Check your subject ${ARR}</a><a href="${R}subjects.html">All subjects ${ARR}</a></div></div></div></div></li>
+          <div class="mega-foot"><span>We cover far more than these ten.</span><div><a href="${R}tutors.html">Find a tutor ${ARR}</a><a href="${R}subjects.html">All subjects ${ARR}</a></div></div></div></div></li>
       <li><a href="${R}partners.html"${on('partners')}>Partners</a></li>
       <li><a href="${R}about.html"${on('about')}>About</a></li>
       <li><a href="${R}contact.html"${on('contact')}>Contact</a></li>
@@ -479,7 +480,7 @@ function header(R, active, quoteHref) {
   </div>
 </header>
 <div class="mobile-menu" aria-hidden="true">
-  <a href="${R}services.html">Services</a><a href="${R}services.html#india">India programmes</a><a href="${R}tools.html">Tools</a><a href="${R}subjects.html">Subjects</a><a href="${R}partners.html">Partners</a><a href="${R}about.html">About</a><a href="${R}contact.html">Contact</a>
+  <a href="${R}services.html">Services</a><a href="${R}services.html#india">India programmes</a><a href="${R}tools.html">Tools</a><a href="${R}courses.html">Courses</a><a href="${R}guides.html">Free guides</a><a href="${R}subjects.html">Subjects</a><a href="${R}tutors.html">Find a tutor</a><a href="${R}partners.html">Partners</a><a href="${R}become-a-mentor.html">Become a mentor</a><a href="${R}about.html">About</a><a href="${R}contact.html">Contact</a>
   <a href="${quoteHref}" class="btn btn-primary">Book a free consultation</a>
 </div>
 <!--/HEADER-->`;
@@ -496,13 +497,14 @@ function footer(R) {
       </div>
       <div><h4>Services</h4><ul>${SERVICES.map(s => `<li><a href="${R}services/${s.slug}.html">${esc(s.menu)}</a></li>`).join('')}</ul></div>
       <div><h4>Subjects</h4><ul>${SUBJECTS.map(s => `<li><a href="${R}subjects/${s.slug}.html">${esc(s.name === 'International Business Management' ? 'International Business' : s.name)}</a></li>`).join('')}</ul></div>
-      <div><h4>Company</h4><ul><li><a href="${R}about.html">About us</a></li><li><a href="${R}tools.html">Tools we teach</a></li><li><a href="${R}partners.html">Partner with us</a></li><li><a href="${R}index.html#process">How it works</a></li><li><a href="${R}index.html#why">Why us</a></li><li><a href="${R}contact.html">Contact</a></li><li><a href="${R}privacy.html">Privacy policy</a></li><li><a href="${R}terms.html">Terms of service</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="${R}about.html">About us</a></li><li><a href="${R}tools.html">Tools we teach</a></li><li><a href="${R}courses.html">Software courses</a></li><li><a href="${R}tutors.html">Find a tutor</a></li><li><a href="${R}guides.html">Free study guides</a></li><li><a href="${R}partners.html">Partner with us</a></li><li><a href="${R}become-a-mentor.html">Become a mentor</a></li><li><a href="${R}index.html#process">How it works</a></li><li><a href="${R}index.html#why">Why us</a></li><li><a href="${R}contact.html">Contact</a></li><li><a href="${R}privacy.html">Privacy policy</a></li><li><a href="${R}terms.html">Terms of service</a></li></ul></div>
       <div class="f-contact"><h4>Talk to us</h4>
         <a href="#">${WA}WhatsApp: add number</a>
         <a href="#">${ic('mail', 2)}Email: add address</a>
         <p style="margin-top:6px">Support available 24/7</p>
       </div>
     </div>
+    <p class="f-areas"><b>Online tutoring and mentoring in</b>${COUNTRIES.map(k => `<a href="${R}locations/${k.slug}.html">${k.flag} ${k.short}</a>`).join('')}</p>
     <p class="f-note">EducationMent provides tutoring, mentoring, feedback and software training. Students always produce and submit their own work. We do not write assignments, theses or papers for submission, and our guidance is designed to align with university academic integrity policies. Software names and logos belong to their owners and are shown only to identify the tools we teach.</p>
     <div class="f-bottom"><span>© 2026 EducationMent. All rights reserved.</span><a class="credit" href="https://www.magolabs.in" target="_blank" rel="noopener">Website by <b>Mago Labs</b></a></div>
   </div>
@@ -700,6 +702,48 @@ function indiaBlock(R) {
 /* ======================= pages ======================= */
 const pages = [];
 
+// keyword content: free guides, subject tutors, software courses, country pages
+const GUIDES = [...require('./content/guides-a.js'), ...require('./content/guides-b.js')];
+const { TUTORS, COURSES, COUNTRIES } = require('./content/landing.js');
+const shortTitle = g => g.title.split(/[:(]/)[0].trim();
+const guideCard = (R, g) => `<a class="svc tilt" href="${R}guides/${g.slug}.html">
+        <span class="idx">${g.read} min</span>
+        <span class="ic">${ic(g.icon)}</span>
+        <h3>${esc(shortTitle(g))}</h3>
+        <p>${esc(g.lead.split('. ')[0].replace(/\.$/, ''))}.</p>
+        <span class="more">Read the free guide <i>${ARR}</i></span>
+      </a>`;
+// search-led page titles for the service pages
+const SVC_TITLE = {
+  'dissertation-mentoring': 'Dissertation Help and Thesis Mentoring from Subject Experts',
+  'research-writing-coaching': 'Assignment and Essay Help through 1:1 Writing Coaching',
+  'research-proposal-guidance': 'Research Proposal Help and PhD Proposal Guidance',
+  'data-analysis-training': 'SPSS, R and Stata Help: Data Analysis and Statistics Tutoring',
+  'programming-tutoring': 'Programming Help and Coding Tutoring: Python, Java, SQL',
+  'engineering-software-training': 'AutoCAD, SolidWorks, ANSYS and MATLAB Training',
+  'live-sessions': 'Online Tutoring: 1:1 Live Tutors for University Students',
+  'presentation-viva-coaching': 'Viva Preparation, Thesis Defense and Presentation Coaching',
+  'career-readiness': 'CV Writing, ATS Resume and Mock Interview Coaching',
+  'final-year-project-mentoring': 'Final Year Project Guidance for B.Tech, BE, MCA and MBA',
+  'phd-publication-guidance': 'PhD Guidance and Research Paper Publication Support',
+};
+function svcGuides(R, s) {
+  const list = GUIDES.filter(g => g.svc === s.slug).slice(0, 3);
+  if (!list.length) return '';
+  return `<section class="sec" style="background:#fff">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Free guides</span><h2 class="split">Start with a <span class="serif">free guide.</span></h2></div>
+      <p class="lead reveal"><a href="${R}guides.html" style="color:var(--orange);font-weight:700">All free guides</a></p>
+    </div>
+    <div class="svc-grid three">
+      ${list.map(g => guideCard(R, g)).join('\n      ')}
+    </div>
+  </div>
+</section>
+`;
+}
+
 // service pages
 SERVICES.forEach((s, idx) => {
   const R = '../';
@@ -737,7 +781,7 @@ ${s.tools ? toolsBlock(R, TOOL_SETS[s.tools]) : ''}
     </div>
   </div>
 </section>
-${PROCESS}
+${svcGuides(R, s)}${PROCESS}
 ${faq([...s.faqs, ...GENERAL_FAQ.slice(0, 3)])}
 <section class="sec" style="padding-bottom:0">
   <div class="wrap">
@@ -751,7 +795,7 @@ ${faq([...s.faqs, ...GENERAL_FAQ.slice(0, 3)])}
   </div>
 </section>
 ${cta(R)}`;
-  pages.push([`services/${s.slug}.html`, head(R, `${s.name.replace('&', 'and')} | EducationMent`, esc(s.lead), { path: `/services/${s.slug}`, og: `svc-${s.slug}`, priority: s.india ? 0.95 : 0.9,
+  pages.push([`services/${s.slug}.html`, head(R, `${SVC_TITLE[s.slug] || s.name.replace('&', 'and')} | EducationMent`, esc(s.lead), { path: `/services/${s.slug}`, og: `svc-${s.slug}`, priority: s.india ? 0.95 : 0.9,
     ld: [serviceLD(s.name, s.lead, `/services/${s.slug}`), crumbLD([['Home', '/'], ['Services', '/services'], [s.menu, `/services/${s.slug}`]]), faqLD([...s.faqs, ...GENERAL_FAQ.slice(0, 3)])] }) + header(R, s.india ? 'india' : 'services', '#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
 });
 
@@ -771,6 +815,7 @@ ${STATS}
     <div class="topic-grid reveal-group">
       ${s.topics.map((t, i) => `<div class="topic"><span>${String(i + 1).padStart(2, '0')}</span><b>${esc(t)}</b></div>`).join('\n      ')}
     </div>
+    ${TUTORS.some(t => t.subj === s0.slug) ? `<p class="lead reveal" style="margin:36px 0 16px;font-size:15px">Looking for a specific tutor?</p><div class="chips reveal-group">${TUTORS.filter(t => t.subj === s0.slug).map(t => `<a href="${R}tutors/${t.slug}.html">${ic(t.icon)}Online ${esc(t.name.toLowerCase())}</a>`).join('')}</div>` : ''}
   </div>
 </section>
 <section class="sec" style="background:#fff">
@@ -823,6 +868,12 @@ ${cta(R)}`;
   const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Tools']], eyebrow: 'Software & tools training', h1: ALL_TOOLS.length + '+ tools, taught by <span class="serif">people who use them.</span>', lead: 'From SPSS and Python to SolidWorks and Cisco, learn the software your course and career depend on in live, screen-shared sessions, using your own data, code and models.', side })}
 ${STATS}
 ${toolsBlock(R, null)}
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <p class="lead reveal" style="margin:0 0 16px;font-size:15px">Prefer a structured course? <a href="courses.html" style="color:var(--orange);font-weight:700">See all software courses</a></p>
+    <div class="chips reveal-group">${COURSES.map(c => `<a href="courses/${c.slug}.html">${ic(c.icon)}${esc(c.name)} course</a>`).join('')}</div>
+  </div>
+</section>
 <section class="sec" style="background:#fff">
   <div class="wrap">
     <div class="sec-head">
@@ -1284,6 +1335,8 @@ fs.writeFileSync(path.join(ROOT, 'index.html'), finalize(home));
   pages.push(['404.html', head(R, 'Page not found | EducationMent', 'The page you were looking for does not exist or has moved.', { path: '/404', noindex: true }) + header(R, '', '/contact.html#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
 }
 
+require('./seo-pages.js')({ pages, head, header, footer, scripts, pageHero, quoteForm, faq, cta, ic, esc, ARR, WA, STATS, PROCESS, SERVICES, SUBJECTS,
+  GENERAL_FAQ, crumbLD, faqLD, serviceLD, svcCard, toolTile, TOOLS_OPT, SITE, GUIDES, TUTORS, COURSES, COUNTRIES, guideCard, shortTitle, opts });
 pages.forEach(([f, html]) => W(f, html));
 console.log('wrote', pages.length, 'pages');
 
@@ -1320,10 +1373,27 @@ ${SERVICES.map(s => `* [${s.name}](${SITE}/services/${s.slug}): ${strip(s.short)
 
 ${SUBJECTS.map(s => `* [${s.disp || s.name}](${SITE}/subjects/${s.slug}): ${s.topics.slice(0, 4).join(', ')} and more`).join('\n')}
 
+## Free guides
+
+${GUIDES.map(g => `* [${shortTitle(g)}](${SITE}/guides/${g.slug}): ${g.lead.split('. ')[0].replace(/\.$/, '')}`).join('\n')}
+
+## Online tutors
+
+${TUTORS.map(t => `* [Online ${t.name.toLowerCase()}](${SITE}/tutors/${t.slug}): ${t.topics.slice(0, 4).join(', ')} and more`).join('\n')}
+
+## Software courses
+
+${COURSES.map(c => `* [${c.name} course](${SITE}/courses/${c.slug}): ${c.modules.map(m => m[0]).slice(0, 4).join(', ')}`).join('\n')}
+
+## Locations
+
+${COUNTRIES.map(k => `* [${k.name}](${SITE}/locations/${k.slug}): ${k.title}`).join('\n')}
+
 ## Company
 
 * [About EducationMent](${SITE}/about): story, values and the regions served
 * [Tools we teach](${SITE}/tools): every software package and technology, grouped by field
+* [Become a mentor](${SITE}/become-a-mentor): online tutoring jobs for subject experts, researchers and software trainers; teaching and feedback only, never writing students' work
 * [Partner with us](${SITE}/partners): partnerships for education consultants, international student offices, support centres and colleges
 * [Contact](${SITE}/contact): book a free consultation or message the team
 * [Privacy policy](${SITE}/privacy)

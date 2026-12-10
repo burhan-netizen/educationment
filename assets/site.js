@@ -142,7 +142,8 @@ function sendModal(lines, mode='choose'){
     addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
     $$('.sm-btns a',m).forEach(a=>a.addEventListener('click',()=>setTimeout(close,300)));
   }
-  const body=['Hi EducationMent, I\'d like to book a free consultation.','',...lines].join('\n');
+  const mentor=lines.some(l=>/^Applying to teach: /.test(l));
+  const body=[mentor?'Hi EducationMent, I\'d like to apply to become a mentor.':'Hi EducationMent, I\'d like to book a free consultation.','',...lines].join('\n');
   const T={
     choose:['Almost there','How would you like to send your request?','Your details are ready. Choose WhatsApp for the fastest reply, or email if you prefer.'],
     sending:['One moment','Sending your request…','We are sending your details to our team.'],
@@ -154,7 +155,7 @@ function sendModal(lines, mode='choose'){
   $('.sm-mail',m).style.display = mode==='sent' ? 'none' : '';
   $('.sm-btns',m).style.gridTemplateColumns = mode==='sent' ? '1fr' : '';
   $('.sm-wa',m).href=`https://wa.me/${CONTACT.wa}?text=${encodeURIComponent(body)}`;
-  $('.sm-mail',m).href=`mailto:${CONTACT.email}?subject=${encodeURIComponent('Consultation request')}&body=${encodeURIComponent(body)}`;
+  $('.sm-mail',m).href=`mailto:${CONTACT.email}?subject=${encodeURIComponent(mentor?'Mentor application':'Consultation request')}&body=${encodeURIComponent(body)}`;
   m.classList.add('show');
   if(mode!=='sending') setTimeout(()=>$('.sm-wa',m).focus(),50);
 }
@@ -164,7 +165,7 @@ async function emailBrief(f, lines){
   const ptype=val(/^Partnership type: /);
   const payload={
     access_key:CONTACT.web3key,
-    subject: ptype ? `New partner enquiry: ${ptype}${val(/^Organisation: /)?' · '+val(/^Organisation: /):''}` : `New consultation request: ${val(/^Service: /)||'Website enquiry'}${val(/^Subject: /)?' · '+val(/^Subject: /):''}`,
+    subject: val(/^Applying to teach: /) ? `New mentor application: ${val(/^Applying to teach: /)}${val(/^Role: /)?' · '+val(/^Role: /):''}` : ptype ? `New partner enquiry: ${ptype}${val(/^Organisation: /)?' · '+val(/^Organisation: /):''}` : `New consultation request: ${val(/^Service: /)||'Website enquiry'}${val(/^Subject: /)?' · '+val(/^Subject: /):''}`,
     from_name:'EducationMent website',
     name:val(/^Your name: /)||'Website visitor',
     contact, page:location.pathname,

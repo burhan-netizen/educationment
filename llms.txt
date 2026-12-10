@@ -37,10 +37,69 @@ Key facts:
 * [Engineering](https://educationment.vercel.app/subjects/engineering): Mechanical engineering, Civil engineering, Electrical & electronic, Chemical engineering and more
 * [Information Technology](https://educationment.vercel.app/subjects/it): Networking, Cybersecurity, Cloud computing, Information systems and more
 
+## Free guides
+
+* [How to Write a Dissertation](https://educationment.vercel.app/guides/how-to-write-a-dissertation): What a dissertation is, how it is structured, how long each chapter should be and how to plan the months between your proposal and your submission date
+* [How to Write a Literature Review](https://educationment.vercel.app/guides/how-to-write-a-literature-review): A step-by-step method for searching, organising and synthesising sources, with three ways to structure your review and a checklist before you submit
+* [How to Write a Research Proposal](https://educationment.vercel.app/guides/how-to-write-a-research-proposal): The sections every research proposal needs, how long each should be, an example outline you can adapt, and what supervisors and PhD admissions panels look for
+* [Dissertation Methodology](https://educationment.vercel.app/guides/dissertation-methodology): Research philosophy, approach, design, data collection, sampling, analysis and ethics, explained in plain English with a structure you can follow
+* [How to Write a Research Paper](https://educationment.vercel.app/guides/how-to-write-a-research-paper): From choosing a topic to submitting a journal manuscript: the IMRaD structure, how to write each section, and how to prepare your paper for publication
+* [Harvard Referencing Guide](https://educationment.vercel.app/guides/harvard-referencing): How to cite books, journal articles, websites and reports in Harvard style, with in-text citation rules, reference list formats and the mistakes that cost marks
+* [APA Citation Guide](https://educationment.vercel.app/guides/apa-citation-guide): How to cite journal articles, books, websites and reports in APA 7, with in-text citation rules, reference list examples and student paper formatting
+* [How to Write an Annotated Bibliography](https://educationment.vercel.app/guides/annotated-bibliography): What an annotated bibliography is, the three parts of a good annotation, formatting in APA and Harvard, and a worked example
+* [How to Write a Reflective Essay](https://educationment.vercel.app/guides/reflective-essay): How reflective writing works, the Gibbs, Driscoll and Kolb models, a structure you can follow and an example paragraph
+* [Viva Questions and Answers](https://educationment.vercel.app/guides/viva-questions): The questions examiners ask most often in dissertation vivas, PhD thesis defences and B.Tech or MCA project vivas, with tips on preparing and answering under pressure
+* [Final Year Project Ideas for CSE, ECE, EEE, Mechanical, Civil and MBA Students](https://educationment.vercel.app/guides/final-year-project-ideas): Project and mini project ideas for B.Tech, BE, MCA, BCA and MBA students, grouped by branch, plus how to choose a topic you can build, explain and defend in your viva
+* [Scopus Indexed Journals](https://educationment.vercel.app/guides/scopus-indexed-journals): How to verify whether a journal is really indexed in Scopus, how to pick the right journal for your paper, how to avoid predatory and hijacked journals, and what the publication process looks like
+* [SPSS Data Analysis Guide](https://educationment.vercel.app/guides/spss-data-analysis): How to set up your data, check assumptions, choose the right statistical test and report results in APA style, with a quick test-selection table for t-tests, ANOVA, chi-square, correlation and regression
+* [Thematic Analysis](https://educationment.vercel.app/guides/thematic-analysis): How to analyse interview and focus group data using Braun and Clarke's six phases of thematic analysis, with coding examples and tips for using NVivo
+* [How to Write a Statement of Purpose](https://educationment.vercel.app/guides/statement-of-purpose): What admissions committees look for in an SOP, a paragraph-by-paragraph structure, ideal length and the mistakes that make statements forgettable
+* [ATS Friendly Resume](https://educationment.vercel.app/guides/ats-friendly-resume): How applicant tracking systems read your resume, the formatting rules that keep it readable, how to use keywords from the job description, and the difference between a CV and a resume
+* [Interview Preparation](https://educationment.vercel.app/guides/interview-preparation): How to research the role, answer common interview questions with the STAR method, prepare for technical rounds and use mock interviews to improve fast
+
+## Online tutors
+
+* [Online math tutor](https://educationment.vercel.app/tutors/math-tutor): Calculus I, II and III, Linear algebra, Differential equations, Discrete mathematics and more
+* [Online statistics tutor](https://educationment.vercel.app/tutors/statistics-tutor): Descriptive statistics, Probability distributions, Hypothesis testing, t-tests and ANOVA and more
+* [Online chemistry tutor](https://educationment.vercel.app/tutors/chemistry-tutor): Organic chemistry and mechanisms, Inorganic chemistry, Physical chemistry, Thermodynamics and kinetics and more
+* [Online physics tutor](https://educationment.vercel.app/tutors/physics-tutor): Classical mechanics, Electromagnetism, Thermodynamics, Waves and optics and more
+* [Online economics tutor](https://educationment.vercel.app/tutors/economics-tutor): Microeconomics, Macroeconomics, Econometrics, Game theory and more
+* [Online academic english tutor](https://educationment.vercel.app/tutors/english-tutor): Essay structure, Building an argument, Academic vocabulary and style, Grammar and punctuation and more
+* [Online nursing tutor](https://educationment.vercel.app/tutors/nursing-tutor): Care planning, Reflective writing (Gibbs), Evidence-based practice, Pharmacology and more
+* [Online law tutor](https://educationment.vercel.app/tutors/law-tutor): Contract law, Tort law, Criminal law, Constitutional and administrative law and more
+* [Online python tutor](https://educationment.vercel.app/tutors/python-tutor): Python fundamentals, Functions and OOP, Data structures and algorithms, File handling and APIs and more
+* [Online coding tutor](https://educationment.vercel.app/tutors/coding-tutor): Java and OOP, C and C++, C#, JavaScript and React and more
+* [Online finance and accounting tutor](https://educationment.vercel.app/tutors/finance-tutor): Financial accounting, Management accounting, Corporate finance, Valuation and DCF and more
+
+## Software courses
+
+* [Data Science course](https://educationment.vercel.app/courses/data-science-course): Python for data, Statistics foundations, Data cleaning, Visualisation
+* [Python course](https://educationment.vercel.app/courses/python-course): Python basics, Functions and modules, Data structures, Object-oriented programming
+* [Power BI course](https://educationment.vercel.app/courses/power-bi-course): Power BI basics, Power Query, Data modelling, DAX
+* [Machine Learning course](https://educationment.vercel.app/courses/machine-learning-course): Foundations, Supervised learning, Unsupervised learning, Model evaluation
+* [SQL course](https://educationment.vercel.app/courses/sql-course): SQL basics, Joins and aggregation, Advanced queries, Database design
+* [Tableau course](https://educationment.vercel.app/courses/tableau-course): Getting started, Chart types, Calculations, Dashboards
+* [AutoCAD course](https://educationment.vercel.app/courses/autocad-course): Interface and setup, 2D drafting, Annotation, Layouts and plotting
+* [SolidWorks course](https://educationment.vercel.app/courses/solidworks-course): Sketching, Part modelling, Assemblies, Drawings
+* [MATLAB course](https://educationment.vercel.app/courses/matlab-course): MATLAB basics, Programming, Plotting, Numerical methods
+* [ANSYS course](https://educationment.vercel.app/courses/ansys-course): Simulation fundamentals, Geometry and meshing, Structural analysis, CFD with Fluent
+* [Cybersecurity course](https://educationment.vercel.app/courses/cybersecurity-course): Networking, Linux, Security fundamentals, Ethical hacking
+* [Web Development course](https://educationment.vercel.app/courses/web-development-course): HTML and CSS, JavaScript, React, Back end
+
+## Locations
+
+* [United Kingdom](https://educationment.vercel.app/locations/uk): Dissertation Help and Online Tutoring in the UK
+* [United States](https://educationment.vercel.app/locations/usa): Online Tutoring and Thesis Coaching for US College Students
+* [Australia](https://educationment.vercel.app/locations/australia): Assignment Coaching and Online Tutoring in Australia
+* [Canada](https://educationment.vercel.app/locations/canada): Online Tutoring and Research Coaching for Students in Canada
+* [United Arab Emirates](https://educationment.vercel.app/locations/uae): Tutoring, Dissertation Mentoring and Software Training in Dubai and the UAE
+* [India](https://educationment.vercel.app/locations/india): Final Year Project Guidance, PhD Support and Online Tutoring in India
+
 ## Company
 
 * [About EducationMent](https://educationment.vercel.app/about): story, values and the regions served
 * [Tools we teach](https://educationment.vercel.app/tools): every software package and technology, grouped by field
+* [Become a mentor](https://educationment.vercel.app/become-a-mentor): online tutoring jobs for subject experts, researchers and software trainers; teaching and feedback only, never writing students' work
 * [Partner with us](https://educationment.vercel.app/partners): partnerships for education consultants, international student offices, support centres and colleges
 * [Contact](https://educationment.vercel.app/contact): book a free consultation or message the team
 * [Privacy policy](https://educationment.vercel.app/privacy)
