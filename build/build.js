@@ -509,7 +509,7 @@ function header(R, active, quoteHref) {
         <div class="mega"><div class="mega-in"><div class="res-grid">${megaRes}</div>
           <div class="mega-foot"><span>Free for every student, no sign-up needed.</span><div><a href="${R}contact.html#quote">Ask a mentor ${ARR}</a></div></div></div></div></li>
       <li><a href="${R}about.html"${on('about')}>About</a></li>
-      <li><a href="${R}partners.html"${on('partners')}>Partner with us</a></li>
+      <li><a href="${R}partners.html">Partner with us</a></li>
       <li><a href="${R}contact.html"${on('contact')}>Contact</a></li>
     </ul></nav>
     <div class="cta">
