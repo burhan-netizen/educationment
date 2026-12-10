@@ -509,6 +509,7 @@ function header(R, active, quoteHref) {
         <div class="mega"><div class="mega-in"><div class="res-grid">${megaRes}</div>
           <div class="mega-foot"><span>Free for every student, no sign-up needed.</span><div><a href="${R}contact.html#quote">Ask a mentor ${ARR}</a></div></div></div></div></li>
       <li><a href="${R}about.html"${on('about')}>About</a></li>
+      <li><a href="${R}partners.html"${on('partners')}>Partner with us</a></li>
       <li><a href="${R}contact.html"${on('contact')}>Contact</a></li>
     </ul></nav>
     <div class="cta">
@@ -518,7 +519,7 @@ function header(R, active, quoteHref) {
   </div>
 </header>
 <div class="mobile-menu" aria-hidden="true">
-  <a href="${R}services.html">Services</a><a href="${R}services.html#india">India programmes</a><a href="${R}tools.html">Software</a><a href="${R}courses.html">Courses</a><a href="${R}guides.html">Free guides</a><a href="${R}student-tools.html">Free tools</a><a href="${R}topic-finder.html">Free topic finder</a><a href="${R}free-kits.html">Free starter kits</a><a href="${R}topics.html">Topic ideas</a><a href="${R}subjects.html">Subjects</a><a href="${R}tutors.html">Find a tutor</a><a href="${R}partners.html">Partners</a><a href="${R}become-a-mentor.html">Become a mentor</a><a href="${R}about.html">About</a><a href="${R}contact.html">Contact</a>
+  <a href="${R}services.html">Services</a><a href="${R}services.html#india">India programmes</a><a href="${R}tools.html">Software</a><a href="${R}courses.html">Courses</a><a href="${R}guides.html">Free guides</a><a href="${R}student-tools.html">Free tools</a><a href="${R}topic-finder.html">Free topic finder</a><a href="${R}free-kits.html">Free starter kits</a><a href="${R}topics.html">Topic ideas</a><a href="${R}subjects.html">Subjects</a><a href="${R}tutors.html">Find a tutor</a><a href="${R}partners.html">Partner with us</a><a href="${R}become-a-mentor.html">Become a mentor</a><a href="${R}about.html">About</a><a href="${R}contact.html">Contact</a>
   <a href="${quoteHref}" class="btn btn-primary">Book a free consultation</a>
 </div>
 <!--/HEADER-->`;
@@ -528,14 +529,15 @@ function footer(R) {
   return `<!--FOOTER-->
 <footer>
   <div class="wrap">
-    <div class="f-grid f5">
+    <div class="f-grid f6">
       <div>
         <a href="${R}index.html" class="logo"><img src="${R}assets/educationment-logo-horizontal-reversed.svg" alt="EducationMent"></a>
         <p style="max-width:320px">Mentoring, tutoring and software training for university students across the UK, USA, Australia, Dubai, New Zealand, Canada, Europe and India.</p>
       </div>
       <div><h4>Services</h4><ul>${SERVICES.map(s => `<li><a href="${R}services/${s.slug}.html">${esc(s.menu)}</a></li>`).join('')}</ul></div>
       <div><h4>Subjects</h4><ul>${SUBJECTS.map(s => `<li><a href="${R}subjects/${s.slug}.html">${esc(s.name === 'International Business Management' ? 'International Business' : s.name)}</a></li>`).join('')}</ul></div>
-      <div><h4>Company</h4><ul><li><a href="${R}about.html">About us</a></li><li><a href="${R}tools.html">Tools we teach</a></li><li><a href="${R}courses.html">Software courses</a></li><li><a href="${R}tutors.html">Find a tutor</a></li><li><a href="${R}guides.html">Free study guides</a></li><li><a href="${R}student-tools.html">Free student tools</a></li><li><a href="${R}templates.html">Free templates</a></li><li><a href="${R}free-kits.html">Free starter kits</a></li><li><a href="${R}topic-finder.html">Free topic finder</a></li><li><a href="${R}topics.html">Dissertation topics</a></li><li><a href="${R}universities.html">Universities we support</a></li><li><a href="${R}partners.html">Partner with us</a></li><li><a href="${R}become-a-mentor.html">Become a mentor</a></li><li><a href="${R}index.html#process">How it works</a></li><li><a href="${R}index.html#why">Why us</a></li><li><a href="${R}contact.html">Contact</a></li><li><a href="${R}privacy.html">Privacy policy</a></li><li><a href="${R}terms.html">Terms and conditions</a></li><li><a href="${R}academic-integrity.html">Academic integrity</a></li><li><a href="${R}refund-policy.html">Refund policy</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a class="f-hi" href="${R}partners.html">Partner with us</a></li><li><a href="${R}about.html">About us</a></li><li><a href="${R}tools.html">Tools we teach</a></li><li><a href="${R}courses.html">Software courses</a></li><li><a href="${R}tutors.html">Find a tutor</a></li><li><a href="${R}universities.html">Universities we support</a></li><li><a href="${R}become-a-mentor.html">Become a mentor</a></li><li><a href="${R}contact.html">Contact</a></li></ul></div>
+      <div><h4>Free resources</h4><ul><li><a href="${R}guides.html">Study guides</a></li><li><a href="${R}student-tools.html">Student tools</a></li><li><a href="${R}templates.html">Templates</a></li><li><a href="${R}free-kits.html">Starter kits</a></li><li><a href="${R}topic-finder.html">Topic finder</a></li><li><a href="${R}topics.html">Dissertation topics</a></li></ul></div>
       <div class="f-contact"><h4>Talk to us</h4>
         <a href="#">${WA}WhatsApp: add number</a>
         <a href="#">${ic('mail', 2)}Email: add address</a>
@@ -544,7 +546,7 @@ function footer(R) {
     </div>
     <p class="f-areas"><b>Online tutoring and mentoring in</b>${COUNTRIES.map(k => `<a href="${R}locations/${k.slug}.html">${k.flag} ${k.short}</a>`).join('')}<a href="${R}locations.html">All locations</a><a href="${R}universities.html">Universities</a></p>
     <p class="f-note">EducationMent provides tutoring, mentoring, feedback and software training. Students always produce and submit their own work. We do not write assignments, theses or papers for submission, and our guidance is designed to align with university academic integrity policies. Software names and logos belong to their owners and are shown only to identify the tools we teach.</p>
-    <div class="f-bottom"><span>© 2026 EducationMent. All rights reserved.</span><a class="credit" href="https://www.magolabs.in" target="_blank" rel="noopener">Website by <b>Mago Labs</b></a></div>
+    <div class="f-bottom"><span>© 2026 EducationMent. All rights reserved.</span><span class="f-legal"><a href="${R}privacy.html">Privacy</a><a href="${R}terms.html">Terms</a><a href="${R}academic-integrity.html">Academic integrity</a><a href="${R}refund-policy.html">Refunds</a></span><a class="credit" href="https://www.magolabs.in" target="_blank" rel="noopener">Website by <b>Mago Labs</b></a></div>
   </div>
 </footer>
 <a class="wa" href="#" aria-label="Chat on WhatsApp"><span class="tip">Chat with an expert</span>${WA}</a>

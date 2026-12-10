@@ -1072,3 +1072,16 @@ p .more-link{display:flex;width:max-content;max-width:100%;margin:14px 0 0}
 .mega .res-col a.rl-all:hover{background:rgba(255,255,255,.11);box-shadow:inset 0 0 0 1px rgba(255,154,77,.55)}
 .mega .res-col a.rl-all:hover svg{transform:translateX(3px)}
 @media (max-width:640px){.more-link{white-space:normal}}
+
+/* footer: six columns, legal links in the bottom bar */
+.f-grid.f6{grid-template-columns:1.25fr 1fr 1fr .95fr .95fr max-content;gap:32px}
+@media (max-width:1100px){.f-grid.f6{grid-template-columns:1fr 1fr}.f-grid.f6>div:first-child{grid-column:1/-1}}
+@media (max-width:1100px){.f-grid.f6{grid-template-columns:repeat(2,minmax(0,1fr))}.f-grid.f6>.f-contact{grid-column:1/-1}}
+@media (max-width:640px){.f-grid.f6{gap:28px 20px}}
+.f-legal{display:flex;flex-wrap:wrap;gap:6px 22px}
+.f-legal a{color:rgba(255,255,255,.62);transition:color .3s}
+.f-legal a:hover{color:var(--orange-2)}
+.f-grid a.f-hi{color:var(--orange-2);font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.f-grid a.f-hi::after{content:"\2192";transition:transform .3s}
+.f-grid a.f-hi:hover{color:#fff}
+.f-grid a.f-hi:hover::after{transform:translateX(3px)}
