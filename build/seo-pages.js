@@ -73,7 +73,7 @@ module.exports = function build(x) {
 ${faq(g.faqs)}
 <section class="sec" style="padding-bottom:0">
   <div class="wrap">
-    ${secHead('Keep reading', 'Related <span class="serif">guides.</span>', `<a href="${R}guides.html" style="color:var(--orange);font-weight:700">All free guides</a>`)}
+    ${secHead('Keep reading', 'Related <span class="serif">guides.</span>', `<a class="more-link" href="${R}guides.html">All free guides</a>`)}
     ${guideGrid(R, g.related.map(s => G[s]).filter(Boolean).slice(0, 3))}
   </div>
 </section>
@@ -132,7 +132,7 @@ ${STATS}
       <h2 class="split" style="margin-top:18px">Support at <span class="serif">every</span> level.</h2>
       <p class="lead reveal">Your tutor has studied at your level or above, in your subject, and knows what your markers look for.</p>
       <div class="chips reveal-group">${t.levels.map(l => `<span><i class="dot"></i>${esc(l)}</span>`).join('')}</div>
-      ${subj ? `<p class="lead reveal" style="margin:30px 0 0;font-size:15px">More on <a href="${R}subjects/${subj.slug}.html" style="color:var(--orange);font-weight:700">${esc(subj.disp || subj.name)} mentoring</a>.</p>` : ''}
+      ${subj ? `<p class="lead reveal" style="margin:30px 0 0;font-size:15px">More on <a href="${R}subjects/${subj.slug}.html" class="text-link">${esc(subj.disp || subj.name)} mentoring</a>.</p>` : ''}
     </div>
     <div class="recv reveal">
       <h3>What you get</h3>
@@ -151,7 +151,7 @@ ${t.guides.length ? `<section class="sec" style="padding-bottom:0">
 </section>` : ''}
 <section class="sec" style="padding-bottom:0">
   <div class="wrap">
-    ${secHead('Other tutors', 'Need help with <span class="serif">something else?</span>', `<a href="${R}tutors.html" style="color:var(--orange);font-weight:700">All tutors</a>`)}
+    ${secHead('Other tutors', 'Need help with <span class="serif">something else?</span>', `<a class="more-link" href="${R}tutors.html">All tutors</a>`)}
     <div class="chips reveal-group">${others.map(o => `<a href="${R}tutors/${o.slug}.html">${ic(o.icon)}${esc(o.name)}</a>`).join('')}</div>
   </div>
 </section>
@@ -165,7 +165,7 @@ ${cta(R)}`;
 ${STATS}
 <section class="sec" style="padding-top:40px">
   <div class="wrap">
-    ${secHead('Tutors', 'Specialist tutors, <span class="serif">one to one.</span>', `Don't see your subject? We cover far more. <a href="${R}subjects.html" style="color:var(--orange);font-weight:700">Browse all subjects</a>. Are you a tutor? <a href="${R}become-a-mentor.html" style="color:var(--orange);font-weight:700">Apply to mentor</a>.`)}
+    ${secHead('Tutors', 'Specialist tutors, <span class="serif">one to one.</span>', `Don't see your subject? We cover far more. <a href="${R}subjects.html" class="text-link">Browse all subjects</a>. Are you a tutor? <a href="${R}become-a-mentor.html" class="text-link">Apply to mentor</a>.`)}
     <div class="svc-grid three">
       ${TUTORS.map(t => tutorCard(R, t)).join('\n      ')}
     </div>
@@ -201,7 +201,7 @@ ${STATS}
       <h2 class="split" style="margin-top:18px">Made for <span class="serif">students</span> and switchers.</h2>
       <p class="lead reveal">No fixed batches and no pre-recorded videos. You learn at your pace, on the problems that matter to you.</p>
       <div class="chips reveal-group">${c.who.map(l => `<span><i class="dot"></i>${esc(l)}</span>`).join('')}</div>
-      <p class="lead reveal" style="margin:30px 0 0;font-size:15px">Part of our <a href="${R}services/${svc.slug}.html" style="color:var(--orange);font-weight:700">${esc(svc.name)}</a>. See every tool we teach on the <a href="${R}tools.html" style="color:var(--orange);font-weight:700">tools page</a>.</p>
+      <p class="lead reveal" style="margin:30px 0 0;font-size:15px">Part of our <a href="${R}services/${svc.slug}.html" class="text-link">${esc(svc.name)}</a>. See every tool we teach on the <a href="${R}tools.html" class="text-link">tools page</a>.</p>
     </div>
     <div class="recv reveal">
       <h3>How the course works</h3>
@@ -214,7 +214,7 @@ ${PROCESS}
 ${faq(cFaq)}
 <section class="sec" style="padding-bottom:0">
   <div class="wrap">
-    ${secHead('More courses', 'Pair it with <span class="serif">another skill.</span>', `<a href="${R}courses.html" style="color:var(--orange);font-weight:700">All courses</a>`)}
+    ${secHead('More courses', 'Pair it with <span class="serif">another skill.</span>', `<a class="more-link" href="${R}courses.html">All courses</a>`)}
     <div class="chips reveal-group">${COURSES.filter(o => o !== c).map(o => `<a href="${R}courses/${o.slug}.html">${ic(o.icon)}${esc(o.name)} course</a>`).join('')}</div>
   </div>
 </section>
@@ -229,7 +229,7 @@ ${cta(R)}`;
 ${STATS}
 <section class="sec" style="padding-top:40px">
   <div class="wrap">
-    ${secHead('Courses', 'Pick a skill. <span class="serif">Start this week.</span>', `Want a tool that isn't listed? <a href="${R}tools.html" style="color:var(--orange);font-weight:700">See all the tools we teach</a>.`)}
+    ${secHead('Courses', 'Pick a skill. <span class="serif">Start this week.</span>', `Want a tool that isn't listed? <a href="${R}tools.html" class="text-link">See all the tools we teach</a>.`)}
     <div class="svc-grid three">
       ${COURSES.map(c => courseCard(R, c)).join('\n      ')}
     </div>
@@ -258,7 +258,7 @@ ${STATS}
 </section>
 <section class="sec" style="background:#fff">
   <div class="wrap">
-    ${secHead('Most requested', `Popular with students in <span class="serif">${esc(inK(k))}.</span>`, `<a href="${R}services.html" style="color:var(--orange);font-weight:700">View all services</a>`)}
+    ${secHead('Most requested', `Popular with students in <span class="serif">${esc(inK(k))}.</span>`, `<a class="more-link" href="${R}services.html">View all services</a>`)}
     <div class="svc-grid">
       ${k.popular.map(s => svcCard(R, SVC[s], SERVICES.indexOf(SVC[s]))).join('\n      ')}
     </div>
@@ -274,7 +274,7 @@ ${(CITIES[k.slug] || []).length ? `<section class="sec" style="padding-top:0">
 </section>` : ''}
 ${(INST[k.slug] || []).length ? `<section class="sec" style="padding-top:0">
   <div class="wrap">
-    ${secHead('Universities and colleges', `Coaching for students at <span class="serif">your</span> institution.`, `<a href="${R}universities.html" style="color:var(--orange);font-weight:700">All universities and colleges</a>`)}
+    ${secHead('Universities and colleges', `Coaching for students at <span class="serif">your</span> institution.`, `<a class="more-link" href="${R}universities.html">All universities and colleges</a>`)}
     <div class="chips reveal-group">${INST[k.slug].map(o => `<a href="${R}universities/${o[0]}.html">${esc(o[1])}</a>`).join('')}</div>
   </div>
 </section>` : ''}
@@ -282,7 +282,7 @@ ${PROCESS}
 ${faq(kFaq)}
 <section class="sec" style="padding-bottom:0">
   <div class="wrap">
-    ${secHead('Free guides', 'Guides students in <span class="serif">' + esc(inK(k)) + '</span> read most.', `<a href="${R}guides.html" style="color:var(--orange);font-weight:700">All guides</a>`)}
+    ${secHead('Free guides', 'Guides students in <span class="serif">' + esc(inK(k)) + '</span> read most.', `<a class="more-link" href="${R}guides.html">All guides</a>`)}
     ${guideGrid(R, k.guides.map(s => G[s]).slice(0, 3))}
   </div>
 </section>
@@ -335,7 +335,7 @@ ${cta(R)}`;
 </section>
 <section class="sec" style="background:#fff">
   <div class="wrap">
-    ${secHead('How we help', `Support for ${esc(city)} students, <span class="serif">online.</span>`, `<a href="${R}services.html" style="color:var(--orange);font-weight:700">View all services</a>`)}
+    ${secHead('How we help', `Support for ${esc(city)} students, <span class="serif">online.</span>`, `<a class="more-link" href="${R}services.html">View all services</a>`)}
     <div class="svc-grid three">
       ${svcs.map(s => cityCard(R, s, city)).join('\n      ')}
     </div>
@@ -357,7 +357,7 @@ ${PROCESS}
 ${faq(cFaq)}
 <section class="sec" style="padding-bottom:0">
   <div class="wrap">
-    ${secHead('Free guides', 'Popular with students in <span class="serif">' + esc(inK(k)) + '.</span>', `<a href="${R}guides.html" style="color:var(--orange);font-weight:700">All guides</a>`)}
+    ${secHead('Free guides', 'Popular with students in <span class="serif">' + esc(inK(k)) + '.</span>', `<a class="more-link" href="${R}guides.html">All guides</a>`)}
     ${guideGrid(R, k.guides.map(s => G[s]).slice(0, 3))}
     <p class="lead reveal" style="margin:44px 0 16px;font-size:15px">Other cities in ${esc(inK(k))}:</p>
     <div class="chips reveal-group">${others.map(o => `<a href="${R}locations/${k.slug}/${o[0]}.html">${esc(o[1])}</a>`).join('')}<a href="${R}locations/${k.slug}.html">All of ${esc(k.short)}</a></div>
@@ -433,7 +433,7 @@ ${cta(R)}`;
 </section>
 <section class="sec" style="background:#fff">
   <div class="wrap">
-    ${secHead('How we help', `Coaching for ${esc(short)} <span class="serif">students.</span>`, `<a href="${R}services.html" style="color:var(--orange);font-weight:700">View all services</a>`)}
+    ${secHead('How we help', `Coaching for ${esc(short)} <span class="serif">students.</span>`, `<a class="more-link" href="${R}services.html">View all services</a>`)}
     <div class="svc-grid three">
       ${svcs.map(s => instCard(R, s, short)).join('\n      ')}
     </div>
@@ -460,7 +460,7 @@ ${PROCESS}
 ${faq(iFaq)}
 <section class="sec" style="padding-bottom:0">
   <div class="wrap">
-    ${secHead('Free guides', 'Read before your <span class="serif">next deadline.</span>', `<a href="${R}guides.html" style="color:var(--orange);font-weight:700">All guides</a>`)}
+    ${secHead('Free guides', 'Read before your <span class="serif">next deadline.</span>', `<a class="more-link" href="${R}guides.html">All guides</a>`)}
     ${guideGrid(R, ['first-university-assignment', 'masters-dissertation-timeline', 'academic-writing-international-students'].map(s => G[s]))}
     <p class="lead reveal" style="margin:44px 0 16px;font-size:15px">${peers.length ? `Other institutions in ${esc(cityLabel.split(/,| and /)[0])}:` : `More in ${esc(inK(k))}:`}</p>
     <div class="chips reveal-group">${peers.map(o => `<a href="${R}universities/${o[0]}.html">${esc(o[1])}</a>`).join('')}<a href="${cityHref}">${citySlug ? 'Students in ' + esc((CITIES[k.slug].find(c => c[0] === citySlug) || [0, k.short])[1]) : 'Students in ' + esc(inK(k))}</a><a href="${R}universities.html">All universities and colleges</a></div>
@@ -476,7 +476,7 @@ ${cta(R)}`;
     const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Universities']], eyebrow: 'Universities and colleges', h1: 'Support for students at <span class="serif">your</span> university.', lead: 'Independent, one to one assignment coaching, dissertation mentoring, tutoring and software training for bachelor\'s, master\'s, diploma and graduate certificate students at universities and colleges in the UK, Canada, Australia, the USA, the UAE and New Zealand. We are not affiliated with any of the institutions listed.', solo: true, ctas: false })}
 ${COUNTRIES.filter(k => (INST[k.slug] || []).length).map((k, i) => `<section class="sec"${i % 2 ? ' style="background:#fff"' : (i === 0 ? ' style="padding-top:70px"' : '')}>
   <div class="wrap">
-    ${secHead(`${k.flag} ${esc(k.name)}`, `Universities and colleges in <span class="serif">${esc(inK(k))}.</span>`, `<a href="locations/${k.slug}.html" style="color:var(--orange);font-weight:700">Students in ${esc(inK(k))}</a>`)}
+    ${secHead(`${k.flag} ${esc(k.name)}`, `Universities and colleges in <span class="serif">${esc(inK(k))}.</span>`, `<a class="more-link" href="locations/${k.slug}.html">Students in ${esc(inK(k))}</a>`)}
     <div class="chips reveal-group">${INST[k.slug].map(o => `<a href="universities/${o[0]}.html">${esc(o[1])}</a>`).join('')}</div>
   </div>
 </section>`).join('\n')}

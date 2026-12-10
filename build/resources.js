@@ -103,7 +103,7 @@ module.exports = function resources(x, h) {
 ${faq(t.faqs, undefined, R)}
 <section class="sec" style="padding-bottom:0">
   <div class="wrap">
-    ${secHead('Keep going', 'More free <span class="serif">tools.</span>', `<a href="${R}student-tools.html" style="color:var(--orange);font-weight:700">All free tools</a>`)}
+    ${secHead('Keep going', 'More free <span class="serif">tools.</span>', `<a class="more-link" href="${R}student-tools.html">All free tools</a>`)}
     <div class="svc-grid three">${TOOLS.filter(o => o !== t).slice(0, 3).map(o => toolCard(R, o)).join('\n')}</div>
     <p class="lead reveal" style="margin:44px 0 16px;font-size:15px">Related guides:</p>
     <div class="chips reveal-group">${t.guides.map(s => G[s]).filter(Boolean).map(g => `<a href="${R}guides/${g.slug}.html">${ic(g.icon)}${esc(g.title.split(':')[0])}</a>`).join('')}<a href="${R}templates.html">${ic('doc')}Free Word templates</a></div>
@@ -151,7 +151,7 @@ ${cta(R, 'Prefer to work it out <span class="serif">with a mentor?</span>', R + 
 ${faq(fq, undefined, R)}
 <section class="sec" style="padding-bottom:0">
   <div class="wrap">
-    ${secHead('Next steps', 'Turn your idea into a <span class="serif">plan.</span>', `<a href="${R}templates.html" style="color:var(--orange);font-weight:700">Free Word templates</a>`)}
+    ${secHead('Next steps', 'Turn your idea into a <span class="serif">plan.</span>', `<a class="more-link" href="${R}templates.html">Free Word templates</a>`)}
     ${guideGrid(R, t.guides.map(s => G[s]).filter(Boolean))}
     <p class="lead reveal" style="margin:44px 0 16px;font-size:15px">More topic ideas:</p>
     <div class="chips reveal-group">${TOPICS.filter(o => o !== t && o.kind === t.kind).map(o => `<a href="${R}topics/${o.slug}.html">${esc(topicH(o))}</a>`).join('')}<a href="${R}student-tools/dissertation-planner.html">${ic('clock')}Dissertation planner</a></div>
@@ -196,7 +196,7 @@ ${cta(R)}`;
 <section class="sec" style="padding-bottom:0"><div class="wrap"><div class="finder-cta reveal"><span class="gc-ic">${ic('bulb')}</span><div><h3>Not sure which topic to pick?</h3><p>Tell us your course and interests and a mentor will send you 3 tailored topic ideas, free, usually within 24 hours.</p></div><a class="btn btn-primary" href="topic-finder.html">Get 3 free ideas <span class="arr">${ARR}</span></a></div></div></section>
 <section class="sec" id="projects" style="background:#fff">
   <div class="wrap">
-    ${secHead('Engineering and computing', 'Final year project <span class="serif">ideas.</span>', `<a href="guides/final-year-project-ideas.html" style="color:var(--orange);font-weight:700">How to choose a project</a>`)}
+    ${secHead('Engineering and computing', 'Final year project <span class="serif">ideas.</span>', `<a class="more-link" href="guides/final-year-project-ideas.html">How to choose a project</a>`)}
     <div class="svc-grid three">${TOPICS.filter(t => t.kind === 'project').map(t => topicCard(R, t)).join('\n')}</div>
   </div>
 </section>

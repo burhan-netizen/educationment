@@ -703,8 +703,8 @@ const subjChips = R => `<div class="chips reveal-group">${SUBJECTS.map(s => `<a 
 function toolsBlock(R, keys, compact) {
   const groups = keys ? TOOLS.filter(g => keys.includes(g.key)) : TOOLS;
   const head = compact
-    ? `<div class="sec-head"><div><span class="eyebrow">Software & tools</span><h2 class="split">${ALL_TOOLS.length}+ tools, taught by <span class="serif">practitioners.</span></h2></div><p class="lead reveal">Hands-on training in the software your course and career depend on. <a href="${R}tools.html" style="color:var(--orange);font-weight:700">See every tool we teach</a></p></div>`
-    : `<div class="sec-head"><div><span class="eyebrow">Tools we teach</span><h2 class="split">Learn it in the software <span class="serif">you actually use.</span></h2></div><p class="lead reveal">Screen-shared sessions in the tools your course uses, with practice on your own files. <a href="${R}tools.html" style="color:var(--orange);font-weight:700">See all ${ALL_TOOLS.length}+ tools</a></p></div>`;
+    ? `<div class="sec-head"><div><span class="eyebrow">Software & tools</span><h2 class="split">${ALL_TOOLS.length}+ tools, taught by <span class="serif">practitioners.</span></h2></div><p class="lead reveal">Hands-on training in the software your course and career depend on. <a href="${R}tools.html" class="more-link">See every tool we teach</a></p></div>`
+    : `<div class="sec-head"><div><span class="eyebrow">Tools we teach</span><h2 class="split">Learn it in the software <span class="serif">you actually use.</span></h2></div><p class="lead reveal">Screen-shared sessions in the tools your course uses, with practice on your own files. <a href="${R}tools.html" class="more-link">See all ${ALL_TOOLS.length}+ tools</a></p></div>`;
   const body = compact ? toolMarquee(R) : `<div class="tool-groups reveal-group">${groups.map(g => `<div class="tg"><div class="tg-h"><span class="tg-ic">${ic(g.icon)}</span><div><h3>${esc(g.name)}</h3><p>${esc(g.blurb)}</p></div></div><div class="tl-grid">${g.items.map(t => toolTile(R, t)).join('')}</div></div>`).join('')}</div>`;
   return `<section class="sec tools-sec">
   <div class="wrap">
@@ -772,7 +772,7 @@ function svcGuides(R, s) {
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow">Free guides</span><h2 class="split">Start with a <span class="serif">free guide.</span></h2></div>
-      <p class="lead reveal"><a href="${R}guides.html" style="color:var(--orange);font-weight:700">All free guides</a></p>
+      <p class="lead reveal"><a href="${R}guides.html" class="more-link">All free guides</a></p>
     </div>
     <div class="svc-grid three">
       ${list.map(g => guideCard(R, g)).join('\n      ')}
@@ -825,7 +825,7 @@ ${faq([...s.faqs, ...GENERAL_FAQ.slice(0, 3)])}
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow">Related services</span><h2 class="split">Students also <span class="serif">explore.</span></h2></div>
-      <p class="lead reveal"><a href="${R}services.html" style="color:var(--orange);font-weight:700">View all services</a></p>
+      <p class="lead reveal"><a href="${R}services.html" class="more-link">View all services</a></p>
     </div>
     <div class="svc-grid three">
       ${related.map((o) => svcCard(R, o, SERVICES.indexOf(o))).join('\n      ')}
@@ -908,7 +908,7 @@ ${STATS}
 ${toolsBlock(R, null)}
 <section class="sec" style="padding-top:0">
   <div class="wrap">
-    <p class="lead reveal" style="margin:0 0 16px;font-size:15px">Prefer a structured course? <a href="courses.html" style="color:var(--orange);font-weight:700">See all software courses</a></p>
+    <p class="lead reveal" style="margin:0 0 16px;font-size:15px">Prefer a structured course? <a href="courses.html" class="more-link">See all software courses</a></p>
     <div class="chips reveal-group">${COURSES.map(c => `<a href="courses/${c.slug}.html">${ic(c.icon)}${esc(c.name)} course</a>`).join('')}</div>
   </div>
 </section>
@@ -977,7 +977,7 @@ ${cta(R)}`;
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow">What your students get</span><h2 class="split">Real skills, <span class="serif">not shortcuts.</span></h2></div>
-      <p class="lead reveal">Every service your students can access through a partnership. <a href="services.html" style="color:var(--orange);font-weight:700">See all services</a></p>
+      <p class="lead reveal">Every service your students can access through a partnership. <a href="services.html" class="more-link">See all services</a></p>
     </div>
     <div class="svc-grid three">
       ${[MAIN_SVC[6], MAIN_SVC[1], MAIN_SVC[3], MAIN_SVC[4], MAIN_SVC[5], MAIN_SVC[8]].map((o, i) => svcCard(R, o, i)).join('\n      ')}

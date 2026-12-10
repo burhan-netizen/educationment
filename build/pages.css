@@ -632,3 +632,17 @@ footer{color:rgba(255,255,255,.72)}
 .finder-cta>div{flex:1}
 @media (max-width:900px){.lf-wrap{grid-template-columns:1fr}.lf-side{position:static}.finder-cta{flex-direction:column;align-items:flex-start}}
 @media (max-width:640px){.lead-card{padding:22px 18px;border-radius:20px}.lf-grid{grid-template-columns:1fr}.kit{padding:18px}}
+/* premium "see all" links */
+.more-link{display:inline-flex;align-items:center;gap:12px;padding:8px 8px 8px 20px;border-radius:999px;background:#fff;color:var(--ink)!important;font-weight:700!important;font-size:14.5px;letter-spacing:-.005em;line-height:1.2;white-space:nowrap;text-decoration:none;box-shadow:inset 0 0 0 1px rgba(14,42,85,.12),0 10px 24px -16px rgba(5,15,39,.45);transition:transform .35s var(--ease),box-shadow .35s,color .25s;vertical-align:middle}
+.more-link::after{content:'';width:30px;height:30px;flex:none;border-radius:50%;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:0 6px 14px -6px rgba(245,124,31,.8);transition:transform .45s var(--ease)}
+.more-link:hover{transform:translateY(-2px);color:var(--orange)!important;box-shadow:inset 0 0 0 1px rgba(245,124,31,.45),0 16px 30px -16px rgba(5,15,39,.5)}
+.more-link:hover::after{transform:translateX(3px) rotate(-8deg)}
+p .more-link{display:flex;width:max-content;max-width:100%;margin:14px 0 0}
+.text-link{color:var(--orange);font-weight:700;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .35s var(--ease)}
+.text-link:hover{background-size:100% 1.5px}
+/* dark menu version */
+.mega .res-col a.rl-all{align-self:flex-start;width:max-content!important;margin:10px 0 0 6px;padding:7px 7px 7px 16px!important;gap:10px!important;border-radius:999px;color:#fff!important;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:background .3s,box-shadow .3s}
+.mega .res-col a.rl-all svg{box-sizing:content-box;width:12px!important;height:12px!important;padding:7px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#ff9a4d);color:#fff;box-shadow:0 6px 14px -6px rgba(245,124,31,.9);transition:transform .45s var(--ease)}
+.mega .res-col a.rl-all:hover{background:rgba(255,255,255,.11);box-shadow:inset 0 0 0 1px rgba(255,154,77,.55)}
+.mega .res-col a.rl-all:hover svg{transform:translateX(3px)}
+@media (max-width:640px){.more-link{white-space:normal}}
