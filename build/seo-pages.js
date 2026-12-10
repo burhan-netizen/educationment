@@ -90,6 +90,12 @@ ${GROUPS.map(([name, slugs], i) => `<section class="sec"${i % 2 ? ' style="backg
     ${guideGrid(R, slugs.map(s => G[s]))}
   </div>
 </section>`).join('\n')}
+<section class="sec" style="background:#fff">
+  <div class="wrap">
+    ${secHead('Also free', 'Tools, templates and topic <span class="serif">ideas.</span>', '')}
+    <div class="chips reveal-group"><a href="student-tools.html">${ic('sigma')}Free student tools</a><a href="templates.html">${ic('doc')}Free Word templates</a><a href="topics.html">${ic('bulb')}Dissertation topics and project ideas</a><a href="student-tools/reference-generator.html">${ic('quote')}Reference generator</a><a href="student-tools/cgpa-to-percentage.html">${ic('chart')}CGPA to percentage</a></div>
+  </div>
+</section>
 ${cta(R, 'Stuck even with the guide? <span class="serif">Talk to a mentor.</span>', 'contact.html#quote')}`;
     page('guides.html', R, 'Free Study Guides: Dissertations, Referencing, Research and Careers | EducationMent', 'Free guides on how to write a dissertation, literature review and research proposal, Harvard and APA referencing, SPSS and thematic analysis, final year project ideas, viva questions, SOPs and ATS resumes.', { path: '/guides', priority: 0.85,
       ld: [crumbLD([['Home', '/'], ['Guides', '/guides']]), { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'EducationMent free study guides', url: SITE + '/guides', hasPart: GUIDES.map(g => ({ '@type': 'Article', headline: g.title, url: `${SITE}/guides/${g.slug}` })) }] }, 'guides', 'contact.html#quote', body);
@@ -566,4 +572,5 @@ ${cta(R, 'Ready to <span class="serif">mentor online?</span>', '#apply').replace
     page('become-a-mentor.html', R, 'Online Tutoring Jobs: Become an Online Tutor and Mentor | EducationMent', 'Online tutoring jobs for subject experts, researchers and software trainers. Tutor university students part time from home, one to one, in maths, statistics, nursing, coding, Power BI, AutoCAD and more.', { path: '/become-a-mentor', priority: 0.7,
       ld: [crumbLD([['Home', '/'], ['Become a mentor', '/become-a-mentor']]), faqLD(MFAQ)] }, 'mentor', 'contact.html#quote', body);
   }
+  require('./resources.js')(x, { page, secHead, guideGrid, G });
 };

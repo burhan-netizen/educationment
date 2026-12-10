@@ -510,7 +510,7 @@ function header(R, active, quoteHref) {
   </div>
 </header>
 <div class="mobile-menu" aria-hidden="true">
-  <a href="${R}services.html">Services</a><a href="${R}services.html#india">India programmes</a><a href="${R}tools.html">Tools</a><a href="${R}courses.html">Courses</a><a href="${R}guides.html">Free guides</a><a href="${R}subjects.html">Subjects</a><a href="${R}tutors.html">Find a tutor</a><a href="${R}partners.html">Partners</a><a href="${R}become-a-mentor.html">Become a mentor</a><a href="${R}about.html">About</a><a href="${R}contact.html">Contact</a>
+  <a href="${R}services.html">Services</a><a href="${R}services.html#india">India programmes</a><a href="${R}tools.html">Tools</a><a href="${R}courses.html">Courses</a><a href="${R}guides.html">Free guides</a><a href="${R}student-tools.html">Free tools</a><a href="${R}topics.html">Topic ideas</a><a href="${R}subjects.html">Subjects</a><a href="${R}tutors.html">Find a tutor</a><a href="${R}partners.html">Partners</a><a href="${R}become-a-mentor.html">Become a mentor</a><a href="${R}about.html">About</a><a href="${R}contact.html">Contact</a>
   <a href="${quoteHref}" class="btn btn-primary">Book a free consultation</a>
 </div>
 <!--/HEADER-->`;
@@ -527,7 +527,7 @@ function footer(R) {
       </div>
       <div><h4>Services</h4><ul>${SERVICES.map(s => `<li><a href="${R}services/${s.slug}.html">${esc(s.menu)}</a></li>`).join('')}</ul></div>
       <div><h4>Subjects</h4><ul>${SUBJECTS.map(s => `<li><a href="${R}subjects/${s.slug}.html">${esc(s.name === 'International Business Management' ? 'International Business' : s.name)}</a></li>`).join('')}</ul></div>
-      <div><h4>Company</h4><ul><li><a href="${R}about.html">About us</a></li><li><a href="${R}tools.html">Tools we teach</a></li><li><a href="${R}courses.html">Software courses</a></li><li><a href="${R}tutors.html">Find a tutor</a></li><li><a href="${R}guides.html">Free study guides</a></li><li><a href="${R}universities.html">Universities we support</a></li><li><a href="${R}partners.html">Partner with us</a></li><li><a href="${R}become-a-mentor.html">Become a mentor</a></li><li><a href="${R}index.html#process">How it works</a></li><li><a href="${R}index.html#why">Why us</a></li><li><a href="${R}contact.html">Contact</a></li><li><a href="${R}privacy.html">Privacy policy</a></li><li><a href="${R}terms.html">Terms and conditions</a></li><li><a href="${R}academic-integrity.html">Academic integrity</a></li><li><a href="${R}refund-policy.html">Refund policy</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="${R}about.html">About us</a></li><li><a href="${R}tools.html">Tools we teach</a></li><li><a href="${R}courses.html">Software courses</a></li><li><a href="${R}tutors.html">Find a tutor</a></li><li><a href="${R}guides.html">Free study guides</a></li><li><a href="${R}student-tools.html">Free student tools</a></li><li><a href="${R}templates.html">Free templates</a></li><li><a href="${R}topics.html">Dissertation topics</a></li><li><a href="${R}universities.html">Universities we support</a></li><li><a href="${R}partners.html">Partner with us</a></li><li><a href="${R}become-a-mentor.html">Become a mentor</a></li><li><a href="${R}index.html#process">How it works</a></li><li><a href="${R}index.html#why">Why us</a></li><li><a href="${R}contact.html">Contact</a></li><li><a href="${R}privacy.html">Privacy policy</a></li><li><a href="${R}terms.html">Terms and conditions</a></li><li><a href="${R}academic-integrity.html">Academic integrity</a></li><li><a href="${R}refund-policy.html">Refund policy</a></li></ul></div>
       <div class="f-contact"><h4>Talk to us</h4>
         <a href="#">${WA}WhatsApp: add number</a>
         <a href="#">${ic('mail', 2)}Email: add address</a>
@@ -1396,6 +1396,12 @@ ${TUTORS.map(t => `* [Online ${t.name.toLowerCase()}](${SITE}/tutors/${t.slug}):
 ## Software courses
 
 ${COURSES.map(c => `* [${c.name} course](${SITE}/courses/${c.slug}): ${c.modules.map(m => m[0]).slice(0, 4).join(', ')}`).join('\n')}
+
+## Free tools, templates and topic ideas
+
+* [Free student tools](${SITE}/student-tools): CGPA to percentage converter, SGPA to CGPA calculator, UK degree classification calculator, WAM and GPA calculator (Australia), Harvard and APA reference generator, dissertation timeline planner, word count to pages converter
+* [Free Word templates](${SITE}/templates): dissertation template, research proposal template, literature review matrix, ATS-friendly CV template
+* [Dissertation topics and final year project ideas](${SITE}/topics): business, marketing, HRM, finance, nursing, psychology, education, law, computer science, and CSE, ECE, mechanical and civil engineering project ideas
 
 ## Locations
 

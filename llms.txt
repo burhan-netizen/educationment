@@ -89,6 +89,12 @@ Key facts:
 * [Cybersecurity course](https://educationment.com/courses/cybersecurity-course): Networking, Linux, Security fundamentals, Ethical hacking
 * [Web Development course](https://educationment.com/courses/web-development-course): HTML and CSS, JavaScript, React, Back end
 
+## Free tools, templates and topic ideas
+
+* [Free student tools](https://educationment.com/student-tools): CGPA to percentage converter, SGPA to CGPA calculator, UK degree classification calculator, WAM and GPA calculator (Australia), Harvard and APA reference generator, dissertation timeline planner, word count to pages converter
+* [Free Word templates](https://educationment.com/templates): dissertation template, research proposal template, literature review matrix, ATS-friendly CV template
+* [Dissertation topics and final year project ideas](https://educationment.com/topics): business, marketing, HRM, finance, nursing, psychology, education, law, computer science, and CSE, ECE, mechanical and civil engineering project ideas
+
 ## Locations
 
 * [Universities and colleges](https://educationment.com/universities): independent coaching for students at universities and colleges across the UK, Canada, Australia, USA, UAE and New Zealand (not affiliated)

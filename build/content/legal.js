@@ -87,13 +87,15 @@ module.exports = { UPDATED, PAGES: [
         ['<b>Enquiry details:</b> your name, email address or WhatsApp number, subject, level, the service you are interested in, your deadline and anything you choose to tell us in your message.',
           '<b>Session details:</b> your course, goals, availability and time zone, and the files you share for feedback, such as drafts, datasets or code.',
           '<b>Payment details:</b> confirmation of payments, amounts and invoices. Card and bank details are handled by the payment provider and are not stored by us.',
+          '<b>Template downloads:</b> your name, email or WhatsApp number, study level and whether you would like occasional study tips, when you request our free templates.',
           '<b>Mentor applications:</b> if you apply to teach, your name, contact details, qualifications, experience and any CV you send.',
           '<b>Messages:</b> the emails and WhatsApp messages you exchange with us and your mentor.',
           '<b>Technical information:</b> our hosting provider automatically records basic technical data, such as IP address, browser type and pages requested, to deliver the website securely.'],
         'We do not ask for sensitive information, such as health details, and ask you not to include it in files you share unless it is needed for your work. Please never send us your university passwords.',
       ]],
       ['3. How we use your information', [
-        ['to reply to your enquiry and give you a quote', 'to match you with a suitable mentor and schedule sessions', 'to deliver sessions and give feedback on your own work', 'to take payments, issue invoices and keep accounts', 'to assess applications from people who want to teach with us', 'to keep the website secure and working properly', 'to meet our legal obligations and handle complaints'],
+        ['to reply to your enquiry and give you a quote', 'to match you with a suitable mentor and schedule sessions', 'to deliver sessions and give feedback on your own work', 'to take payments, issue invoices and keep accounts', 'to send you the free templates you request and, only if you ask, occasional study tips',
+          'to assess applications from people who want to teach with us', 'to keep the website secure and working properly', 'to meet our legal obligations and handle complaints'],
         'We do not sell your personal information, use it for advertising profiles, or send marketing messages unless you ask to hear from us. You can opt out of any optional messages at any time.',
       ]],
       ['4. Our legal reasons for using it', [
@@ -110,7 +112,7 @@ module.exports = { UPDATED, PAGES: [
         'We work with students and mentors in several countries, and our providers may store data outside the country where you live. Where the law requires it, we use appropriate safeguards, such as standard contractual clauses offered by our providers.',
       ]],
       ['7. How long we keep it', [
-        ['Enquiries that do not lead to a booking: up to 12 months.', 'Files you share for feedback: deleted within 90 days after your sessions end, or sooner if you ask.', 'Student records and messages: up to 3 years after your last session, so we can support you again and deal with any questions.', 'Payment and invoice records: as long as tax and accounting laws require, usually up to 8 years.', 'Mentor applications: up to 12 months if unsuccessful.'],
+        ['Enquiries that do not lead to a booking: up to 12 months.', 'Files you share for feedback: deleted within 90 days after your sessions end, or sooner if you ask.', 'Student records and messages: up to 3 years after your last session, so we can support you again and deal with any questions.', 'Payment and invoice records: as long as tax and accounting laws require, usually up to 8 years.', 'Mentor applications: up to 12 months if unsuccessful.', 'Template download requests: up to 24 months, or until you ask us to delete them or opt out of study tips.'],
       ]],
       ['8. Keeping it safe', [
         'We limit access to people who need it, use secure, password-protected accounts with reputable providers, and ask mentors to delete your files once they no longer need them. No online service is completely secure, so please tell us at once if you think your information has been put at risk.',
@@ -121,7 +123,7 @@ module.exports = { UPDATED, PAGES: [
         'To use any of these rights, email [email address]. We will reply within one month. You can also complain to your local regulator, for example the Information Commissioner\'s Office (ICO) in the UK, the Data Protection Board of India, the Office of the Australian Information Commissioner, or the Office of the Privacy Commissioner of Canada or New Zealand, but we would appreciate the chance to resolve your concern first.',
       ]],
       ['10. Cookies and similar technology', [
-        'Our website does not use advertising or analytics cookies. It uses your browser\'s session storage only to remember that you have already seen the opening animation during your visit; this is cleared when you close the tab. Our hosting provider may use strictly necessary technical data to deliver pages securely.',
+        'Our website does not use advertising or analytics cookies. It uses your browser\'s session storage to remember that you have already seen the opening animation during your visit, which is cleared when you close the tab, and local storage to remember that you have already unlocked our free templates, so you are not asked again. Our free student tools, such as the grade calculators and reference generator, run entirely in your browser and do not send what you type to us. Our hosting provider may use strictly necessary technical data to deliver pages securely.',
         'If we add analytics or other optional cookies in future, we will update this policy and ask for your consent where the law requires it.',
       ]],
       ['11. Children', [
