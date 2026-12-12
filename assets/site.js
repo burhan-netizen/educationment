@@ -292,9 +292,16 @@ $$('.has-mega').forEach(li=>{
   const top=$('a',li); if(top){ top.setAttribute('aria-haspopup','true'); top.setAttribute('aria-expanded','false'); }
   let t; const open=()=>{ clearTimeout(t); $$('.has-mega.open').forEach(o=>{ if(o!==li){ o.classList.remove('open'); $('a',o).setAttribute('aria-expanded','false'); } }); li.classList.add('open'); top && top.setAttribute('aria-expanded','true'); };
   const close=()=>{ t=setTimeout(()=>{ li.classList.remove('open'); top && top.setAttribute('aria-expanded','false'); },140); };
-  li.addEventListener('pointerenter',open); li.addEventListener('pointerleave',close);
+  // Hover opens/closes for a real mouse only. A finger also fires pointerenter/pointerleave, and the leave
+  // on lift used to shut the menu straight away, so touch uses tap-to-open instead (see click below).
+  li.addEventListener('pointerenter',e=>{ if(e.pointerType!=='touch') open(); }); li.addEventListener('pointerleave',e=>{ if(e.pointerType!=='touch') close(); });
+  let touched=false, wasOpen=false; li.addEventListener('pointerdown',e=>{ touched=e.pointerType==='touch'; wasOpen=li.classList.contains('open'); });
+  // First tap on the top link opens the menu instead of leaving the page; a second tap follows the link.
+  top && top.addEventListener('click',e=>{ if(touched && !wasOpen){ e.preventDefault(); open(); } });
   li.addEventListener('focusin',open); li.addEventListener('focusout',e=>{ if(!li.contains(e.relatedTarget)){ li.classList.remove('open'); top && top.setAttribute('aria-expanded','false'); } });
 });
+// A tap outside an open menu closes it.
+document.addEventListener('pointerdown',e=>{ $$('.has-mega.open').forEach(o=>{ if(!o.contains(e.target)){ o.classList.remove('open'); $('a',o).setAttribute('aria-expanded','false'); } }); });
 addEventListener('keydown',e=>{ if(e.key==='Escape'){ $$('.has-mega.open').forEach(o=>o.classList.remove('open')); if(document.body.classList.contains('menu-open')) setMenu(false); } });
 
 /* ---------- hero dot grid (animated on desktop, still on phones) ---------- */
