@@ -768,3 +768,15 @@ addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passi
   }
   apply();
 })();
+
+/* universities directory: type tabs and a search box filter the city groups in place */
+(function(){
+  [].forEach.call(document.querySelectorAll('[data-udir]'),function(d){
+    var inp=d.querySelector('input'), tabs=[].slice.call(d.querySelectorAll('.ud-tabs button')), groups=[].slice.call(d.querySelectorAll('.ud-g')), none=d.querySelector('.ud-none'), t='all';
+    function run(){ var q=inp.value.trim().toLowerCase(), any=false;
+      groups.forEach(function(g){ var n=0; [].forEach.call(g.querySelectorAll('li'),function(li){ var ok=(t==='all'||li.dataset.t===t)&&(!q||li.dataset.q.indexOf(q)>-1||g.querySelector('h3').textContent.toLowerCase().indexOf(q)>-1); li.hidden=!ok; if(ok) n++; }); g.hidden=!n; var c=g.querySelector('h3 span'); if(c) c.textContent=n; if(n) any=true; });
+      [].forEach.call(d.querySelectorAll('.ud-small'),function(w){ w.hidden=!w.querySelector('.ud-g:not([hidden])'); }); none.hidden=any; if(window.ScrollTrigger) ScrollTrigger.refresh(); }
+    inp.addEventListener('input',run);
+    tabs.forEach(function(b){ b.addEventListener('click',function(){ t=b.dataset.t; tabs.forEach(function(x){ var on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); }); run(); }); });
+  });
+})();

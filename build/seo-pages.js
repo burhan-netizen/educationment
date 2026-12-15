@@ -471,13 +471,27 @@ ${cta(R)}`;
       ld: [{ ...serviceLD(title, lead, p), audience: { '@type': 'EducationalAudience', educationalRole: 'student', audienceType: `Students at ${name}` } },
         crumbLD([['Home', '/'], ['Universities', '/universities'], [short, p]]), faqLD(iFaq)] }, '', '#quote', body);
   }));
+  // universities page: one directory per country, grouped by city, with a search box and type filters
+  const TYPE_LBL = { campus: 'City campus', branch: 'Branch campus', college: 'College', private: 'Private' };
+  const TYPE_TAB = t => (t === 'campus' || t === 'branch') ? 'campus' : (t === 'college' || t === 'private') ? 'college' : 'uni';
+  const uniDir = (k, list) => {
+    const firstCity = c => /^London, Ontario/.test(c) ? 'London, Ontario' : /^Sydney, Nova Scotia/.test(c) ? 'Sydney, Nova Scotia' : /^(Multiple campuses|London and other cities)$/.test(c) ? '' : c.split(/,\s*| and /)[0].replace(/^near /, '');
+    const groups = new Map();
+    list.forEach(o => { const c = firstCity(o[3] || ''); const g = groups.get(c) || []; g.push(o); groups.set(c, g); });
+    const big = [...groups].filter(([c, g]) => c && g.length > 1).sort((x, y) => y[1].length - x[1].length || x[0].localeCompare(y[0]));
+    const rest = [...groups].filter(([c, g]) => !c || g.length === 1).flatMap(([, g]) => g).sort((x, y) => x[1].localeCompare(y[1]));
+    const tabs = [['all', 'All'], ['uni', 'Main campuses'], ['campus', 'City and branch campuses'], ['college', 'Colleges and private']].filter(([t]) => t === 'all' || list.some(o => TYPE_TAB(o[5]) === t));
+    const row = (o, showCity) => { const tag = TYPE_LBL[o[5]] ? '<em>' + TYPE_LBL[o[5]] + '</em>' : ''; const inner = '<span class="ud-n">' + esc(o[1]) + '</span>' + (showCity ? '<span class="ud-c">' + esc(showCity ? o[3] : '') + '</span>' : '') + tag; const attrs = ' data-t="' + TYPE_TAB(o[5]) + '" data-q="' + esc((o[1] + ' ' + o[2] + ' ' + (o[3] || '')).toLowerCase()) + '"'; return LIVE.has(o[0]) ? '<li' + attrs + '><a href="universities/' + o[0] + '.html">' + inner + '<i>' + ARR + '</i></a></li>' : '<li' + attrs + '><span class="ud-row">' + inner + '<i aria-hidden="true"></i></span></li>'; };
+    const block = (title, g, showCity) => '<div class="ud-g' + (g.length > 8 ? ' wide' : '') + '"><h3>' + esc(title) + ' <span>' + g.length + '</span></h3><ul>' + g.map(o => row(o, showCity)).join('') + '</ul></div>';
+    return '<div class="udir" data-udir>\n      <div class="ud-bar"><label class="ud-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr-only">Find your university in ' + esc(inK(k)) + '</span><input type="search" placeholder="Find your university or city" autocomplete="off"></label><div class="ud-tabs" role="group" aria-label="Filter by type">' + tabs.map(([t, l], i) => '<button type="button" data-t="' + t + '"' + (i === 0 ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + l + '</button>').join('') + '</div></div>\n      <div class="ud-cols">' + big.filter(([, g]) => g.length > 8).map(([c, g]) => block(c, g, false)).join('') + '<div class="ud-small">' + big.filter(([, g]) => g.length <= 8).map(([c, g]) => block(c, g, false)).join('') + '</div>' + (rest.length ? block(big.length ? 'Other cities' : 'All cities', rest, true) : '') + '</div>\n      <p class="ud-none" hidden>No match in ' + esc(inK(k)) + '. We support many more institutions: <a href="contact.html#quote">ask us about yours</a>.</p>\n    </div>';
+  };
   {
     const R = '';
     const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Universities']], eyebrow: 'Universities and colleges', h1: 'Support for students at <span class="serif">your</span> university.', lead: 'Independent, one to one assignment coaching, dissertation mentoring, tutoring and software training for bachelor\'s, master\'s, diploma and graduate certificate students at universities and colleges in the UK, Canada, Australia, the USA, the UAE and New Zealand. We are not affiliated with any of the institutions listed.', solo: true, ctas: false })}
 ${COUNTRIES.filter(k => (INST[k.slug] || []).length).map((k, i) => `<section class="sec"${i % 2 ? ' style="background:#fff"' : (i === 0 ? ' style="padding-top:70px"' : '')}>
   <div class="wrap">
     ${secHead(`${k.flag} ${esc(k.name)}`, `Universities and colleges in <span class="serif">${esc(inK(k))}.</span>`, `<a class="more-link" href="locations/${k.slug}.html">Students in ${esc(inK(k))}</a>`)}
-    <div class="chips uni-chips reveal-group">${(INST_ALL[k.slug] || []).map(o => LIVE.has(o[0]) ? `<a href="universities/${o[0]}.html">${esc(o[1])}</a>` : `<span>${esc(o[1])}</span>`).join('')}</div>
+    ${uniDir(k, INST_ALL[k.slug] || [])}
     <p class="uni-count">${(INST_ALL[k.slug] || []).length} universities and colleges in ${esc(inK(k))}, and more on request.</p>
   </div>
 </section>`).join('\n')}
