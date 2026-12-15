@@ -646,7 +646,7 @@ addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passi
   if(!cards.length) return;
   var ease='expo.out';
   cards.forEach(function(c){
-    gsap.set(c,{opacity:0,y:30});
+    gsap.set(c,{opacity:0});
     gsap.set(c.querySelector('.stile-img'),{clipPath:'inset(0 100% 0 0 round 0px)'});
     gsap.set(c.querySelector('.stile-ph'),{scale:1.18});
     gsap.set(c.querySelector('.emo'),{opacity:0,scale:.7});
@@ -655,8 +655,8 @@ addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passi
   });
   ScrollTrigger.batch(cards,{start:'top 88%',once:true,onEnter:function(batch){
     batch.forEach(function(c,i){
-      var tl=gsap.timeline({delay:i*.09,onComplete:function(){gsap.set([c,c.querySelector('.stile-img'),c.querySelector('.stile-ph'),c.querySelector('.emo'),c.querySelector('h3')].concat([].slice.call(c.querySelectorAll('li'))),{clearProps:'opacity,transform,clipPath'});}});
-      tl.to(c,{opacity:1,y:0,duration:1,ease:ease},0)
+      var tl=gsap.timeline({delay:i*.09,onComplete:function(){gsap.set(c,{clearProps:'opacity'});gsap.set([c.querySelector('.stile-img'),c.querySelector('.stile-ph'),c.querySelector('.emo'),c.querySelector('h3')].concat([].slice.call(c.querySelectorAll('li'))),{clearProps:'opacity,transform,clipPath'});}});
+      tl.to(c,{opacity:1,duration:.8,ease:'power2.out'},0)
         .to(c.querySelector('.stile-img'),{clipPath:'inset(0 0% 0 0 round 0px)',duration:1.15,ease:'expo.inOut'},.05)
         .to(c.querySelector('.stile-ph'),{scale:1,duration:1.8,ease:ease},.05)
         .to(c.querySelector('h3'),{opacity:1,y:0,duration:.9,ease:ease},.3)
@@ -664,4 +664,24 @@ addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passi
         .to(c.querySelector('.emo'),{opacity:1,scale:1,duration:.8,ease:'back.out(2.2)'},.7);
     });
   }});
+})();
+
+/* subject cards stack: each row sticks under the header and the next row slides over it; covered rows ease back a little */
+(function(){
+  if(!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var grid=document.querySelector('.stile-grid.stack'); if(!grid) return;
+  var cards=[].slice.call(grid.querySelectorAll('.stile'));
+  ScrollTrigger.matchMedia({
+    '(min-width:901px)':function(){ setup(2); },
+    '(max-width:900px)':function(){ setup(1); }
+  });
+  function setup(cols){
+    var rows=Math.ceil(cards.length/cols), last=cards[(rows-1)*cols];
+    cards.forEach(function(c,i){
+      var r=Math.floor(i/cols); if(r>=rows-1) return;
+      var next=cards[(r+1)*cols];
+      gsap.fromTo(c,{scale:1,filter:'brightness(1)'},{scale:1-.04*(rows-1-r)/(rows-1)-.02,filter:'brightness(.96)',ease:'none',immediateRender:false,
+        scrollTrigger:{trigger:next,start:'top 85%',endTrigger:last,end:'top 30%',scrub:.6}});
+    });
+  }
 })();

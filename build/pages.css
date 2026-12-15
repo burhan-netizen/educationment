@@ -985,3 +985,10 @@ mark.pai{display:inline;padding:.08em .38em;border-radius:8px;color:#fff;font-we
 .stile:hover li:nth-child(2){transition-delay:.04s}.stile:hover li:nth-child(3){transition-delay:.08s}.stile:hover li:nth-child(4){transition-delay:.12s}.stile:hover li:nth-child(5){transition-delay:.16s}.stile:hover li:nth-child(6){transition-delay:.2s}
 .stile:hover li.more{background:var(--orange);color:#fff}
 @media (prefers-reduced-motion:reduce){.stile-ph,.stile-img .emo,.stile li{transition:none}.stile:hover .stile-ph{transform:none}}
+
+/* ===== subject cards stack (Dec 2026): rows stick under the header and pile up; a sliver of each covered row stays visible ===== */
+.stile-grid.stack{align-items:start;padding-bottom:12px}
+.stile-grid.stack .stile{position:sticky;top:calc(96px + var(--r)*14px);transform-origin:50% 0;will-change:transform;box-shadow:0 0 0 1px var(--line),0 -14px 34px -22px rgba(8,26,58,.28)}
+.stile-grid.stack .stile:hover{transform:none}
+@media (max-width:900px){.stile-grid.stack .stile{top:calc(80px + var(--n)*9px)}}
+@media (prefers-reduced-motion:reduce){.stile-grid.stack .stile{position:relative;top:auto}}
