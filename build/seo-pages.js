@@ -474,7 +474,7 @@ ${cta(R)}`;
   // universities page: one directory per country, grouped by city, with a search box and type filters
   const TYPE_LBL = { campus: 'City campus', branch: 'Branch campus', college: 'College', private: 'Private' };
   const WORLD = require('./content/world-dots.js');
-  const UM_LL = { uk: [53.5, -2], canada: [50, -97], australia: [-26, 134], usa: [39, -98], uae: [24.4, 54.4], 'new-zealand': [-41, 174] };
+  const UM_LL = { uk: [53.5, -2], canada: [50, -97], australia: [-26, 134], usa: [39, -98], uae: [24.4, 54.4], 'new-zealand': [-41, 174], europe: [48.5, 10], india: [22, 79] };
   require('fs').writeFileSync(require('path').join(__dirname, '..', 'assets', 'world-dots.json'), JSON.stringify({ W: WORLD.W, H: WORLD.H, d: WORLD.dots.map(([x, y, c]) => [x, y, c ? Object.keys(UM_LL).indexOf(c) + 1 : 0]) }));
   const TYPE_TAB = t => (t === 'campus' || t === 'branch') ? 'campus' : (t === 'college' || t === 'private') ? 'college' : 'uni';
   const uniDir = (k, list) => {
@@ -496,17 +496,17 @@ ${cta(R)}`;
     const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Universities']], eyebrow: 'Universities and colleges', h1: 'Support for students at <span class="serif">your</span> university.', lead: 'Independent, one to one assignment coaching, dissertation mentoring, tutoring and software training for bachelor\'s, master\'s, diploma and graduate certificate students at universities and colleges in the UK, Canada, Australia, the USA, the UAE and New Zealand. We are not affiliated with any of the institutions listed.', solo: true, ctas: false })}
 <section class="sec unis" style="padding-top:70px">
   <div class="wrap">
-    <div class="um-stage" aria-hidden="true"><canvas class="um-map"></canvas><div class="um-pins">${COUNTRIES.filter(k => (INST[k.slug] || []).length).map(k => { const ll = UM_LL[k.slug] || [0, 0]; return '<span class="um-pin" data-c="' + k.slug + '" style="left:' + ((ll[1] + 180) / 360 * 100).toFixed(2) + '%;top:' + ((WORLD.LAT0 - ll[0]) / 360 * WORLD.W / WORLD.H * 100).toFixed(2) + '%"><i></i><b>' + esc(k.short) + '</b></span>'; }).join('')}</div></div>
+    <div class="um-stage" aria-hidden="true"><canvas class="um-map"></canvas><div class="um-pins">${COUNTRIES.filter(k => (INST_ALL[k.slug] || []).length).map(k => { const ll = UM_LL[k.slug] || [0, 0]; return '<span class="um-pin" data-c="' + k.slug + '" style="left:' + ((ll[1] + 180) / 360 * 100).toFixed(2) + '%;top:' + ((WORLD.LAT0 - ll[0]) / 360 * WORLD.W / WORLD.H * 100).toFixed(2) + '%"><i></i><b>' + esc(k.short) + '</b></span>'; }).join('')}</div></div>
     <div class="uw-bar">
       <label class="ud-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr-only">Find your university</span><input type="search" placeholder="Search any university or city" autocomplete="off"></label>
-      <div class="uw-tabs" role="group" aria-label="Countries">${COUNTRIES.filter(k => (INST[k.slug] || []).length).map((k, i) => '<button type="button" data-c="' + k.slug + '" aria-pressed="' + (i ? 'false' : 'true') + '"' + (i ? '' : ' class="on"') + '>' + esc(k.short) + ' <span class="n">' + (INST_ALL[k.slug] || []).length + '</span></button>').join('')}</div>
+      <div class="uw-tabs" role="group" aria-label="Countries">${COUNTRIES.filter(k => (INST_ALL[k.slug] || []).length).map((k, i) => '<button type="button" data-c="' + k.slug + '" aria-pressed="' + (i ? 'false' : 'true') + '"' + (i ? '' : ' class="on"') + '>' + esc(k.short) + ' <span class="n">' + (INST_ALL[k.slug] || []).length + '</span></button>').join('')}</div>
     </div>
-${COUNTRIES.filter(k => (INST[k.slug] || []).length).map((k, i) => `    <div class="uw-panel" data-c="${k.slug}"${i ? ' data-off' : ''}>
+${COUNTRIES.filter(k => (INST_ALL[k.slug] || []).length).map((k, i) => `    <div class="uw-panel" data-c="${k.slug}"${i ? ' data-off' : ''}>
       <div class="uw-head"><h2>Universities and colleges in <span class="serif">${esc(inK(k))}.</span></h2><a class="more-link" href="locations/${k.slug}.html">Students in ${esc(inK(k))}</a></div>
       ${uniDir(k, INST_ALL[k.slug] || [])}
       <p class="uni-count">${(INST_ALL[k.slug] || []).length} universities and colleges in ${esc(inK(k))}, and more on request.</p>
     </div>`).join('\n')}
-    <p class="ud-none" hidden>No match yet. We support many more institutions: <a href="contact.html#quote">ask us about yours</a>.</p>
+    <p class="ud-none" hidden>No match yet. We support many more institutions: <a href="contact.html#quote" data-ask>ask us about yours</a>.</p>
   </div>
 </section>
 ${cta(R)}`;
@@ -576,14 +576,14 @@ ${cta(R)}`;
       <h2>Apply to become a mentor</h2>
       <p>Tell us about yourself. If your profile matches what students are asking for, we will contact you to arrange an intro call.</p>
       <div class="cf-grid">
-        <div><label for="c-name">Your name</label><input id="c-name" type="text" placeholder="Full name"></div>
-        <div><label for="m-subj">Applying to teach</label><input id="m-subj" type="text" placeholder="e.g. Statistics, Nursing, Power BI"></div>
-        <div><label for="m-role">Role</label><select id="m-role">${opts(ROLES.map(r => r[1]).concat('Something else'), ROLES[0][1])}</select></div>
-        <div><label for="m-qual">Highest qualification</label><select id="m-qual">${opts(['Bachelor\'s degree', 'Master\'s degree', 'PhD', 'Professional certification', 'Other'], 'Master\'s degree')}</select></div>
-        <div><label for="m-country">Country you live in</label><input id="m-country" type="text" placeholder="e.g. United Kingdom, India"></div>
-        <div><label for="m-hours">Hours per week</label><select id="m-hours">${opts(['Under 5', '5 to 10', '10 to 20', 'Over 20'], '5 to 10')}</select></div>
+        <div><label for="c-name">Your name</label><input id="c-name" name="name" type="text" placeholder="Full name"></div>
+        <div><label for="m-subj">Applying to teach</label><input id="m-subj" name="teach" type="text" placeholder="e.g. Statistics, Nursing, Power BI"></div>
+        <div><label for="m-role">Role</label><select id="m-role" name="role">${opts(ROLES.map(r => r[1]).concat('Something else'), ROLES[0][1])}</select></div>
+        <div><label for="m-qual">Highest qualification</label><select id="m-qual" name="qualification">${opts(['Bachelor\'s degree', 'Master\'s degree', 'PhD', 'Professional certification', 'Other'], 'Master\'s degree')}</select></div>
+        <div><label for="m-country">Country you live in</label><input id="m-country" name="country" type="text" placeholder="e.g. United Kingdom, India"></div>
+        <div><label for="m-hours">Hours per week</label><select id="m-hours" name="hours">${opts(['Under 5', '5 to 10', '10 to 20', 'Over 20'], '5 to 10')}</select></div>
         <div class="full"><label for="c-contact">WhatsApp or email</label><input id="c-contact" name="contact" type="text" autocomplete="email" placeholder="How should we reach you?"></div>
-        <div class="full"><label for="m-msg">Your experience</label><textarea id="m-msg" placeholder="Your degrees, teaching or tutoring experience, research or industry work, and a LinkedIn link if you have one"></textarea></div>
+        <div class="full"><label for="m-msg">Your experience</label><textarea id="m-msg" name="message" placeholder="Your degrees, teaching or tutoring experience, research or industry work, and a LinkedIn link if you have one"></textarea></div>
       </div>
       <div class="cf-foot">
         <small>We reply to applications that match current student demand</small>

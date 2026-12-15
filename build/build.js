@@ -7,6 +7,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 /* ======================= contact details ======================= */
 const WA_NUM = '918849724179';
+const WEB3_KEY = 'f97c0d3a-3ec3-4cf6-b778-f1fac45570f7'; // same public form key as assets/site.js
 const WA_DISPLAY = '+91 88497 24179';
 const EMAIL = 'educationment.in@gmail.com';
 const WA_TEXT = "Hi EducationMent, I'd like to book a free consultation.";
@@ -332,7 +333,7 @@ const INDIA_SVC = SERVICES.filter(s => s.india);
 
 /* tools and technologies, with their logos in assets/img/tools */
 const TOOLS = [
-  { key: 'data', name: 'Data Analysis & Statistics', icon: 'chart', blurb: 'Clean, analyse and visualise data in the tools your course uses.', items: [['jupyter', 'Jupyter Notebook'], ['googlecolab', 'Google Colab'], ['rstudio', 'RStudio'], ['tableau', 'Tableau'], ['powerbi', 'Power BI'], ['spss', 'IBM SPSS'], ['excel', 'Microsoft Excel'], ['jamovi', 'Jamovi'], ['eviews', 'EViews'], ['orangedm', 'Orange']] },
+  { key: 'data', name: 'Data Analysis & Statistics', icon: 'chart', blurb: 'Clean, analyse and visualise data in the tools your course uses.', items: [['jupyter', 'Jupyter Notebook'], ['googlecolab', 'Google Colab'], ['rstudio', 'RStudio'], ['tableau', 'Tableau'], ['powerbi', 'Power BI'], ['spss', 'IBM SPSS'], ['excel', 'Microsoft Excel'], ['jamovi', 'Jamovi'], ['eviews', 'EViews'], ['stata', 'Stata'], ['nvivo', 'NVivo'], ['smartpls', 'SmartPLS'], ['orangedm', 'Orange']] },
   { key: 'ml', name: 'Machine Learning', icon: 'bulb', blurb: 'Build, evaluate and explain models, from fundamentals upwards.', items: [['python', 'Python'], ['r', 'R'], ['jupyter', 'Jupyter'], ['googlecolab', 'Google Colab']] },
   { key: 'web', name: 'Web Development', icon: 'code', blurb: 'Front end, back end and everything in between.', items: [['html5', 'HTML5'], ['css3', 'CSS3'], ['bootstrap', 'Bootstrap'], ['javascript', 'JavaScript'], ['jquery', 'jQuery'], ['react', 'React'], ['php', 'PHP'], ['nodejs', 'Node.js'], ['express', 'Express.js'], ['python', 'Python'], ['java', 'Java']] },
   { key: 'software', name: 'Software Development', icon: 'monitor', blurb: 'Object oriented programming, logic and clean code.', items: [['java', 'Java'], ['csharp', 'C# (console apps)'], ['python', 'Python']] },
@@ -346,7 +347,7 @@ const TOOLS = [
 const TOOL_SETS = { data: ['data', 'ml'], code: ['web', 'software', 'mobile', 'db', 'network', 'ml'], mech: ['mech'] };
 const LOGO_EXT = { jamovi: 'png', orangedm: 'png', simulink: 'png' };
 // tiles with no image file: a lettered badge (EViews) or a line icon (penetration testing)
-const LOGO_BADGE = { eviews: ['EV', '#245F88'] };
+const LOGO_BADGE = { eviews: ['EV', '#245F88'], stata: ['St', '#1A5F91'], nvivo: ['Nv', '#0F8B8D'], smartpls: ['PLS', '#3B4A9C'] };
 const LOGO_ICON = { pentest: 'shield' };
 function logo(R, k, label) {
   if (LOGO_BADGE[k]) return `<span class="tl-badge" style="background:${LOGO_BADGE[k][1]}" aria-hidden="true">${LOGO_BADGE[k][0]}</span>`;
@@ -415,8 +416,10 @@ const GENERAL_FAQ = [
 
 /* ======================= templates ======================= */
 const SVC_OPTS = [...SERVICES.map(s => s.opt), 'Software & Tools Help', 'Not sure yet'];
-const SUB_OPTS = [...SUBJECTS.map(s => s.opt), 'Other'];
-const LEVEL_OPTS = ['Undergraduate', 'Master\'s / MBA', 'PhD', 'DBA', 'B.Tech / BE / BCA', 'MCA / M.Tech', 'Working professional', 'Other'];
+const SUB_OPTS = [...SUBJECTS.map(s => s.opt), 'Economics', 'Statistics', 'Physics', 'Chemistry', 'Psychology', 'English', 'Marketing', 'Human Resource Management', 'Education', 'Other'];
+const LEVEL_OPTS = ['Diploma or college course', 'Undergraduate', 'Master\'s / MBA', 'PhD', 'DBA', 'B.Tech / BE / BCA', 'MCA / M.Tech', 'Working professional', 'Other'];
+// a "Choose" placeholder first, so nothing is sent for a field the visitor skipped
+const optsP = (list, sel) => '<option value=""' + (sel ? '' : ' selected') + '>Choose…</option>' + opts(list, sel);
 const esc = s => s.replace(/&(?!amp;|lt;|gt;|quot;|#)/g, '&amp;');
 const opts = (list, sel) => list.map(o => `<option${o === sel ? ' selected' : ''}>${esc(o)}</option>`).join('');
 
@@ -628,7 +631,7 @@ const BRIEF_FIELD = `<div class="field"><label for="q-brief">What would you like
 
 // two tabs: academic mentoring, or software & tools training
 const TOOLS_OPT = 'Software & Tools Help';
-function quoteForm(svc = SERVICES[0].opt, sub = SUB_OPTS[0], title = 'Book a free consultation') {
+function quoteForm(svc = SERVICES[0].opt, sub = '', title = 'Book a free consultation') {
   const toolsTab = svc === TOOLS_OPT || ['Data Analysis Help', 'Programming Help', 'Engineering Software Help'].includes(svc);
   return `<form class="quote" id="quote">
         <h3>${title}</h3>
@@ -636,14 +639,18 @@ function quoteForm(svc = SERVICES[0].opt, sub = SUB_OPTS[0], title = 'Book a fre
         <div class="tabs" data-i="${toolsTab ? 1 : 0}" role="tablist"><button type="button" data-svc="${esc(SERVICES[0].opt)}"${toolsTab ? '' : ' class="on"'}>${ic('cap', 2)}Academic help</button><button type="button" data-svc="${TOOLS_OPT}"${toolsTab ? ' class="on"' : ''}>${ic('monitor', 2)}Software help</button></div>
         <div class="field"><label for="q-svc">Service</label><select id="q-svc" name="service" data-default="${esc(toolsTab ? SERVICES[0].opt : svc)}">${opts(SVC_OPTS, svc)}</select></div>
         <div class="row2">
-          <div class="field"><label for="q-sub">Subject</label><select id="q-sub" name="subject">${opts(SUB_OPTS, sub)}</select></div>
-          <div class="field"><label for="q-level">Level</label><select id="q-level" name="level">${opts(LEVEL_OPTS, /DBA/.test(svc) ? 'DBA' : LEVEL_OPTS[0])}</select></div>
+          <div class="field"><label for="q-sub">Subject</label><select id="q-sub" name="subject">${optsP(SUB_OPTS, sub)}</select></div>
+          <div class="field"><label for="q-level">Level</label><select id="q-level" name="level">${optsP(LEVEL_OPTS, /DBA/.test(svc) ? 'DBA' : '')}</select></div>
         </div>
         <div class="row2">
-          <div class="field"><label for="q-wa">WhatsApp number</label><input id="q-wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="+44 7700 900123" required></div>
-          <div class="field"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+          <div class="field"><label for="q-wa">WhatsApp number</label><input id="q-wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="+44 7700 900123"></div>
+          <div class="field"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
         </div>
-        <div class="field"><label for="q-date">Start by</label><input id="q-date" name="deadline" type="date"></div>
+        <p class="f-hint">WhatsApp or email is enough. We reply on whichever you give us.</p>
+        <div class="row2">
+          <div class="field"><label for="q-name">Your name <span class="opt">(optional)</span></label><input id="q-name" name="name" type="text" autocomplete="name" placeholder="First name"></div>
+          <div class="field"><label for="q-date">Start by <span class="opt">(optional)</span></label><input id="q-date" name="deadline" type="date"></div>
+        </div>
         ${BRIEF_FIELD}
         <button class="btn btn-primary" type="submit">Book my free consultation <span class="arr">${ARR}</span></button>
         <div class="fine"><span>${ic('check', 2.5)}Free first session</span><span>${ic('check', 2.5)}<b class="pai-t">Plagiarism & AI free</b></span><span>${ic('check', 2.5)}100% confidential</span></div>
@@ -766,12 +773,13 @@ const svcCard = (R, s, i) => `<a class="svc tilt" href="${R}services/${s.slug}.h
 const subjChips = R => `<div class="chips reveal-group">${SUBJECTS.map(s => `<a href="${R}subjects/${s.slug}.html">${ic(s.icon)}${esc(s.name)}</a>`).join('')}</div>`;
 
 // grouped tool logos; keys = which TOOLS groups to show (null = all); compact = a short teaser with a link to the full page
+const COURSE_OF = k => { const { COURSES } = require('./content/landing.js'); const c = COURSES.find(x => x.tools.some(t => t[0] === k)); return c ? c.slug : ''; };
 function toolsBlock(R, keys, compact) {
   const groups = keys ? TOOLS.filter(g => keys.includes(g.key)) : TOOLS;
   const head = compact
     ? `<div class="sec-head"><div><span class="eyebrow">Software & tools</span><h2 class="split">${ALL_TOOLS.length}+ tools, taught by <span class="serif">practitioners.</span></h2></div><p class="lead reveal">Hands on training in the software your course and career depend on. <a href="${R}tools.html" class="more-link">See every tool we teach</a></p></div>`
     : `<div class="sec-head"><div><span class="eyebrow">Tools & technologies covered</span><h2 class="split">Learn it in the software <span class="serif">you actually use.</span></h2></div><p class="lead reveal">Screen shared sessions in the tools your course uses, with practice on your own files. <a href="${R}tools.html" class="more-link">See all ${ALL_TOOLS.length}+ tools</a></p></div>`;
-  const body = compact ? toolMarquee(R) : `<div class="tool-groups reveal-group">${groups.map(g => `<div class="tg"><div class="tg-h"><span class="tg-ic">${ic(g.icon)}</span><div><h3>${esc(g.name)}</h3><p>${esc(g.blurb)}</p></div></div><div class="tl-grid">${g.items.map(t => toolTile(R, t)).join('')}</div></div>`).join('')}</div>`;
+  const body = compact ? toolMarquee(R) : `<div class="tool-groups reveal-group">${groups.map(g => `<div class="tg"><div class="tg-h"><span class="tg-ic">${ic(g.icon)}</span><div><h3>${esc(g.name)}</h3><p>${esc(g.blurb)}</p></div></div><div class="tl-grid">${g.items.map(t => { const c = COURSE_OF(t[0]); return c ? toolTile(R, t).replace('<div class="tl">', '<a class="tl" href="' + R + 'courses/' + c + '.html">').replace(/<\/div>$/, '</a>') : toolTile(R, t); }).join('')}</div></div>`).join('')}</div>`;
   return `<section class="sec tools-sec">
   <div class="wrap">
     ${head}
@@ -971,9 +979,10 @@ ${cta(R, `Ready to work with ${/^[AEIOU]/.test(nm) ? 'an' : 'a'} <span class="se
   const side = `<div class="ph-card"><h3>Popular right now</h3><div class="tl-grid mini">${[['python', 'Python'], ['spss', 'IBM SPSS'], ['powerbi', 'Power BI'], ['rstudio', 'RStudio'], ['solidworks', 'SolidWorks'], ['matlab', 'MATLAB'], ['react', 'React'], ['tableau', 'Tableau'], ['ansys', 'ANSYS']].map(t => toolTile(R, t)).join('')}</div></div>`;
   const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Tools']], eyebrow: 'Software & tools training', h1: ALL_TOOLS.length + '+ tools, taught by <span class="serif">people who use them.</span>', lead: 'From SPSS and Python to SolidWorks and Cisco, learn the software your course and career depend on in live, screen shared sessions, using your own data, code and models.', side })}
 ${STATS}
-${toolsBlock(R, null)}
+${toolsBlock(R, null).replace(`<a href="${R}tools.html" class="more-link">See all ${ALL_TOOLS.length}+ tools</a>`, `<a href="${R}contact.html#quote" class="more-link">Software not listed? Ask us</a>`)}
 <section class="sec" style="padding-top:0">
   <div class="wrap">
+    <p class="tl-miss reveal">Using software that is not on this list? We teach more tools than we can show here. <a href="https://wa.me/${WA_NUM}?text=${encodeURIComponent('Hi EducationMent, I need help with a software tool that is not on your list: ')}" target="_blank" rel="noopener">Ask us on WhatsApp</a> or <a href="contact.html#quote">book a free consultation</a>.</p>
     <p class="lead reveal" style="margin:0 0 16px;font-size:15px">Prefer a structured course? <a href="courses.html" class="more-link">See all software courses</a></p>
     <div class="chips reveal-group">${COURSES.map(c => `<a href="courses/${c.slug}.html">${ic(c.icon)}${esc(c.name)} course</a>`).join('')}</div>
   </div>
@@ -1015,15 +1024,16 @@ ${cta(R)}`;
           <div class="field"><label for="p-org">Organisation</label><input id="p-org" type="text" autocomplete="organization" placeholder="Company, university or college"></div>
         </div>
         <div class="row2">
-          <div class="field"><label for="p-type">Partnership type</label><select id="p-type">${opts(PARTNER_TYPES.map(t => t[1]).concat('Something else'), PARTNER_TYPES[0][1])}</select></div>
-          <div class="field"><label for="p-country">Country</label><select id="p-country">${opts(['United Kingdom', 'United States', 'Australia', 'UAE', 'New Zealand', 'Canada', 'Europe', 'India', 'Other'], 'India')}</select></div>
+          <div class="field"><label for="p-type">Partnership type</label><select id="p-type" name="partnership">${opts(PARTNER_TYPES.map(t => t[1]).concat('Something else'), PARTNER_TYPES[0][1])}</select></div>
+          <div class="field"><label for="p-country">Country</label><select id="p-country" name="country">${opts(['United Kingdom', 'United States', 'Australia', 'UAE', 'New Zealand', 'Canada', 'Europe', 'India', 'Other'], 'India')}</select></div>
         </div>
         <div class="row2">
-          <div class="field"><label for="p-email">Work email</label><input id="p-email" name="email" type="email" autocomplete="email" placeholder="you@organisation.com" required></div>
-          <div class="field"><label for="p-wa">WhatsApp number</label><input id="p-wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" required></div>
+          <div class="field"><label for="p-email">Work email</label><input id="p-email" name="email" type="email" autocomplete="email" placeholder="you@organisation.com"></div>
+          <div class="field"><label for="p-wa">WhatsApp number</label><input id="p-wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210"></div>
         </div>
-        <div class="field"><label for="p-role">Your role</label><input id="p-role" type="text" placeholder="e.g. Director, Student Success Manager"></div>
-        <div class="field"><label for="p-msg">What would you like to achieve?</label><textarea id="p-msg" rows="3" placeholder="The students you support and what a successful partnership would look like"></textarea></div>
+        <p class="f-hint">Email or WhatsApp is enough.</p>
+        <div class="field"><label for="p-role">Your role</label><input id="p-role" name="role" type="text" placeholder="e.g. Director, Student Success Manager"></div>
+        <div class="field"><label for="p-msg">What would you like to achieve?</label><textarea id="p-msg" name="message" rows="3" placeholder="The students you support and what a successful partnership would look like"></textarea></div>
         <button class="btn btn-primary" type="submit">Send partner enquiry <span class="arr">${ARR}</span></button>
         <div class="fine"><span>${ic('check', 2.5)}No obligation</span><span>${ic('check', 2.5)}Reply within one working day</span></div>
       </form>`;
@@ -1241,17 +1251,18 @@ ${cta(R, 'Join thousands of students who <span class="serif">aim higher.</span>'
       <h2>Book a free consultation</h2>
       <p>Share your requirements, and a mentor will respond with a tailored plan and transparent pricing.</p>
       <div class="cf-grid">
-        <div><label for="c-name">Your name</label><input id="c-name" type="text" placeholder="Full name"></div>
-        <div><label for="c-wa">WhatsApp number</label><input id="c-wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="+44 7700 900123" required></div>
-        <div><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
-        <div><label for="c-svc">Service</label><select id="c-svc">${opts(SVC_OPTS, SERVICES[0].opt)}</select></div>
-        <div><label for="c-sub">Subject</label><select id="c-sub">${opts(SUB_OPTS, SUB_OPTS[0])}</select></div>
-        <div><label for="c-level">Level</label><select id="c-level">${opts(LEVEL_OPTS, LEVEL_OPTS[0])}</select></div>
-        <div><label for="c-country">Country</label><select id="c-country">${opts(['United Kingdom', 'United States', 'Australia', 'Dubai', 'New Zealand', 'Canada', 'Europe', 'India', 'Other'], 'United Kingdom')}</select></div>
-        <div><label for="c-mode">Preferred format</label><select id="c-mode">${opts(['Live 1:1 sessions', 'Written feedback', 'Both', 'Not sure yet'], 'Live 1:1 sessions')}</select></div>
-        <div><label for="c-date">Start by</label><input id="c-date" type="date"></div>
-        <div class="full"><label for="c-msg">Project details</label><textarea id="c-msg" placeholder="Your course, topic, tools and what you would like to learn or improve"></textarea></div>
-        <label class="cf-drop full">${ic('upload', 2)}<span><b style="color:var(--ink)">Attach your course outline or rubric</b><br>PDF, Word or images. Optional.</span><input type="file" multiple hidden></label>
+        <div><label for="c-name">Your name</label><input id="c-name" name="name" type="text" autocomplete="name" placeholder="Full name"></div>
+        <div><label for="c-wa">WhatsApp number</label><input id="c-wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="+44 7700 900123"></div>
+        <div><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+        <p class="f-hint full">WhatsApp or email is enough. We reply on whichever you give us.</p>
+        <div><label for="c-svc">Service</label><select id="c-svc" name="service">${opts(SVC_OPTS, SERVICES[0].opt)}</select></div>
+        <div><label for="c-sub">Subject</label><select id="c-sub" name="subject">${optsP(SUB_OPTS, '')}</select></div>
+        <div><label for="c-level">Level</label><select id="c-level" name="level">${optsP(LEVEL_OPTS, '')}</select></div>
+        <div><label for="c-country">Country</label><select id="c-country" name="country">${optsP(['United Kingdom', 'United States', 'Australia', 'Dubai', 'New Zealand', 'Canada', 'Europe', 'India', 'Other'], '')}</select></div>
+        <div><label for="c-mode">Preferred format</label><select id="c-mode" name="format">${opts(['Live 1:1 sessions', 'Written feedback', 'Both', 'Not sure yet'], 'Live 1:1 sessions')}</select></div>
+        <div><label for="c-date">Start by <span class="opt">(optional)</span></label><input id="c-date" name="deadline" type="date"></div>
+        <div class="full"><label for="c-msg">Project details</label><textarea id="c-msg" name="message" placeholder="Your course, topic, tools and what you would like to learn or improve"></textarea></div>
+        <div class="cf-drop cf-note full">${ic('upload', 2)}<span><b style="color:var(--ink)">Have a course outline, rubric or draft?</b><br>Send this form first, then share your files with your mentor on WhatsApp or by email reply.</span></div>
       </div>
       <div class="cf-foot">
         <small>Free first session · <b class="pai-t">Plagiarism & AI free</b> · 100% confidential</small>
@@ -1369,8 +1380,9 @@ const HOME_FAQ = [
   home = home.replace(/(<div class="hero-ctas h-fade">\s*<a href="#quote" class="btn btn-primary magnetic">)[^<]*/, '$1Book a free consultation ');
   // hero filter: visitors pick their level and subject; the site then shows the services and subjects that fit them
   { const lv = LEVEL_OPTS.filter(o => o !== 'Other'), so = SUBJECTS.map(x => [x.slug, x.name]);
-    const pf = '<form class="pfilter h-fade" data-pfilter aria-label="Show help for your course"><span class="pf-lbl">Show me help for</span><label class="pf-sel"><span class="sr-only">Your level</span><select name="level"><option value="">My level</option>' + lv.map(o => '<option>' + esc(o) + '</option>').join('') + '</select></label><label class="pf-sel"><span class="sr-only">Your subject</span><select name="subject"><option value="">My subject</option>' + so.map(([v, n]) => '<option value="' + v + '">' + esc(n) + '</option>').join('') + '</select></label><button class="pf-go" type="submit">Show my help <span class="arr">' + ARR + '</span></button><p class="pf-on" hidden><span class="pf-txt"></span><button type="button" class="pf-clear">Clear</button></p></form>';
-    home = home.replace(/(<div class="hero-ctas h-fade">[\s\S]*?<\/div>)(\s*<div class="hero-proof h-fade">)/, '$1\n      ' + pf + '$2'); }
+    const pf = '<form class="pfilter h-fade" data-pfilter aria-label="Show help for your course"><span class="pf-lbl">Show me help for</span><label class="pf-sel"><span class="sr-only">Your level</span><select name="level"><option value="">My level</option>' + lv.map(o => '<option>' + esc(o) + '</option>').join('') + '<option value="other">Something else</option></select></label><label class="pf-sel"><span class="sr-only">Your subject</span><select name="subject"><option value="">My subject</option>' + so.map(([v, n]) => '<option value="' + v + '">' + esc(n) + '</option>').join('') + '<option value="other">My subject is not listed</option></select></label><button class="pf-go" type="submit">Show my help <span class="arr">' + ARR + '</span></button><p class="pf-on" hidden><span class="pf-txt"></span><button type="button" class="pf-clear">Clear</button></p></form>';
+    if (/<form class="pfilter[\s\S]*?<\/form>/.test(home)) home = home.replace(/<form class="pfilter[\s\S]*?<\/form>/, () => pf);
+    else home = home.replace(/(<div class="hero-ctas h-fade">[\s\S]*?<\/div>)(\s*<div class="hero-proof h-fade">)/, '$1\n      ' + pf + '$2'); }
   home = home.replace(/<div class="hero-proof h-fade">[\s\S]*?<\/div>\s*<\/div>\s*<div class="hero-visual"/, '<div class="hero-proof h-fade">\n        <div><b>5k<em>+</em></b><span>Students mentored</span></div>\n        <div><b>' + ALL_TOOLS.length + '<em>+</em></b><span>Tools & technologies covered</span></div>\n        <div><b>24<em>/7</em></b><span>WhatsApp support</span></div>\n      </div>\n    </div>\n    <div class="hero-visual"');
   // client change 19: no "Integrity first" floating card over the form
   home = home.replace(/\s*<div class="float-card fc-human">[\s\S]*?<\/div>\s*<\/div>/, '');
@@ -1379,6 +1391,44 @@ const HOME_FAQ = [
   home = home.split(encodeURIComponent("Hi EducationMent, I'd like a quote for my assignment.").replace(/'/g, "'")).join(encodeURIComponent(WA_TEXT));
 
   swapSection('STATS', STATS);
+  home = home.replace(/\d+\+ tools, taught by/g, ALL_TOOLS.length + '+ tools, taught by');
+  // "Your plan": shown under the hero once a visitor picks a level or subject. The data is inlined here;
+  // the script builds the panel from it, and every link is checked to exist at build time.
+  { const ROOTDIR = path.join(__dirname, '..');
+    const must = u => { if (!fs.existsSync(path.join(ROOTDIR, u))) throw new Error('plan link missing: ' + u); return u; };
+    const TL = Object.fromEntries(ALL_TOOLS.map(([k, l]) => [k, [l, LOGO_BADGE[k] ? '' : 'assets/img/tools/' + k + '.' + (LOGO_EXT[k] || 'svg')]]));
+    const SUB = {
+      'international-business-management': { tools: ['excel', 'spss', 'powerbi', 'tableau'], more: ['topics/business-management-dissertation-topics.html', 'topics/marketing-dissertation-topics.html', 'topics/hrm-dissertation-topics.html'] },
+      'computer-science': { tools: ['python', 'java', 'react', 'mysql'], more: ['tutors/coding-tutor.html', 'tutors/python-tutor.html', 'topics/computer-science-dissertation-topics.html'] },
+      'medical': { tools: ['spss', 'rstudio', 'excel', 'jamovi'], more: ['tutors/statistics-tutor.html', 'guides/spss-data-analysis.html', 'guides/thematic-analysis.html'] },
+      'mathematics': { tools: ['matlab', 'python', 'rstudio', 'excel'], more: ['tutors/math-tutor.html', 'tutors/statistics-tutor.html', 'courses/matlab-course.html'] },
+      'finance': { tools: ['excel', 'eviews', 'python', 'powerbi'], more: ['tutors/finance-tutor.html', 'tutors/economics-tutor.html', 'topics/finance-dissertation-topics.html'] },
+      'sciences': { tools: ['rstudio', 'spss', 'python', 'matlab'], more: ['tutors/chemistry-tutor.html', 'tutors/physics-tutor.html', 'tutors/statistics-tutor.html'] },
+      'nursing': { tools: ['spss', 'excel', 'jamovi'], more: ['tutors/nursing-tutor.html', 'topics/nursing-dissertation-topics.html', 'guides/reflective-essay.html'] },
+      'law': { tools: [], more: ['tutors/law-tutor.html', 'topics/law-dissertation-topics.html', 'guides/harvard-referencing.html'] },
+      'engineering': { tools: ['autocad', 'solidworks', 'matlab', 'ansys'], more: ['courses/autocad-course.html', 'courses/solidworks-course.html', 'topics/mechanical-final-year-project-ideas.html'] },
+      'it': { tools: ['python', 'mysql', 'cisco', 'ubuntu'], more: ['tutors/coding-tutor.html', 'courses/cybersecurity-course.html', 'courses/sql-course.html'] },
+    };
+    const LV = {
+      'Diploma or college course': ['first-university-assignment', 'harvard-referencing', 'reflective-essay', 'ats-friendly-resume'],
+      'Undergraduate': ['first-university-assignment', 'harvard-referencing', 'how-to-write-a-research-paper', 'reflective-essay'],
+      "Master's / MBA": ['how-to-write-a-dissertation', 'masters-dissertation-timeline', 'how-to-write-a-literature-review', 'dissertation-methodology'],
+      'PhD': ['how-to-write-a-research-proposal', 'scopus-indexed-journals', 'thematic-analysis', 'viva-questions'],
+      'DBA': ['how-to-write-a-research-proposal', 'dissertation-methodology', 'thematic-analysis', 'viva-questions'],
+      'B.Tech / BE / BCA': ['final-year-project-ideas', 'viva-questions', 'ats-friendly-resume', 'interview-preparation'],
+      'MCA / M.Tech': ['final-year-project-ideas', 'interview-preparation', 'ats-friendly-resume', 'statement-of-purpose'],
+      'Working professional': ['ats-friendly-resume', 'interview-preparation', 'spss-data-analysis', 'statement-of-purpose'],
+    };
+    const strip = t => String(t).replace(/[\u0001\u0002]/g, '');
+    const titleOf = u => { const h = fs.readFileSync(path.join(ROOTDIR, u), 'utf8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/); if (!h) throw new Error('plan: no h1 in ' + u); return h[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').replace(/&amp;/g, '&').trim().replace(/\.$/, ''); };
+    const link = u => [titleOf(must(u)), u];
+    const data = {
+      wa: WA_NUM,
+      svc: Object.fromEntries(SERVICES.map(v => [v.slug, [v.name, must('services/' + v.slug + '.html'), v.short || '', ic(v.icon || 'cap')]])),
+      sub: Object.fromEntries(SUBJECTS.map(x => { const m = SUB[x.slug]; if (!m) throw new Error('plan: no data for ' + x.slug); return [x.slug, { n: x.name, u: must('subjects/' + x.slug + '.html'), img: 'assets/img/subj-' + x.slug + '-sm.webp', mods: ((SUBJ_DETAIL[x.slug] || {}).modules || []).slice(0, 5).map(strip), tools: m.tools.filter(k => TL[k]).map(k => TL[k]), more: m.more.map(link) }]; })),
+      lv: Object.fromEntries(Object.entries(LV).map(([k, g]) => [k, g.map(x => link('guides/' + x + '.html'))])),
+    };
+    home = home.replace('<section class="stats">', '<section class="sec pf-plan" id="pf-plan" hidden aria-live="polite"><div class="wrap" data-plan></div><script type="application/json" id="pf-data">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script></section>\n<section class="stats">'); }
 
   const feat = MAIN_SVC[0];
   // the DBA card shares its page photo with Research Proposal; give it a different one on the homepage only
@@ -1605,10 +1655,18 @@ if (process.argv.includes('--og')) (async () => {
     const title = strip((h.match(/<title>([\s\S]*?)<\/title>/) || [, ''])[1]).replace(/\s*\|\s*EducationMent\s*$/, '');
     const desc = strip((h.match(/<meta name="description" content="([^"]*)"/) || [, ''])[1]);
     const main = h.replace(/<!--HEADER-->[\s\S]*?<!--\/HEADER-->/, '').replace(/<footer[\s\S]*$/, '');
-    const heads = [...main.matchAll(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/g)].map(m => strip(m[1])).filter(Boolean);
+    const heads = [...main.matchAll(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/g), ...main.matchAll(/<div class="qa"><button>([\s\S]*?)<i>/g)].map(m => strip(m[1])).filter(Boolean);
     const top = r.includes('/') ? r.split('/')[0] : '';
     out.push({ u: r === 'index.html' ? '' : r, t: title, d: desc.slice(0, 180), k: [...new Set(heads)].join(' · ').slice(0, 360), y: TYPE[top] || 'Page' });
   } } })(ROOT, '');
+  // universities in the directory without their own page: open the consultation form with the university filled in
+  { const I = require('./content/institutions.js'), live = new Set(I.LIVE || []), have = new Set(out.map(o => o.u));
+    const CN = Object.fromEntries(COUNTRIES.map(k => [k.slug, k.name]));
+    for (const [c, list] of Object.entries(I)) { if (c === 'LIVE' || !Array.isArray(list)) continue;
+      for (const o of list) { if (live.has(o[0]) && have.has('universities/' + o[0] + '.html')) continue;
+        out.push({ u: 'contact.html?uni=' + encodeURIComponent(o[1]) + '#quote', t: o[1], d: (o[3] ? o[3] + ', ' : '') + (CN[c] || c) + '. Ask us about mentoring and tutoring for students here.', k: [o[2], o[3], CN[c]].filter(Boolean).join(' · '), y: 'University' }); } } }
+  // questions people type that no page title answers
+  out.push({ u: 'index.html#faq', t: 'Prices: how much does it cost?', d: 'It depends on the subject, level and how much support you want. Your first consultation is free, and you get a clear, fixed price before anything starts.', k: 'price · prices · cost · fees · pricing · quote · how much · payment', y: 'FAQ' });
   out.sort((x, y) => x.u.localeCompare(y.u));
   fs.writeFileSync(path.join(ROOT, 'assets/search-index.json'), JSON.stringify(out));
   console.log('search index:', out.length, 'pages,', Math.round(fs.statSync(path.join(ROOT, 'assets/search-index.json')).size / 1024), 'KB');
@@ -1620,10 +1678,15 @@ if (process.argv.includes('--og')) (async () => {
   const hash = f => crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8);
   const v = { css: hash('assets/site.css'), js: hash('assets/site.js') };
   const htmls = []; (function walk(d) { for (const f of fs.readdirSync(d)) { if (['build', 'node_modules', '.git'].includes(f)) continue; const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (f.endsWith('.html')) htmls.push(p); } })(ROOT);
+  let fixedQ = 0;
   for (const p of htmls) {
     const h = fs.readFileSync(p, 'utf8');
-    const n = h.replace(/(assets\/site\.(css|js))(\?v=[a-f0-9]+)?"/g, (m, file, ext) => `${file}?v=${v[ext]}"`);
+    let n = h.replace(/(assets\/site\.(css|js))(\?v=[a-f0-9]+)?"/g, (m, file, ext) => `${file}?v=${v[ext]}"`);
+    // without JavaScript, every enquiry form posts to the form service (with JavaScript the script sends it and this is ignored)
+    n = n.replace(/<form class="((?:quote|contact-form|lead-form|lf-grid)[^"]*)"([^>]*)>/g, (m, cls, rest) => /action=/.test(rest) ? m : `<form class="${cls}"${rest} method="post" action="https://api.web3forms.com/submit"><input type="hidden" name="access_key" value="${WEB3_KEY}"><input type="hidden" name="subject" value="Website enquiry (sent without JavaScript)"><input type="hidden" name="from_name" value="EducationMent website">`);
+    // a consultation button on a page without the form goes to the contact page form
+    if (!/id="quote"/.test(n) && n.includes('href="#quote"')) { const up = '../'.repeat(path.relative(ROOT, p).split(path.sep).length - 1); n = n.split('href="#quote"').join('href="' + up + 'contact.html#quote"'); fixedQ++; }
     if (n !== h) fs.writeFileSync(p, n);
   }
-  console.log('versioned site.css', v.css, 'and site.js', v.js, 'in', htmls.length, 'pages');
+  console.log('versioned site.css', v.css, 'and site.js', v.js, 'in', htmls.length, 'pages;', fixedQ, 'pages had consultation buttons pointed at the contact form');
 }

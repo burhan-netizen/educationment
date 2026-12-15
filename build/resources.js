@@ -53,11 +53,11 @@ module.exports = function resources(x, h) {
     return fld(name, label, `<select id="lf-${name}" name="${name}"${req ? ' required data-msg="Please choose one."' : ''}><option value="">Choose…</option>${opts.map(x => `<option>${x}</option>`).join('')}</select>`);
   }
   const COUNTRIES_OPT = ['India', 'United Kingdom', 'United States', 'Canada', 'Australia', 'New Zealand', 'United Arab Emirates', 'Europe (other)', 'Other'];
-  const LEVELS_OPT = ['Diploma or college course', 'Bachelor\'s degree', 'Master\'s degree', 'MBA', 'PhD', 'Graduated / job seeking'];
+  const LEVELS_OPT = ['Diploma or college course', 'Undergraduate', 'Master\'s / MBA', 'PhD', 'DBA', 'B.Tech / BE / BCA', 'MCA / M.Tech', 'Working professional', 'Other'];
   const F = {
     name: inp('name', 'Your name', { req: true, ac: 'name', msg: 'Please enter your name.' }),
     email: inp('email', 'Email', { req: true, type: 'email', kind: 'email', ac: 'email', msg: 'Please enter your email.' }),
-    wa: inp('whatsapp', 'WhatsApp number', { req: true, type: 'tel', kind: 'phone', ac: 'tel', ph: '+91 98765 43210', msg: 'Please enter your WhatsApp number with country code.' }),
+    wa: inp('whatsapp', 'WhatsApp number', { type: 'tel', kind: 'phone', ac: 'tel', ph: '+91 98765 43210' }),
     waOpt: inp('whatsapp', 'WhatsApp number', { type: 'tel', kind: 'phone', ac: 'tel', ph: '+91 98765 43210' }),
     country: sel('country', 'Country you study in', COUNTRIES_OPT, true),
     level: sel('level', 'Level of study', LEVELS_OPT, true),

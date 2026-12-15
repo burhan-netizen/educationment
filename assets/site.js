@@ -104,11 +104,15 @@ function validate(f){
       : /@/.test(v) ? (EMAIL_RE.test(v) ? '' : 'That email address looks incomplete.')
       : (/^[+()\d\s.]+$/.test(v) && digits.length>=8 && digits.length<=15) ? '' : 'Enter a WhatsApp number with country code, or an email.');
   }
-  // WhatsApp and email are separate fields, and both are required
+  // WhatsApp and email are separate fields; one of them is enough
   const wa=$('input[name=whatsapp]',f), em=$('input[name=email]',f);
-  if(wa){ const v=wa.value.trim(), d=v.replace(/\D/g,''); chk(wa, !v ? 'Add your WhatsApp number.' : (/^[+()\d\s.-]+$/.test(v) && d.length>=8 && d.length<=15) ? '' : 'Enter your WhatsApp number with country code, e.g. +44 7700 900123.'); }
-  if(em){ const v=em.value.trim(); chk(em, !v ? 'Add your email address.' : EMAIL_RE.test(v) ? '' : 'That email address looks incomplete.'); }
-  if(date) chk(date, date.dataset.iso ? '' : 'Choose when you would like to start.');
+  const wv=wa?wa.value.trim():'', ev=em?em.value.trim():'';
+  if(wa&&em&&!wv&&!ev){ chk(wa,'Add your WhatsApp number or your email, so we can reply.'); chk(em,''); }
+  else {
+    if(wa){ const d=wv.replace(/\D/g,''); chk(wa, !wv ? (em?'':'Add your WhatsApp number.') : (/^[+()\d\s.-]+$/.test(wv) && d.length>=8 && d.length<=15) ? '' : 'Enter your WhatsApp number with country code, e.g. +44 7700 900123.'); }
+    if(em){ chk(em, !ev ? (wa?'':'Add your email address.') : EMAIL_RE.test(ev) ? '' : 'That email address looks incomplete.'); }
+  }
+  // the start date is optional
   if(words && words.value) chk(words, (+words.value<1 || +words.value>200000) ? 'Enter a word count between 1 and 200,000.' : '');
   if(bad.length) bad[0].focus();
   return !bad.length;
@@ -124,11 +128,11 @@ const toSheet=data=>{ if(!CONTACT.sheet) return Promise.resolve(); return fetch(
 function formSummary(f){
   const lines=[];
   $$('input, select, textarea',f).forEach(el=>{
-    if(el.name==='botcheck' || el.type==='checkbox') return;
+    if(el.name==='botcheck' || el.type==='checkbox' || el.type==='hidden') return;
     if(el.type==='file'){ if(el.files && el.files.length) lines.push(`Files: I have ${el.files.length} file(s) to share`); return; }
     const v=(el.value||'').trim(); if(!v) return;
     const lab=(el.id && $(`label[for="${el.id}"]`,f)) || (el.closest('.field, .cf-grid > div') || el.parentElement).querySelector('label');
-    lines.push(`${lab ? lab.textContent.trim() : el.name || 'Detail'}: ${v}`);
+    lines.push(`${lab ? lab.textContent.replace(/\s*\(optional\)/i,'').trim() : el.name || 'Detail'}: ${v}`);
   });
   const tab=$('.tabs button.on',f); if(tab) lines.unshift(`Type: ${tab.textContent.trim()}`);
   return lines;
@@ -155,6 +159,7 @@ function sendModal(lines, mode='choose'){
   const T={
     choose:['Almost there','How would you like to send your request?','Your details are ready. Choose WhatsApp for the fastest reply, or email if you prefer.'],
     sending:['One moment','Sending your request…','We are sending your details to our team.'],
+    failed:['Not sent yet','We could not send this automatically.','Nothing has reached us yet. Please tap WhatsApp or email below to send the same details, and we will reply from there.'],
     sent:['Request received','Thank you, we have your details.','Our team will reply shortly to arrange the next step. Want an even faster reply? Continue on WhatsApp, and share any files there.'],
   }[mode];
   $('.eyebrow',m).textContent=T[0]; $('h3',m).textContent=T[1]; $('.sm-card>p',m).textContent=T[2];
@@ -196,10 +201,11 @@ $$('form.quote, form.contact-form').forEach(f=>{
     e.preventDefault();
     if(!validate(f)) return;
     const lines=formSummary(f);
+    if(f.dataset.kind==='mentor' && !lines.some(l=>/^Applying to teach: /.test(l))) lines.unshift('Applying to teach: Not specified');
     if(!CONTACT.web3key){ sendModal(lines); return; }
     sendModal(lines,'sending');
     try{ await emailBrief(f,lines); sendModal(lines,'sent'); f.reset(); }
-    catch(err){ sendModal(lines,'choose'); }
+    catch(err){ sendModal(lines,'failed'); }
   });
 });
 /* ---------- lead magnets: topic finder, free kits, email-my-results ---------- */
@@ -216,7 +222,7 @@ const leadVal=(f)=>{
   if(bad.length) bad[0].focus();
   return !bad.length;
 };
-const leadData=f=>{ const o={}; $$('[name]',f).forEach(el=>{ if(el.name==='botcheck') return; if(el.type==='checkbox'){ if(el.checked) o[el.name]=el.value||'yes'; else if(!(el.name in o)) o[el.name]='no'; } else if(el.value.trim()) o[el.name]=el.value.trim(); }); return o; };
+const leadData=f=>{ const o={}; $('[name]',f).forEach(el=>{ if(el.name==='botcheck'||el.type==='hidden') return; if(el.type==='checkbox'){ if(el.checked) o[el.name]=el.value||'yes'; else if(!(el.name in o)) o[el.name]='no'; } else if(el.value.trim()) o[el.name]=el.value.trim(); }); return o; };
 const LABELS={name:'Name',email:'Email',whatsapp:'WhatsApp',country:'Country',level:'Level',university:'University',course:'Course or subject',interests:'Interests',deadline:'Deadline',project_type:'Needs a topic for',tips:'Wants study tips'};
 async function sendLead(f,o,extra){
   const type=f.dataset.type||'Lead', lines=Object.entries(o).map(([k,v])=>`${LABELS[k]||k}: ${v}`);
@@ -615,7 +621,7 @@ document.querySelectorAll('#services .svc-grid>.svc').forEach((c,i)=>c.style.set
 
 /* phones: book a consultation bar after the hero, hidden near forms and the footer */
 (()=>{if(!matchMedia('(max-width:640px)').matches)return;
-if(/contact\.html$/.test(location.pathname))return;
+if(/\/contact(\.html)?$/.test(location.pathname))return;
 const logo=document.querySelector('header a.logo');const root=logo?logo.getAttribute('href').replace(/index\.html$/,''):'';
 const form=document.querySelector('#quote');
 const wa=document.querySelector('a.wa');
@@ -672,7 +678,8 @@ addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passi
   el.innerHTML='<div class="srch-back" data-close></div><div class="srch-box"><div class="srch-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search services, subjects, software, guides…" aria-label="Search" autocomplete="off" spellcheck="false"><button type="button" class="srch-x" data-close aria-label="Close search"><span class="k">Esc</span><span class="m">Close</span></button></div><div class="srch-res" role="listbox"></div><div class="srch-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>Enter</kbd> to open</span><a href="'+wa+'" target="_blank" rel="noopener">Can\u2019t find it? Ask us on WhatsApp</a></div></div>';
   document.body.appendChild(el);
   var inp=el.querySelector('input'), res=el.querySelector('.srch-res');
-  function load(){ if(data) return Promise.resolve(data); if(!loading) loading=fetch(base+'assets/search-index.json').then(function(r){return r.json();}).then(function(d){data=d.map(function(x){x.h=(x.t+' '+x.d+' '+x.k+' '+x.y).toLowerCase(); x.tl=x.t.toLowerCase(); return x;}); return data;}); return loading; }
+  var failed=false;
+  function load(){ if(data) return Promise.resolve(data); if(!loading) loading=fetch(base+'assets/search-index.json').then(function(r){ if(!r.ok) throw new Error(r.status); return r.json();}).then(function(d){data=d.map(function(x){x.h=(x.t+' '+x.d+' '+x.k+' '+x.y).toLowerCase(); x.tl=x.t.toLowerCase(); return x;}); return data;}).catch(function(){ failed=true; loading=null; return null; }); return loading; }
   function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function hl(s,toks){ var o=esc(s); toks.forEach(function(t){ if(t.length<2) return; o=o.replace(new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>'); }); return o; }
   function prof(){ try{return JSON.parse(localStorage.getItem('em-profile')||'null')||{};}catch(e){return {};} }
@@ -680,7 +687,7 @@ addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passi
     var q=inp.value.trim().toLowerCase();
     if(!q){ list=POP.map(function(p){return {t:p[0],u:p[1],y:'Popular',d:''};}); sel=0;
       res.innerHTML='<p class="srch-lbl">Popular searches</p><div class="srch-pop">'+POP.map(function(p,i){return '<a href="'+base+p[1]+'" data-i="'+i+'">'+esc(p[0])+'</a>';}).join('')+'</div>'; return; }
-    if(!data){ res.innerHTML='<p class="srch-lbl">Loading…</p>'; load().then(render); return; }
+    if(!data){ if(failed){ failed=false; res.innerHTML='<p class="srch-none">Search could not load just now. Try again in a moment, or <a href="'+wa+'" target="_blank" rel="noopener">ask us on WhatsApp</a>.</p>'; return; } res.innerHTML='<p class="srch-lbl">Loading…</p>'; load().then(function(d){ if(d||failed) render(); }); return; }
     var toks=q.split(/\s+/).filter(Boolean), me=prof();
     list=data.map(function(x){ var s=0; for(var i=0;i<toks.length;i++){ var t=toks[i]; if(x.h.indexOf(t)<0) return null; s+= x.tl.indexOf(t)>-1 ? (new RegExp('\\b'+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(x.tl)?14:9) : (x.k.toLowerCase().indexOf(t)>-1?4:2); }
       if(x.y==='Service'||x.y==='Subject') s+=4; if(x.y==='Page') s+=2; if(me.subject&&x.u.indexOf(me.subject)>-1) s+=5; return {x:x,s:s}; })
@@ -724,11 +731,20 @@ addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passi
     'final-year-project-mentoring':['B.Tech / BE / BCA','MCA / M.Tech'],
     'phd-publication-guidance':['PhD']
   };
+  // services that only make sense for some subjects (the rest fit every subject)
+  var BYSUB={
+    'programming-tutoring':['computer-science','it','engineering','mathematics','sciences'],
+    'engineering-software-training':['engineering','mathematics'],
+    'final-year-project-mentoring':['computer-science','it','engineering'],
+    'data-analysis-training':['international-business-management','computer-science','medical','mathematics','finance','sciences','nursing','it','engineering']
+  };
+  function fits(s,p){ p={level:p.level==='other'?'':p.level==='Diploma or college course'?'Undergraduate':p.level,subject:p.subject==='other'?'':p.subject}; return (!p.level||!SVC[s]||SVC[s].indexOf(p.level)>-1)&&(!p.subject||!BYSUB[s]||BYSUB[s].indexOf(p.subject)>-1); }
+  window.__emFits=fits; window.__emSpec=function(s){ return (SVC[s]||ALL).length+(BYSUB[s]?0:3); };
   function get(){ try{return JSON.parse(localStorage.getItem(KEY)||'null')||{};}catch(e){return {};} }
   function set(p){ try{ if(p.level||p.subject) localStorage.setItem(KEY,JSON.stringify(p)); else localStorage.removeItem(KEY);}catch(e){} }
   function slugOf(el,kind){ var a=el.matches('a[href]')?el:el.querySelector('a[href*="'+kind+'/"]'); var m=a&&a.getAttribute('href').match(new RegExp(kind+'/([a-z0-9-]+)\\.html')); return m?m[1]:''; }
   function subjName(slug){ var o=document.querySelector('[data-pfilter] select[name=subject] option[value="'+slug+'"]'); if(o) return o.textContent; return slug.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}); }
-  function label(p){ return [p.level, p.subject?subjName(p.subject):''].filter(Boolean).join(' · '); }
+  function label(p){ if(p.level==='other'&&p.subject==='other') return 'a course not in our list'; return [p.level==='other'?'another level':p.level, p.subject==='other'?'another subject':(p.subject?subjName(p.subject):'')].filter(Boolean).join(' · '); }
 
   function apply(){
     var p=get(); var main=document.querySelector('main')||document.body;
@@ -738,8 +754,8 @@ addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passi
     [].forEach.call(main.querySelectorAll('.pf-mine'),function(e){e.classList.remove('pf-mine');}); [].forEach.call(main.querySelectorAll('.pf-marked'),function(e){e.classList.remove('pf-marked');});
     var groups=[];
     function group(sel,kind,test){ var els=[].slice.call(main.querySelectorAll(sel)); if(!els.length) return; var byParent=new Map(); els.forEach(function(e){ if(e.closest('.mega,.mobile-menu,footer')) return; var g=byParent.get(e.parentNode)||[]; g.push(e); byParent.set(e.parentNode,g); }); byParent.forEach(function(list,parent){ groups.push({parent:parent,list:list,kind:kind,test:test}); }); }
-    if(p.level){ var svcTest=function(e){ var s=slugOf(e,'services'); return !SVC[s]||SVC[s].indexOf(p.level)>-1; }; group('.svc','services',svcTest); group('.india-card','services',svcTest); }
-    if(p.subject){ var subTest=function(e){ return slugOf(e,'subjects')===p.subject; }; group('.bcard','subjects',subTest); group('a.subj','subjects',subTest); }
+    if((p.level&&p.level!=='other')||(p.subject&&p.subject!=='other')){ var svcTest=function(e){ return fits(slugOf(e,'services'),p); }; group('.svc','services',svcTest); group('.india-card','services',svcTest); }
+    if(p.subject&&p.subject!=='other'){ var subTest=function(e){ return slugOf(e,'subjects')===p.subject; }; group('.bcard','subjects',subTest); group('a.subj','subjects',subTest); }
     groups.forEach(function(g){
       var keep=g.list.filter(g.test);
       if(!keep.length||keep.length===g.list.length){ if(g.kind==='services'&&!keep.length){ var sec=g.parent.closest('section'); if(sec&&sec.classList.contains('india-sec')) sec.classList.add('pf-hide'); } return; }
@@ -758,12 +774,13 @@ addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passi
     if(p.subject&&!/\/subjects\//.test(location.pathname)){ var nm=subjName(p.subject); [].forEach.call(document.querySelectorAll('select[name=subject]:not([data-pfilter] *)'),function(s){ [].forEach.call(s.options,function(o){ if(o.text===nm||o.value===nm) s.value=o.value; }); }); }
     // hero form state
     var f=document.querySelector('[data-pfilter]'); if(f){ f.level.value=p.level||''; f.subject.value=p.subject||''; var on=f.querySelector('.pf-on'); on.hidden=!(p.level||p.subject); f.classList.toggle('is-set',!on.hidden); on.querySelector('.pf-txt').innerHTML=on.hidden?'':'Personalised for <b>'+label(p).replace(/</g,'&lt;')+'</b>'; }
+    document.dispatchEvent(new CustomEvent('em-profile',{detail:p}));
     refresh();
   }
   function refresh(){ if(window.ScrollTrigger) requestAnimationFrame(function(){ ScrollTrigger.refresh(); }); }
   var f=document.querySelector('[data-pfilter]');
   if(f){
-    f.addEventListener('submit',function(e){ e.preventDefault(); var p={level:f.level.value,subject:f.subject.value}; set(p); apply(); var t=document.getElementById('services'); if(t&&(p.level||p.subject)){ var y=t.getBoundingClientRect().top+scrollY-70; window.__lenis?window.__lenis.scrollTo(y,{duration:1.2}):window.scrollTo({top:y,behavior:'smooth'}); } });
+    f.addEventListener('submit',function(e){ e.preventDefault(); var p={level:f.level.value,subject:f.subject.value}; set(p); apply(); var t=document.getElementById('pf-plan'); if(!t||t.hidden) t=document.getElementById('services'); if(t&&(p.level||p.subject)){ var y=t.getBoundingClientRect().top+scrollY-70; window.__lenis?window.__lenis.scrollTo(y,{duration:1.2}):window.scrollTo({top:y,behavior:'smooth'}); } });
     f.querySelector('.pf-clear').addEventListener('click',function(){ set({}); apply(); });
   }
   apply();
@@ -780,7 +797,7 @@ addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passi
   var root=document.querySelector('.unis'); if(!root) return;
   root.classList.add('is-live');
   var ctabs=[].slice.call(root.querySelectorAll('.uw-tabs button')), panels=[].slice.call(root.querySelectorAll('.uw-panel')), inp=root.querySelector('.uw-bar input'), none=root.querySelector('.ud-none'), pins=[].slice.call(root.querySelectorAll('.um-pin'));
-  var ORDER=['uk','canada','australia','usa','uae','new-zealand'], cur=ctabs[0]&&ctabs[0].dataset.c;
+  var ORDER=['uk','canada','australia','usa','uae','new-zealand','europe','india'], cur=ctabs[0]&&ctabs[0].dataset.c;
   function press(list,btn){ list.forEach(function(x){ var on=x===btn; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); }); }
   function refresh(){ if(window.ScrollTrigger) requestAnimationFrame(function(){ ScrollTrigger.refresh(); }); }
   function setCountry(c){ cur=c; panels.forEach(function(p){ p.toggleAttribute('data-off',p.dataset.c!==c); }); press(ctabs,ctabs.filter(function(b){return b.dataset.c===c;})[0]); pins.forEach(function(p){ p.classList.toggle('on',p.dataset.c===c); }); if(map) map.select(ORDER.indexOf(c)+1); refresh(); }
@@ -796,14 +813,14 @@ addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passi
     panels.forEach(function(p){ var pn=0; [].forEach.call(p.querySelectorAll('.ud-g'),function(g){ var n=0, city=g.querySelector('h3').textContent.toLowerCase();
       [].forEach.call(g.querySelectorAll('li'),function(li){ var ok=!q||li.dataset.q.indexOf(q)>-1||city.indexOf(q)>-1; li.hidden=!ok; if(ok) n++; });
       g.classList.toggle('nomatch',!!q&&!n); pn+=n; }); p.classList.toggle('nomatch',!!q&&!pn); if(pn) any=true; });
-    none.hidden=!q||any; var first=panels.filter(function(p){return !p.classList.contains('nomatch');})[0]; if(q&&first&&map){ map.select(ORDER.indexOf(first.dataset.c)+1); pins.forEach(function(p){ p.classList.toggle('on',p.dataset.c===first.dataset.c); }); } else if(!q) setCountry(cur); else refresh();
+    none.hidden=!q||any; var ask=none.querySelector('[data-ask]'); if(ask) ask.href='contact.html'+(q?'?uni='+encodeURIComponent(inp.value.trim()):'')+'#quote'; var first=panels.filter(function(p){return !p.classList.contains('nomatch');})[0]; if(q&&first&&map){ map.select(ORDER.indexOf(first.dataset.c)+1); pins.forEach(function(p){ p.classList.toggle('on',p.dataset.c===first.dataset.c); }); } else if(!q) setCountry(cur); else refresh();
   }
   inp.addEventListener('input',search);
 
   /* the map */
   var map=null, cv=root.querySelector('.um-map'); if(!cv||!cv.getContext) { setCountry(cur); return; }
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches, ctx=cv.getContext('2d'), data=null, sel=1, mix=[], tw=[], W=0, H=0, dpr=1, t0=performance.now(), vis=true, raf=0;
-  var LL={1:[53.5,-2],2:[50,-97],3:[-26,134],4:[39,-98],5:[24.4,54.4],6:[-41,174]};
+  var LL={1:[53.5,-2],2:[50,-97],3:[-26,134],4:[39,-98],5:[24.4,54.4],6:[-41,174],7:[48.5,10],8:[22,79]};
   function size(){ var r=cv.getBoundingClientRect(); dpr=Math.min(2,window.devicePixelRatio||1); W=r.width; H=r.height; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
   function xy(ll){ return [ (ll[1]+180)/360*W, (76-ll[0])/360*data.W/data.H*H ]; }
   function draw(now){
@@ -815,7 +832,7 @@ addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passi
       var R=8+237*m, G=26+98*m, B=58-27*m; ctx.fillStyle='rgba('+(R|0)+','+(G|0)+','+(B|0)+','+(a+m*0.34).toFixed(3)+')';
       ctx.beginPath(); ctx.arc(d[0]*sx,d[1]*sy,r*(1+m*0.25),0,6.283); ctx.fill(); }
     // arcs from the selected country to the others, with a light travelling along each
-    var from=xy(LL[sel]); for(var k=1;k<=6;k++){ if(k===sel) continue; var to=xy(LL[k]), mx=(from[0]+to[0])/2, my=(from[1]+to[1])/2-Math.min(140,Math.hypot(to[0]-from[0],to[1]-from[1])*0.32);
+    var from=xy(LL[sel]); for(var k=1;k<=8;k++){ if(k===sel) continue; var to=xy(LL[k]), mx=(from[0]+to[0])/2, my=(from[1]+to[1])/2-Math.min(140,Math.hypot(to[0]-from[0],to[1]-from[1])*0.32);
       ctx.strokeStyle='rgba(245,124,31,.28)'; ctx.lineWidth=1.2; ctx.setLineDash([3,5]); ctx.lineDashOffset=still?0:-t*14; ctx.beginPath(); ctx.moveTo(from[0],from[1]); ctx.quadraticCurveTo(mx,my,to[0],to[1]); ctx.stroke(); ctx.setLineDash([]);
       if(!still){ var u=((t*0.22)+k*0.17)%1, ix=(1-u)*(1-u)*from[0]+2*(1-u)*u*mx+u*u*to[0], iy=(1-u)*(1-u)*from[1]+2*(1-u)*u*my+u*u*to[1]; var gr=ctx.createRadialGradient(ix,iy,0,ix,iy,7); gr.addColorStop(0,'rgba(245,124,31,.95)'); gr.addColorStop(1,'rgba(245,124,31,0)'); ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(ix,iy,7,0,6.283); ctx.fill(); } }
   }
@@ -827,4 +844,48 @@ addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passi
   addEventListener('resize',function(){ if(data){ size(); still?draw(performance.now()):kick(); } });
   if('IntersectionObserver' in window) new IntersectionObserver(function(e){ vis=e[0].isIntersecting; if(vis&&!still) kick(); }).observe(cv);
   setCountry(cur);
+})();
+
+/* "Your plan": once a visitor picks a level or subject, the homepage shows one focused panel under the hero:
+   the services that fit (most specific first), their subject, the software and the free guides for their level. */
+(function(){
+  var sec=document.getElementById('pf-plan'), dEl=document.getElementById('pf-data'); if(!sec||!dEl) return;
+  var D=JSON.parse(dEl.textContent), box=sec.querySelector('[data-plan]');
+  function e(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  var ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  function wa(msg){ return 'https://wa.me/'+D.wa+'?text='+encodeURIComponent(msg); }
+  function draw(p){
+    if(!p||!(p.level||p.subject)){ sec.hidden=true; box.innerHTML=''; return; }
+    var unl=p.level==='other'||p.subject==='other'; p={level:p.level==='other'?'':p.level,subject:p.subject==='other'?'':p.subject};
+    if(!p.level&&!p.subject){ box.innerHTML=ask(p,true); sec.hidden=false; bindAsk(p); return; }
+    var fits=window.__emFits||function(){return true;}, spec=window.__emSpec||function(){return 0;};
+    var sv=Object.keys(D.svc).filter(function(s){ return fits(s,p); }).sort(function(a,b){ return spec(a)-spec(b); }).slice(0,4);
+    var sub=p.subject&&D.sub[p.subject], gd=p.level&&D.lv[p.level]||[];
+    var who=[p.level, sub&&sub.n].filter(Boolean).join(' · ');
+    var h='<div class="pp-head"><div><span class="eyebrow">Your plan</span><h2>Help for <span class="serif">'+e(who)+'</span></h2></div><p>Only what fits you. The rest of the site is still below.</p></div><div class="pp-grid">';
+    h+='<div class="pp-col pp-svc"><h3>Start here</h3>'+sv.map(function(s,i){ var v=D.svc[s]; return '<a class="pp-s'+(i===0?' top':'')+'" href="'+v[1]+'"><span class="ic">'+v[3]+'</span><span class="t"><b>'+e(v[0])+'</b><small>'+e(v[2])+'</small></span><i>'+ARR+'</i></a>'; }).join('')+'</div>';
+    h+='<div class="pp-col pp-side">';
+    if(sub){ h+='<a class="pp-sub" href="'+sub.u+'"><span class="ph" style="background-image:url(\''+sub.img+'\')"></span><span class="t"><small>Your subject</small><b>'+e(sub.n)+'</b></span><i>'+ARR+'</i></a>';
+      if(sub.mods.length) h+='<div class="pp-chips">'+sub.mods.map(function(m){return '<span>'+e(m)+'</span>';}).join('')+'</div>';
+      if(sub.tools.length) h+='<h3>Software you will use</h3><div class="pp-tools">'+sub.tools.map(function(t){ return '<span>'+(t[1]?'<img src="'+t[1]+'" alt="" width="22" height="22">':'')+e(t[0])+'</span>'; }).join('')+'</div>'; }
+    var links=gd.concat(sub?sub.more:[]).filter(function(x,i,a){ return a.findIndex(function(y){return y[1]===x[1];})===i; }).slice(0,6);
+    if(links.length) h+='<h3>'+(p.level?'Free guides for '+e(p.level):'Free guides')+'</h3><ul class="pp-links">'+links.map(function(x){ return '<li><a href="'+x[1]+'">'+e(x[0])+ARR+'</a></li>'; }).join('')+'</ul>';
+    h+='</div></div>'+(unl?ask(p,false):'')+'<div class="pp-cta"><a class="btn btn-primary" href="#quote">Book a free consultation'+ARR+'</a><span>Your level and subject are already filled in.</span>'+(unl?'':'<a class="pp-wa" href="'+wa('Hi EducationMent, I am '+aOf(p)+'. I am looking for help with ')+'" target="_blank" rel="noopener">Not quite right? Tell us what you need on WhatsApp'+ARR+'</a>')+'</div>';
+    box.innerHTML=h; sec.hidden=false; if(unl) bindAsk(p);
+  }
+  function aOf(p){ var sub=p.subject&&D.sub[p.subject]; return (p.level?'a '+p.level+' student':'a student')+(sub?' in '+sub.n:''); }
+  // shown when the level or subject is not in our lists: they type their course and send it to a mentor
+  function ask(p,alone){
+    var x='<div class="pp-ask'+(alone?' alone':'')+'">'+(alone?'<span class="eyebrow">Not listed?</span><h2>We cover more than <span class="serif">we list.</span></h2>':'<h3>Your course is not in our list</h3>')+
+      '<p>Tell us your course or topic and a mentor who knows it will reply on WhatsApp.</p>'+
+      '<form class="pp-askf"><label class="sr-only" for="pp-course">Your course or topic</label><input id="pp-course" name="course" type="text" maxlength="120" placeholder="e.g. Architecture, Public health, Psychology" autocomplete="off"><a class="btn btn-primary pp-askgo" href="'+wa('Hi EducationMent, I am '+aOf(p)+'. My course is not on your list. ')+'" target="_blank" rel="noopener">Ask on WhatsApp'+ARR+'</a></form>'+
+      (alone?'<p class="pp-alt">Prefer email? <a href="#quote">Book a free consultation</a> and write your course in the message.</p>':'')+'</div>';
+    return x;
+  }
+  function bindAsk(p){ var i=box.querySelector('#pp-course'), a=box.querySelector('.pp-askgo'); if(!i||!a) return;
+    function upd(){ var c=i.value.trim(); a.href=wa('Hi EducationMent, I am '+aOf(p)+'. '+(c?'My course is '+c+'. ':'My course is not on your list. ')+'Can you help?'); }
+    i.addEventListener('input',upd); upd();
+    box.querySelector('.pp-askf').addEventListener('submit',function(e){ e.preventDefault(); a.click(); }); }
+  document.addEventListener('em-profile',function(ev){ draw(ev.detail); });
+  try{ draw(JSON.parse(localStorage.getItem('em-profile')||'null')); }catch(_){}
 })();

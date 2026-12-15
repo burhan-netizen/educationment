@@ -1,6 +1,6 @@
 # EducationMent
 
-> EducationMent provides academic and software help for university students. Subject specialists coach students through dissertations, research and writing, and teach 43+ tools from SPSS and Python to SolidWorks. Students are served in the United Kingdom, United States, Australia, Dubai (UAE), New Zealand, Canada, Europe and India, with dedicated final year project and PhD publication programmes for Indian universities.
+> EducationMent provides academic and software help for university students. Subject specialists coach students through dissertations, research and writing, and teach 46+ tools from SPSS and Python to SolidWorks. Students are served in the United Kingdom, United States, Australia, Dubai (UAE), New Zealand, Canada, Europe and India, with dedicated final year project and PhD publication programmes for Indian universities.
 
 Key facts:
 
@@ -108,6 +108,7 @@ Key facts:
 * [Canada](https://educationment.com/locations/canada): Online and Research Help for Students in Canada
 * [United Arab Emirates](https://educationment.com/locations/uae): Help, Dissertation and Software Help in Dubai and the UAE
 * [New Zealand](https://educationment.com/locations/new-zealand): Online and Assignment Help in New Zealand
+* [Europe](https://educationment.com/locations/europe): Online Help, Thesis and Software Help for Students in Europe
 * [India](https://educationment.com/locations/india): Final Year Project Guidance, PhD Support and Online Help in India
 
 ## Company
