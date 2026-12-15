@@ -567,6 +567,7 @@ function header(R, active, quoteHref) {
       <li><a href="${R}contact.html"${on('contact')}>Contact</a></li>
     </ul></nav>
     <div class="cta">
+      <button class="nav-search" type="button" aria-label="Search the site" data-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd>Ctrl K</kbd></button>
       <a href="${quoteHref}" class="btn btn-primary magnetic">Free consultation <span class="arr">${ARR}</span></a>
       <button class="burger" aria-label="Open menu"><i></i><i></i></button>
     </div>
@@ -1367,6 +1368,10 @@ const HOME_FAQ = [
     '<span class="line"><span>Learn from experts.</span></span>\n        <span class="line"><span>Do your own</span></span>\n        <span class="line"><span><span class="serif">best$1</span> work.</span></span>');
   home = home.replace(/<p class="lead h-fade">[\s\S]*?<\/p>/, '<p class="lead h-fade">1:1 help for assignments, dissertations, final year projects, DBA and PhD research, with ' + K('tutoring') + ' available in <b>30+ subjects</b>, ' + K('training') + ' in ' + ALL_TOOLS.length + '+ software tools and career prep. ' + PAI + ' support for work you can proudly call your own.</p>');
   home = home.replace(/(<div class="hero-ctas h-fade">\s*<a href="#quote" class="btn btn-primary magnetic">)[^<]*/, '$1Book a free consultation ');
+  // hero filter: visitors pick their level and subject; the site then shows the services and subjects that fit them
+  { const lv = LEVEL_OPTS.filter(o => o !== 'Other'), so = SUBJECTS.map(x => [x.slug, x.name]);
+    const pf = '<form class="pfilter h-fade" data-pfilter aria-label="Show help for your course"><span class="pf-lbl">Show me help for</span><label class="pf-sel"><span class="sr-only">Your level</span><select name="level"><option value="">My level</option>' + lv.map(o => '<option>' + esc(o) + '</option>').join('') + '</select></label><label class="pf-sel"><span class="sr-only">Your subject</span><select name="subject"><option value="">My subject</option>' + so.map(([v, n]) => '<option value="' + v + '">' + esc(n) + '</option>').join('') + '</select></label><button class="pf-go" type="submit">Show my help <span class="arr">' + ARR + '</span></button><p class="pf-on" hidden><span class="pf-txt"></span><button type="button" class="pf-clear">Clear</button></p></form>';
+    home = home.replace(/(<div class="hero-ctas h-fade">[\s\S]*?<\/div>)(\s*<div class="hero-proof h-fade">)/, '$1\n      ' + pf + '$2'); }
   home = home.replace(/<div class="hero-proof h-fade">[\s\S]*?<\/div>\s*<\/div>\s*<div class="hero-visual"/, '<div class="hero-proof h-fade">\n        <div><b>5k<em>+</em></b><span>Students mentored</span></div>\n        <div><b>' + ALL_TOOLS.length + '<em>+</em></b><span>Tools & technologies covered</span></div>\n        <div><b>24<em>/7</em></b><span>WhatsApp support</span></div>\n      </div>\n    </div>\n    <div class="hero-visual"');
   // client change 19: no "Integrity first" floating card over the form
   home = home.replace(/\s*<div class="float-card fc-human">[\s\S]*?<\/div>\s*<\/div>/, '');
@@ -1387,7 +1392,11 @@ const HOME_FAQ = [
 
   swapSection('PROCESS', PROCESS);
   // client change 10: more modules under every discipline
-  swapSection('SUBJECTS', '<section class="sec subjects" id="subjects">\n  <div class="wrap">\n    <div class="sec-head">\n      <div><span class="eyebrow">Subjects</span><h2 class="split">Specialists for <span class="serif">every</span> discipline.</h2></div>\n      <p class="lead reveal">30+ subjects and hundreds of modules, each with a mentor who holds a degree in the field and knows what examiners look for.</p>\n    </div>\n    <div class="stile-grid stack">\n      ' + SUBJECTS.map((x, i) => { const m = SUBJ_DETAIL[x.slug].modules; return '<a class="stile" style="--r:' + Math.floor(i / 2) + ';--n:' + i + '" href="subjects/' + x.slug + '.html"><span class="stile-img" aria-hidden="true"><span class="stile-ph" style="background-image:url(\'assets/img/subj-' + x.slug + '-sm.webp\')"></span><span class="emo">' + ic(x.icon) + '</span></span><span class="stile-body"><h3>' + esc(x.name) + '<i>' + ARR + '</i></h3><ul>' + m.slice(0, 5).map(t => '<li>' + esc(t) + '</li>').join('') + '<li class="more"><span class="n-d">+' + (m.length - 5) + '</span><span class="n-m">+' + (m.length - 3) + '</span> more</li></ul></span></a>'; }).join('\n      ') + '\n    </div>\n    <div class="sub-foot reveal">\n      <p>Don\'t see your subject? <b>We cover 30+ subjects, including DBA research.</b> Ask us.</p>\n      <a href="#quote" class="btn btn-dark">Check your subject <span class="arr">' + ARR + '</span></a>\n    </div>\n  </div>\n</section>');
+  // subjects: one large card at a time; each slides over the last while a sticky index tracks the current one
+  { const N = SUBJECTS.length, pad = n => String(n).padStart(2, '0');
+    const idx = SUBJECTS.map((x, i) => '<li><a href="subjects/' + x.slug + '.html" data-i="' + i + '"><span>' + pad(i + 1) + '</span>' + esc(x.name) + '</a></li>').join('');
+    const cards = SUBJECTS.map((x, i) => { const m = SUBJ_DETAIL[x.slug].modules, lead = SUBJ_DETAIL[x.slug].lead.replace(/[\u0001\u0002]/g, ''); return '<article class="bcard" id="subj-' + x.slug + '" style="--i:' + i + '" data-subj="' + x.slug + '"><a class="bcard-img" href="subjects/' + x.slug + '.html" tabindex="-1" aria-hidden="true"><span class="bcard-ph" style="background-image:url(\'assets/img/subj-' + x.slug + '.webp\')"></span><span class="emo">' + ic(x.icon) + '</span></a><div class="bcard-body"><span class="bcard-n">' + pad(i + 1) + ' <i>/ ' + pad(N) + '</i></span><h3><a href="subjects/' + x.slug + '.html">' + esc(x.name) + '</a></h3><p>' + esc(lead) + '</p><ul>' + m.slice(0, 7).map(t => '<li>' + esc(t) + '</li>').join('') + '<li class="more"><span class="n-d">+' + (m.length - 7) + '</span><span class="n-m">+' + (m.length - 4) + '</span> more modules</li>' + '</ul><a class="btn btn-dark bcard-go" href="subjects/' + x.slug + '.html">Explore this subject <span class="arr">' + ARR + '</span></a></div></article>'; }).join('\n        ');
+    swapSection('SUBJECTS', '<section class="sec subjects" id="subjects">\n  <div class="wrap">\n    <div class="sec-head">\n      <div><span class="eyebrow">Subjects</span><h2 class="split">Specialists for <span class="serif">every</span> discipline.</h2></div>\n      <p class="lead reveal">30+ subjects and hundreds of modules, each with a mentor who holds a degree in the field and knows what examiners look for.</p>\n    </div>\n    <div class="sstack">\n      <nav class="sstack-idx" aria-label="Subjects"><b class="sstack-count"><span>01</span> / ' + pad(N) + '</b><ol>' + idx + '</ol></nav>\n      <div class="sstack-cards">\n        ' + cards + '\n      </div>\n    </div>\n    <div class="sub-foot reveal">\n      <p>Don\'t see your subject? <b>We cover 30+ subjects, including DBA research.</b> Ask us.</p>\n      <a href="#quote" class="btn btn-dark">Check your subject <span class="arr">' + ARR + '</span></a>\n    </div>\n  </div>\n</section>'); }
   home = home.replace("<p class=\"lead reveal\">Your work is only ever handled by an expert with a degree in your field, who knows its conventions, its sources and what examiners look for.</p>", "<p class=\"lead reveal\">You learn from a mentor with a degree in your field, who knows its conventions, its sources and what examiners look for.</p>");
 
   // a drawn 1:1 session: shared screen with a chart and margin notes, two call tiles, controls. No faces or names.
@@ -1589,6 +1598,24 @@ if (process.argv.includes('--og')) (async () => {
   if (icon) for (const [f, s] of [['icon-512.png', 512], ['icon-192.png', 192], ['apple-touch-icon.png', 180], ['favicon-32.png', 32]]) wr(`assets/icons/${f}`, await sharp(icon).resize(s, s).png().toBuffer());
   console.log('wrote', fs.readdirSync(path.join(ROOT, 'assets/og')).length, 'social preview images', icon ? 'and 4 icons' : '(app icons skipped: source not found)');
 })();
+
+/* ======================= site search index: one small record per page, loaded by the nav search on first use ======================= */
+{
+  const TYPE = { services: 'Service', subjects: 'Subject', guides: 'Guide', courses: 'Course', locations: 'Location', universities: 'University', tutors: 'Tutors', topics: 'Topic ideas', 'student-tools': 'Free tool' };
+  const strip = h => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
+  const out = []; (function walk(d, rel) { for (const f of fs.readdirSync(d)) { if (['build', 'node_modules', '.git', 'assets'].includes(f)) continue; const fp = path.join(d, f), r = rel ? rel + '/' + f : f; if (fs.statSync(fp).isDirectory()) walk(fp, r); else if (f.endsWith('.html')) {
+    const h = fs.readFileSync(fp, 'utf8'); if (/name="robots" content="noindex/.test(h)) continue;
+    const title = strip((h.match(/<title>([\s\S]*?)<\/title>/) || [, ''])[1]).replace(/\s*\|\s*EducationMent\s*$/, '');
+    const desc = strip((h.match(/<meta name="description" content="([^"]*)"/) || [, ''])[1]);
+    const main = h.replace(/<!--HEADER-->[\s\S]*?<!--\/HEADER-->/, '').replace(/<footer[\s\S]*$/, '');
+    const heads = [...main.matchAll(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/g)].map(m => strip(m[1])).filter(Boolean);
+    const top = r.includes('/') ? r.split('/')[0] : '';
+    out.push({ u: r === 'index.html' ? '' : r, t: title, d: desc.slice(0, 180), k: [...new Set(heads)].join(' · ').slice(0, 360), y: TYPE[top] || 'Page' });
+  } } })(ROOT, '');
+  out.sort((x, y) => x.u.localeCompare(y.u));
+  fs.writeFileSync(path.join(ROOT, 'assets/search-index.json'), JSON.stringify(out));
+  console.log('search index:', out.length, 'pages,', Math.round(fs.statSync(path.join(ROOT, 'assets/search-index.json')).size / 1024), 'KB');
+}
 
 /* ======================= cache busting: tag site.css and site.js with a content hash ======================= */
 {

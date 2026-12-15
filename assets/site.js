@@ -500,7 +500,7 @@ if (window.gsap && !reduced) {
   gsap.registerPlugin(ScrollTrigger);
   const has=s=>!!$(s);
   if (window.Lenis && !lite){
-    const lenis=new Lenis({lerp:0.12,smoothWheel:true,wheelMultiplier:1});
+    const lenis=window.__lenis=new Lenis({lerp:0.12,smoothWheel:true,wheelMultiplier:1});
     lenis.on('scroll',ScrollTrigger.update);
     gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
     $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{ const id=a.getAttribute('href'); if(id.length>1 && $(id)){ e.preventDefault(); lenis.scrollTo(id,{offset:-90}); } }));
@@ -639,49 +639,132 @@ b.addEventListener('click',()=>{window.scrollTo({top:0,behavior:matchMedia('(pre
 let t=false;const upd=()=>{b.classList.toggle('show',scrollY>innerHeight*1.5);t=false};
 addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passive:true});upd();})();
 
-/* subject cards: staged entrance as they scroll in (photo unmasks and settles, then title, then chips) */
+/* subjects: one large card at a time. Each card sticks below the header; the next slides over it and the covered one eases back.
+   The sticky index on the left follows the card in front and jumps to any subject. */
 (function(){
+  var wrap=document.querySelector('.sstack'); if(!wrap) return;
+  var cards=[].slice.call(wrap.querySelectorAll('.bcard')), links=[].slice.call(wrap.querySelectorAll('.sstack-idx a')), cnt=wrap.querySelector('.sstack-count span');
+  var cur=-1;
+  function setCur(i){ if(i===cur) return; cur=i; links.forEach(function(a,k){a.classList.toggle('on',k===i);}); if(cnt) cnt.textContent=String(i+1).padStart(2,'0'); }
+  function stickTop(c){ return parseFloat(getComputedStyle(c).top)||0; }
+  function natTop(i){ var first=cards[0]; var gap=parseFloat(getComputedStyle(wrap.querySelector('.sstack-cards')).rowGap)||0; var base=first.parentNode.getBoundingClientRect().top+scrollY; var y=base; for(var k=0;k<i;k++) y+=cards[k].offsetHeight+gap; return y; }
+  function update(){ var best=0; cards.forEach(function(c,i){ if(natTop(i)-stickTop(c)<=scrollY+innerHeight*.35) best=i; }); setCur(best); }
+  addEventListener('scroll',function(){ requestAnimationFrame(update); },{passive:true}); update();
+  links.forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); var i=+a.dataset.i, y=natTop(i)-stickTop(cards[i])+2; if(window.__lenis) window.__lenis.scrollTo(y,{duration:1.2}); else window.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }); });
   if(!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var cards=[].slice.call(document.querySelectorAll('.stile'));
-  if(!cards.length) return;
-  var ease='expo.out';
-  cards.forEach(function(c){
-    gsap.set(c,{opacity:0});
-    gsap.set(c.querySelector('.stile-img'),{clipPath:'inset(0 100% 0 0 round 0px)'});
-    gsap.set(c.querySelector('.stile-ph'),{scale:1.18});
-    gsap.set(c.querySelector('.emo'),{opacity:0,scale:.7});
-    gsap.set(c.querySelector('h3'),{opacity:0,y:12});
-    gsap.set(c.querySelectorAll('li'),{opacity:0,y:8});
+  cards.forEach(function(c,i){
+    var ph=c.querySelector('.bcard-ph');
+    gsap.fromTo(ph,{scale:1.14},{scale:1,ease:'none',scrollTrigger:{trigger:c,start:'top bottom',end:'top 30%',scrub:.6}});
+    var next=cards[i+1]; if(!next) return;
+    gsap.fromTo(c,{scale:1,filter:'brightness(1)'},{scale:.92,filter:'brightness(.9)',ease:'none',immediateRender:false,
+      scrollTrigger:{trigger:next,start:'top bottom',end:function(){return 'top '+(stickTop(next)+4)+'px';},scrub:.5,invalidateOnRefresh:true}});
   });
-  ScrollTrigger.batch(cards,{start:'top 88%',once:true,onEnter:function(batch){
-    batch.forEach(function(c,i){
-      var tl=gsap.timeline({delay:i*.09,onComplete:function(){gsap.set(c,{clearProps:'opacity'});gsap.set([c.querySelector('.stile-img'),c.querySelector('.stile-ph'),c.querySelector('.emo'),c.querySelector('h3')].concat([].slice.call(c.querySelectorAll('li'))),{clearProps:'opacity,transform,clipPath'});}});
-      tl.to(c,{opacity:1,duration:.8,ease:'power2.out'},0)
-        .to(c.querySelector('.stile-img'),{clipPath:'inset(0 0% 0 0 round 0px)',duration:1.15,ease:'expo.inOut'},.05)
-        .to(c.querySelector('.stile-ph'),{scale:1,duration:1.8,ease:ease},.05)
-        .to(c.querySelector('h3'),{opacity:1,y:0,duration:.9,ease:ease},.3)
-        .to(c.querySelectorAll('li'),{opacity:1,y:0,duration:.7,ease:ease,stagger:.04},.42)
-        .to(c.querySelector('.emo'),{opacity:1,scale:1,duration:.8,ease:'back.out(2.2)'},.7);
-    });
-  }});
 })();
 
-/* subject cards stack: each row sticks under the header and the next row slides over it; covered rows ease back a little */
+/* site search: a nav button (and Ctrl/Cmd K or "/") opens a search over every page; the index loads on first open */
 (function(){
-  if(!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var grid=document.querySelector('.stile-grid.stack'); if(!grid) return;
-  var cards=[].slice.call(grid.querySelectorAll('.stile'));
-  ScrollTrigger.matchMedia({
-    '(min-width:901px)':function(){ setup(2); },
-    '(max-width:900px)':function(){ setup(1); }
-  });
-  function setup(cols){
-    var rows=Math.ceil(cards.length/cols), last=cards[(rows-1)*cols];
-    cards.forEach(function(c,i){
-      var r=Math.floor(i/cols); if(r>=rows-1) return;
-      var next=cards[(r+1)*cols];
-      gsap.fromTo(c,{scale:1,filter:'brightness(1)'},{scale:1-.04*(rows-1-r)/(rows-1)-.02,filter:'brightness(.96)',ease:'none',immediateRender:false,
-        scrollTrigger:{trigger:next,start:'top 85%',endTrigger:last,end:'top 30%',scrub:.6}});
-    });
+  var btns=document.querySelectorAll('[data-search]'); if(!btns.length) return;
+  var sc=document.querySelector('script[src*="assets/site.js"]'), base=sc?new URL('../',sc.src).href:'/';
+  var wa=(document.querySelector('a[href*="wa.me"]')||{}).href||'contact.html';
+  var data=null, loading=null, sel=0, list=[];
+  var POP=[['Dissertation help','services/dissertation-mentoring.html'],['SPSS','tools.html'],['Python','courses.html'],['DBA','services/dba-research-help.html'],['Nursing','subjects/nursing.html'],['APA referencing','guides.html'],['Free templates','templates.html']];
+  var el=document.createElement('div'); el.className='srch'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label','Search EducationMent'); el.hidden=true;
+  el.innerHTML='<div class="srch-back" data-close></div><div class="srch-box"><div class="srch-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search services, subjects, software, guides…" aria-label="Search" autocomplete="off" spellcheck="false"><button type="button" class="srch-x" data-close aria-label="Close search"><span class="k">Esc</span><span class="m">Close</span></button></div><div class="srch-res" role="listbox"></div><div class="srch-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>Enter</kbd> to open</span><a href="'+wa+'" target="_blank" rel="noopener">Can\u2019t find it? Ask us on WhatsApp</a></div></div>';
+  document.body.appendChild(el);
+  var inp=el.querySelector('input'), res=el.querySelector('.srch-res');
+  function load(){ if(data) return Promise.resolve(data); if(!loading) loading=fetch(base+'assets/search-index.json').then(function(r){return r.json();}).then(function(d){data=d.map(function(x){x.h=(x.t+' '+x.d+' '+x.k+' '+x.y).toLowerCase(); x.tl=x.t.toLowerCase(); return x;}); return data;}); return loading; }
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function hl(s,toks){ var o=esc(s); toks.forEach(function(t){ if(t.length<2) return; o=o.replace(new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>'); }); return o; }
+  function prof(){ try{return JSON.parse(localStorage.getItem('em-profile')||'null')||{};}catch(e){return {};} }
+  function render(){
+    var q=inp.value.trim().toLowerCase();
+    if(!q){ list=POP.map(function(p){return {t:p[0],u:p[1],y:'Popular',d:''};}); sel=0;
+      res.innerHTML='<p class="srch-lbl">Popular searches</p><div class="srch-pop">'+POP.map(function(p,i){return '<a href="'+base+p[1]+'" data-i="'+i+'">'+esc(p[0])+'</a>';}).join('')+'</div>'; return; }
+    if(!data){ res.innerHTML='<p class="srch-lbl">Loading…</p>'; load().then(render); return; }
+    var toks=q.split(/\s+/).filter(Boolean), me=prof();
+    list=data.map(function(x){ var s=0; for(var i=0;i<toks.length;i++){ var t=toks[i]; if(x.h.indexOf(t)<0) return null; s+= x.tl.indexOf(t)>-1 ? (new RegExp('\\b'+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(x.tl)?14:9) : (x.k.toLowerCase().indexOf(t)>-1?4:2); }
+      if(x.y==='Service'||x.y==='Subject') s+=4; if(x.y==='Page') s+=2; if(me.subject&&x.u.indexOf(me.subject)>-1) s+=5; return {x:x,s:s}; })
+      .filter(Boolean).sort(function(a,b){return b.s-a.s||a.x.t.length-b.x.t.length;}).slice(0,8).map(function(r){return r.x;});
+    sel=0;
+    if(!list.length){ res.innerHTML='<p class="srch-none">No pages match \u201c'+esc(inp.value.trim())+'\u201d. Try a subject, a software name or a service, or <a href="'+wa+'" target="_blank" rel="noopener">ask us on WhatsApp</a>.</p>'; return; }
+    res.innerHTML=list.map(function(x,i){ return '<a class="srch-hit'+(i===0?' on':'')+'" role="option" href="'+base+x.u+'" data-i="'+i+'"><span class="srch-y">'+esc(x.u?x.y:'Home')+'</span><span class="srch-t">'+hl(x.u?x.t:'EducationMent home',toks)+'</span>'+(x.d?'<span class="srch-d">'+hl(x.d,toks)+'</span>':'')+'</a>'; }).join('');
   }
+  function move(d){ var hits=res.querySelectorAll('.srch-hit'); if(!hits.length) return; sel=(sel+d+hits.length)%hits.length; hits.forEach(function(h,i){h.classList.toggle('on',i===sel);}); hits[sel].scrollIntoView({block:'nearest'}); }
+  var last=null;
+  function open(){ last=document.activeElement; el.hidden=false; document.documentElement.classList.add('srch-open'); if(window.__lenis) window.__lenis.stop(); requestAnimationFrame(function(){el.classList.add('on');}); inp.value=''; render(); load(); setTimeout(function(){inp.focus();},30); }
+  function close(){ el.classList.remove('on'); document.documentElement.classList.remove('srch-open'); if(window.__lenis) window.__lenis.start(); setTimeout(function(){el.hidden=true;},200); if(last&&last.focus) last.focus(); }
+  btns.forEach(function(b){ b.addEventListener('click',function(e){e.preventDefault();open();}); });
+  el.addEventListener('click',function(e){ if(e.target.closest('[data-close]')) close(); });
+  inp.addEventListener('input',render);
+  inp.addEventListener('keydown',function(e){ if(e.key==='ArrowDown'){e.preventDefault();move(1);} else if(e.key==='ArrowUp'){e.preventDefault();move(-1);} else if(e.key==='Enter'){ var h=res.querySelectorAll('.srch-hit')[sel]; if(h){e.preventDefault(); location.href=h.href;} } });
+  document.addEventListener('keydown',function(e){
+    if(!el.hidden&&e.key==='Escape'){ e.preventDefault(); close(); return; }
+    var typing=/input|textarea|select/i.test((e.target.tagName||''))||e.target.isContentEditable;
+    if(el.hidden&&((e.key==='k'||e.key==='K')&&(e.ctrlKey||e.metaKey)||(e.key==='/'&&!typing))){ e.preventDefault(); open(); }
+  });
+  if(/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelectorAll('.nav-search kbd').forEach(function(k){k.textContent='\u2318K';});
+})();
+
+/* personal filter: the hero asks for level and subject, saved on this device only. Across the site, service and subject
+   cards that do not fit are tucked away behind a "Show all" bar, and every consultation form is prefilled. */
+(function(){
+  var KEY='em-profile';
+  var ALL=['Undergraduate',"Master's / MBA",'PhD','DBA','B.Tech / BE / BCA','MCA / M.Tech','Working professional'];
+  var SVC={
+    'dissertation-mentoring':['Undergraduate',"Master's / MBA",'PhD','B.Tech / BE / BCA','MCA / M.Tech'],
+    'research-writing-coaching':['Undergraduate',"Master's / MBA",'PhD','B.Tech / BE / BCA','MCA / M.Tech','Working professional'],
+    'research-proposal-guidance':["Master's / MBA",'PhD','DBA','MCA / M.Tech'],
+    'data-analysis-training':ALL,
+    'programming-tutoring':['Undergraduate',"Master's / MBA",'B.Tech / BE / BCA','MCA / M.Tech','Working professional'],
+    'engineering-software-training':['Undergraduate',"Master's / MBA",'B.Tech / BE / BCA','MCA / M.Tech','Working professional'],
+    'live-sessions':ALL,
+    'presentation-viva-coaching':['Undergraduate',"Master's / MBA",'PhD','DBA','B.Tech / BE / BCA','MCA / M.Tech'],
+    'career-readiness':['Undergraduate',"Master's / MBA",'PhD','B.Tech / BE / BCA','MCA / M.Tech','Working professional'],
+    'dba-research-help':['DBA'],
+    'final-year-project-mentoring':['B.Tech / BE / BCA','MCA / M.Tech'],
+    'phd-publication-guidance':['PhD']
+  };
+  function get(){ try{return JSON.parse(localStorage.getItem(KEY)||'null')||{};}catch(e){return {};} }
+  function set(p){ try{ if(p.level||p.subject) localStorage.setItem(KEY,JSON.stringify(p)); else localStorage.removeItem(KEY);}catch(e){} }
+  function slugOf(el,kind){ var a=el.matches('a[href]')?el:el.querySelector('a[href*="'+kind+'/"]'); var m=a&&a.getAttribute('href').match(new RegExp(kind+'/([a-z0-9-]+)\\.html')); return m?m[1]:''; }
+  function subjName(slug){ var o=document.querySelector('[data-pfilter] select[name=subject] option[value="'+slug+'"]'); if(o) return o.textContent; return slug.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}); }
+  function label(p){ return [p.level, p.subject?subjName(p.subject):''].filter(Boolean).join(' · '); }
+
+  function apply(){
+    var p=get(); var main=document.querySelector('main')||document.body;
+    // reset
+    [].forEach.call(main.querySelectorAll('.pf-hide'),function(e){e.classList.remove('pf-hide');});
+    [].forEach.call(main.querySelectorAll('.pf-bar'),function(e){e.remove();});
+    [].forEach.call(main.querySelectorAll('.pf-mine'),function(e){e.classList.remove('pf-mine');}); [].forEach.call(main.querySelectorAll('.pf-marked'),function(e){e.classList.remove('pf-marked');});
+    var groups=[];
+    function group(sel,kind,test){ var els=[].slice.call(main.querySelectorAll(sel)); if(!els.length) return; var byParent=new Map(); els.forEach(function(e){ if(e.closest('.mega,.mobile-menu,footer')) return; var g=byParent.get(e.parentNode)||[]; g.push(e); byParent.set(e.parentNode,g); }); byParent.forEach(function(list,parent){ groups.push({parent:parent,list:list,kind:kind,test:test}); }); }
+    if(p.level){ var svcTest=function(e){ var s=slugOf(e,'services'); return !SVC[s]||SVC[s].indexOf(p.level)>-1; }; group('.svc','services',svcTest); group('.india-card','services',svcTest); }
+    if(p.subject){ var subTest=function(e){ return slugOf(e,'subjects')===p.subject; }; group('.bcard','subjects',subTest); group('a.subj','subjects',subTest); }
+    groups.forEach(function(g){
+      var keep=g.list.filter(g.test);
+      if(!keep.length||keep.length===g.list.length){ if(g.kind==='services'&&!keep.length){ var sec=g.parent.closest('section'); if(sec&&sec.classList.contains('india-sec')) sec.classList.add('pf-hide'); } return; }
+      g.list.forEach(function(e){ if(keep.indexOf(e)<0) e.classList.add('pf-hide'); else e.classList.add('pf-mine'); });
+      var what=g.kind==='services'?(keep.length===1?'service':'services'):(keep.length===1?'subject':'subjects');
+      var bar=document.createElement('div'); bar.className='pf-bar';
+      bar.innerHTML='<span><b>'+keep.length+' of '+g.list.length+'</b> '+what+' shown for <b>'+label(p).replace(/</g,'&lt;')+'</b></span><span class="pf-acts"><button type="button" data-pf-all>Show all</button><button type="button" data-pf-change>Change</button></span>';
+      var anchor=g.parent.closest('.sstack')||g.parent; anchor.parentNode.insertBefore(bar,anchor);
+      bar.querySelector('[data-pf-all]').addEventListener('click',function(){ g.list.forEach(function(e){e.classList.remove('pf-hide');}); g.parent.classList.add('pf-marked'); var st=g.parent.closest('.sstack'); if(st) st.classList.remove('pf-single'); bar.querySelector('span').innerHTML='Showing all <b>'+g.list.length+'</b> '+(g.kind==='services'?'services':'subjects')+'. Yours are marked.'; this.remove(); refresh(); });
+      bar.querySelector('[data-pf-change]').addEventListener('click',function(){ var f=document.querySelector('[data-pfilter]'); if(f){ (window.__lenis?window.__lenis.scrollTo(0,{duration:1}):window.scrollTo({top:0,behavior:'smooth'})); setTimeout(function(){ var s=f.querySelector('select'); s&&s.focus(); },700); } else location.href=(document.querySelector('.logo')||{}).href||'/'; });
+    });
+    // the stack: a single remaining card should not stick
+    var stack=document.querySelector('.sstack'); if(stack){ stack.classList.toggle('pf-single',!!stack.querySelector('.bcard.pf-hide')); }
+    // forms: prefill level everywhere, subject except on subject pages (they already name theirs)
+    [].forEach.call(document.querySelectorAll('select[name=level]:not([data-pfilter] *)'),function(s){ if(p.level&&[].some.call(s.options,function(o){return o.value===p.level||o.text===p.level;})) s.value=p.level; });
+    if(p.subject&&!/\/subjects\//.test(location.pathname)){ var nm=subjName(p.subject); [].forEach.call(document.querySelectorAll('select[name=subject]:not([data-pfilter] *)'),function(s){ [].forEach.call(s.options,function(o){ if(o.text===nm||o.value===nm) s.value=o.value; }); }); }
+    // hero form state
+    var f=document.querySelector('[data-pfilter]'); if(f){ f.level.value=p.level||''; f.subject.value=p.subject||''; var on=f.querySelector('.pf-on'); on.hidden=!(p.level||p.subject); f.classList.toggle('is-set',!on.hidden); on.querySelector('.pf-txt').innerHTML=on.hidden?'':'Personalised for <b>'+label(p).replace(/</g,'&lt;')+'</b>'; }
+    refresh();
+  }
+  function refresh(){ if(window.ScrollTrigger) requestAnimationFrame(function(){ ScrollTrigger.refresh(); }); }
+  var f=document.querySelector('[data-pfilter]');
+  if(f){
+    f.addEventListener('submit',function(e){ e.preventDefault(); var p={level:f.level.value,subject:f.subject.value}; set(p); apply(); var t=document.getElementById('services'); if(t&&(p.level||p.subject)){ var y=t.getBoundingClientRect().top+scrollY-70; window.__lenis?window.__lenis.scrollTo(y,{duration:1.2}):window.scrollTo({top:y,behavior:'smooth'}); } });
+    f.querySelector('.pf-clear').addEventListener('click',function(){ set({}); apply(); });
+  }
+  apply();
 })();
