@@ -54,6 +54,19 @@ module.exports = {
     ['university-of-law', 'The University of Law', 'University of Law', 'London and other cities', 'london', 'private'],
     ['bpp-university', 'BPP University', 'BPP', 'London and other cities', 'london', 'private'],
     ['arden-university', 'Arden University', 'Arden', 'London, Birmingham and Manchester', 'london', 'private', 'Arden teaches online and through blended study centres, so many students combine study with work.'],
+    // added Dec 2026 at the client's request
+    ['university-of-lancashire', 'The University of Lancashire', 'Lancashire', 'Preston', '', 'uni'],
+    ['university-of-essex', 'University of Essex', 'Essex', 'Colchester', '', 'uni'],
+    ['leeds-beckett-university', 'Leeds Beckett University', 'Leeds Beckett', 'Leeds', '', 'uni'],
+    ['university-of-east-anglia', 'University of East Anglia', 'UEA', 'Norwich', '', 'uni'],
+    ['university-of-southampton', 'University of Southampton', 'Southampton', 'Southampton', '', 'uni'],
+    ['university-of-glasgow', 'University of Glasgow', 'Glasgow', 'Glasgow', '', 'uni'],
+    ['bournemouth-university', 'Bournemouth University', 'Bournemouth', 'Poole', '', 'uni'],
+    ['university-of-birmingham', 'University of Birmingham', 'Birmingham', 'Birmingham', '', 'uni'],
+    ['university-of-west-london', 'University of West London', 'UWL', 'London', '', 'uni'],
+    ['solent-university', 'Solent University', 'Solent', 'Southampton', '', 'uni'],
+    ['glasgow-caledonian-university', 'Glasgow Caledonian University', 'GCU', 'Glasgow', '', 'uni'],
+    ['ravensbourne-university-london', 'Ravensbourne University London', 'Ravensbourne', 'London', '', 'uni'],
   ],
   canada: [
     ['conestoga-college', 'Conestoga College', 'Conestoga', 'Kitchener and Waterloo', 'waterloo', 'college'],
@@ -86,6 +99,12 @@ module.exports = {
     ['fairleigh-dickinson-vancouver', 'Fairleigh Dickinson University Vancouver', 'FDU Vancouver', 'Vancouver', 'vancouver', 'private'],
     ['university-of-windsor', 'University of Windsor', 'Windsor', 'Windsor', '', 'uni'],
     ['trinity-western-university', 'Trinity Western University', 'TWU', 'Langley and Richmond', 'vancouver', 'uni'],
+    // added Dec 2026 at the client's request
+    ['toronto-metropolitan-university', 'Toronto Metropolitan University', 'TMU', 'Toronto', '', 'uni'],
+    ['york-university', 'York University', 'York', 'Toronto', '', 'uni'],
+    ['concordia-university', 'Concordia University', 'Concordia', 'Montreal', '', 'uni'],
+    ['university-of-waterloo', 'University of Waterloo', 'Waterloo', 'Waterloo', '', 'uni'],
+    ['university-of-british-columbia', 'University of British Columbia', 'UBC', 'Vancouver', '', 'uni'],
   ],
   australia: [
     ['federation-university', 'Federation University', 'Federation', 'Ballarat, Melbourne and Sydney', 'melbourne', 'uni'],
@@ -115,6 +134,12 @@ module.exports = {
     ['kaplan-business-school', 'Kaplan Business School', 'Kaplan', 'Sydney, Melbourne, Brisbane, Adelaide and Perth', 'sydney', 'private'],
     ['holmes-institute', 'Holmes Institute', 'Holmes', 'Melbourne, Sydney and Brisbane', 'melbourne', 'private'],
     ['excelsia-college', 'Excelsia College', 'Excelsia', 'Sydney', 'sydney', 'private'],
+    // added Dec 2026 at the client's request
+    ['university-of-sydney', 'University of Sydney', 'Sydney', 'Sydney', '', 'uni'],
+    ['university-of-melbourne', 'University of Melbourne', 'Melbourne', 'Melbourne', '', 'uni'],
+    ['university-of-queensland', 'University of Queensland', 'UQ', 'Brisbane', '', 'uni'],
+    ['australian-catholic-university', 'Australian Catholic University', 'ACU', 'Multiple campuses', '', 'uni'],
+    ['university-of-wollongong', 'University of Wollongong', 'Wollongong', 'Wollongong', '', 'uni'],
   ],
   usa: [
     ['northeastern-university', 'Northeastern University', 'Northeastern', 'Boston', 'boston', 'uni', 'Northeastern\'s graduate programmes also run at campuses beyond Boston, and co op work placements are part of many degrees.'],
@@ -138,6 +163,12 @@ module.exports = {
     ['university-of-houston', 'University of Houston', 'UH', 'Houston', 'houston', 'uni'],
     ['san-jose-state-university', 'San José State University', 'SJSU', 'San José', 'san-francisco', 'uni'],
     ['university-of-washington', 'University of Washington', 'UW', 'Seattle', 'seattle', 'uni'],
+    // added Dec 2026 at the client's request
+    ['boston-university', 'Boston University', 'BU', 'Boston', '', 'uni'],
+    ['university-of-florida', 'University of Florida', 'UF', 'Gainesville', '', 'uni'],
+    ['purdue-university', 'Purdue University', 'Purdue', 'West Lafayette', '', 'uni'],
+    ['georgia-tech', 'Georgia Institute of Technology', 'Georgia Tech', 'Atlanta', '', 'uni'],
+    ['university-of-michigan', 'University of Michigan', 'Michigan', 'Ann Arbor', '', 'uni'],
   ],
   uae: [
     ['bits-pilani-dubai', 'BITS Pilani Dubai Campus', 'BITS Dubai', 'Dubai', 'dubai', 'branch', 'BITS Pilani Dubai follows the Indian BITS academic system, with its own evaluation and project requirements.'],
@@ -153,6 +184,11 @@ module.exports = {
     ['skyline-university-college', 'Skyline University College', 'Skyline', 'Sharjah', 'sharjah', 'uni'],
     ['westford-university-college', 'Westford University College', 'Westford', 'Sharjah', 'sharjah', 'private'],
     ['abu-dhabi-university', 'Abu Dhabi University', 'ADU', 'Abu Dhabi', 'abu-dhabi', 'uni'],
+    // added Dec 2026 at the client's request
+    ['university-of-birmingham-dubai', 'University of Birmingham Dubai', 'Birmingham Dubai', 'Dubai', '', 'uni'],
+    ['university-of-dubai', 'University of Dubai', 'University of Dubai', 'Dubai', '', 'uni'],
+    ['american-university-in-dubai', 'American University in Dubai', 'AUD', 'Dubai', '', 'uni'],
+    ['zayed-university', 'Zayed University', 'Zayed', 'Dubai and Abu Dhabi', '', 'uni'],
   ],
   'new-zealand': [
     ['aut', 'Auckland University of Technology', 'AUT', 'Auckland', 'auckland', 'uni'],
@@ -164,6 +200,10 @@ module.exports = {
     ['otago-polytechnic-auckland', 'Otago Polytechnic Auckland', 'Otago Polytechnic Auckland', 'Auckland', 'auckland', 'campus'],
     ['lincoln-university', 'Lincoln University', 'Lincoln', 'Lincoln, near Christchurch', 'christchurch', 'uni'],
     ['university-of-canterbury', 'University of Canterbury', 'Canterbury', 'Christchurch', 'christchurch', 'uni'],
+    // added Dec 2026 at the client's request
+    ['victoria-university-of-wellington', 'Victoria University of Wellington', 'Victoria Wellington', 'Wellington', '', 'uni'],
+    ['university-of-otago', 'University of Otago', 'Otago', 'Dunedin', '', 'uni'],
+    ['ara-institute-of-canterbury', 'Ara Institute of Canterbury', 'Ara', 'Christchurch', '', 'uni'],
   ],
 };
 

@@ -22,7 +22,35 @@ function finalize(html) {
   html = html.split('href="#"').join(`href="${WA_URL}" target="_blank" rel="noopener"`);
   return html;
 }
-const W = (rel, s) => { const p = path.join(ROOT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, rel.endsWith('.html') ? finalize(s) : s); };
+// Client wording rule (Dec 2026): visible copy says "help" instead of mentoring, coaching, training and tutoring.
+// "Live tutoring" stays, URLs and slugs are untouched, and K('word') keeps a word where the client asked for it.
+// The recruitment page and the legal pages keep their exact wording.
+const KEEP_OPEN = '\u0001', KEEP_CLOSE = '\u0002';
+const K = w => KEEP_OPEN + w + KEEP_CLOSE;
+const DEWORD_SKIP = new Set(['become-a-mentor.html', 'terms.html', 'privacy.html', 'refund-policy.html', 'academic-integrity.html']);
+function dewords(html, rel = '') {
+  if (DEWORD_SKIP.has(rel)) return html.split(KEEP_OPEN).join('').split(KEEP_CLOSE).join('');
+  const kase = (from, to) => from === from.toUpperCase() ? to.toUpperCase() : from[0] === from[0].toUpperCase() ? to[0].toUpperCase() + to.slice(1) : to;
+  const fix = t => {
+    t = t.replace(/\b(live|Live|LIVE) (tutoring|Tutoring)\b/g, (m, a, b) => a + ' ' + K(b));
+    t = t.replace(/Research (&amp;|&) Writing Coaching/g, 'Research $1 Writing');
+    t = t.replace(/(?<![\w\-\/.#=\u0001])(mentoring|coaching|training|tutoring)(?![\w\-\u0002])/gi, m => kase(m, 'help'));
+    // tidy the phrases the swap leaves behind
+    t = t.replace(/\b(help)((?:,| and| or| &amp;| &|,? and)\s+help\b)+/gi, '$1');
+    t = t.replace(/\bhelp help\b/gi, m => m.split(' ')[0]);
+    t = t.replace(/\b(a|your|our|the) help plan\b/gi, '$1 plan').replace(/\bhelp plan\b/gi, 'plan');
+    t = t.replace(/\bhelp programmes\b/gi, m => kase(m, 'programmes')).replace(/\bhelp (session|sessions)\b/gi, (m, x) => kase(m, x));
+    t = t.replace(/(^|[.!?]\s+)Help (and|&amp;|&) (\w+) help\b/g, '$1Academic $2 $3 help');
+    t = t.replace(/\b([\w']+) (help|Help) (and|&amp;|&) ([\w']+) (help|Help)\b/g, (m, a, h1, j, b, h2) => /^(of|for|with|in|get|need|and|to|can|you|we|I)$/i.test(a) ? m : `${a} ${j} ${b} ${h2}`);
+    t = t.replace(/\byears of help\b/gi, m => kase(m, 'years of guiding students'));
+    t = t.replace(/\bhelp service\b/g, 'support service').replace(/\bthrough help\b/g, 'through guidance').replace(/\bhelp roles\b/g, 'mentor roles');
+    return t;
+  };
+  const attrs = /(\s(?:content|alt|title|aria-label|placeholder|data-svc|data-default)=")([^"]*)(")/g;
+  html = html.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, text) => tag ? tag.replace(attrs, (a, b, v, c) => b + fix(v) + c) : fix(text));
+  return html.split(KEEP_OPEN).join('').split(KEEP_CLOSE).join('');
+}
+const W = (rel, s) => { const p = path.join(ROOT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, rel.endsWith('.html') ? dewords(finalize(s), rel.replace(/\\/g, '/')) : rel.endsWith('.txt') ? dewords(s, rel) : s); };
 
 /* ======================= icons ======================= */
 const I = {
@@ -70,7 +98,7 @@ const WA = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 
 
 /* ======================= content ======================= */
 const SERVICES = [
-  { slug: 'dissertation-mentoring', name: 'Dissertation & Thesis Mentoring', menu: 'Dissertation Mentoring', icon: 'cap', opt: 'Dissertation Mentoring', img: 'svc-thesis-dissertation-writing',
+  { slug: 'dissertation-mentoring', name: 'Dissertation & Thesis Help', menu: 'Dissertation Help & Guidance', icon: 'cap', opt: 'Dissertation Help & Guidance', img: 'svc-thesis-dissertation-writing',
     short: 'A specialist mentor beside you from proposal to submission.',
     h1: 'Your dissertation, with a <span class="serif">specialist</span> in your corner.',
     lead: 'A mentor with a PhD or Master\'s in your field guides every stage of your dissertation: sharpening your question, shaping your method, reviewing your chapters and preparing you for the viva.',
@@ -89,7 +117,7 @@ const SERVICES = [
       ['Can you help me analyse data I have already collected?', 'Yes. Your mentor will walk you through the right tests in your software, help you read the output and show you how to report it properly.'],
       ['Will my mentor work in my supervisor\'s style?', 'Share your handbook, rubric and supervisor feedback. Your mentor will make sure their guidance fits exactly what your department expects.'],
     ] },
-  { slug: 'research-writing-coaching', name: 'Research & Writing Coaching', menu: 'Research & Writing Coaching', icon: 'pen', opt: 'Writing Coaching', img: 'svc-research-papers',
+  { slug: 'research-writing-coaching', name: 'Research & Writing', menu: 'Research & Writing', icon: 'pen', opt: 'Research & Writing', img: 'svc-research-papers',
     short: 'Learn to write papers, essays and reports that score.',
     h1: 'Write with the <span class="serif">confidence</span> of an expert.',
     lead: 'Essays, research papers, reports, case studies and reflections. A subject specialist shows you how to plan, argue, evidence and reference them, then gives detailed feedback on your drafts.',
@@ -127,7 +155,7 @@ const SERVICES = [
       ['Do you support PhD applications?', 'Yes. We regularly coach applicants on PhD proposals and help them tailor the proposal to the programme and supervisor they are approaching.'],
       ['Can the same mentor continue with my dissertation?', 'Absolutely. Many students keep the same mentor through the full project, which keeps the guidance consistent.'],
     ] },
-  { slug: 'data-analysis-training', name: 'Data Analysis & Statistics Training', menu: 'Data Analysis Training', icon: 'chart', opt: 'Data Analysis Training', img: 'subj-mathematics', tools: 'data',
+  { slug: 'data-analysis-training', name: 'Data Analysis & Statistics Help', menu: 'Data Analysis Help', icon: 'chart', opt: 'Data Analysis Help', img: 'subj-mathematics', tools: 'data',
     short: 'SPSS, R, Python, Power BI, Tableau and more, made clear.',
     h1: 'Make sense of your <span class="serif">data,</span> in any software.',
     lead: 'From cleaning a dataset to reporting the results, an analyst trains you in SPSS, R, Python, Excel, Power BI, Tableau, EViews, Jamovi and more, using your own data and research questions.',
@@ -146,7 +174,7 @@ const SERVICES = [
       ['Can you help with qualitative data too?', 'Yes. We coach thematic analysis and coding in NVivo and similar tools, as well as mixed methods designs.'],
       ['I have never used statistics software. Is that a problem?', 'Not at all. Sessions start from where you are, and many of our students begin with no experience at all.'],
     ] },
-  { slug: 'programming-tutoring', name: 'Programming & Software Tutoring', menu: 'Programming Tutoring', icon: 'code', opt: 'Programming Tutoring', img: 'subj-computer-science', tools: 'code',
+  { slug: 'programming-tutoring', name: 'Programming & Software Help', menu: 'Programming Help', icon: 'code', opt: 'Programming Help', img: 'subj-computer-science', tools: 'code',
     short: 'Web, software, mobile, databases, networking and machine learning.',
     h1: 'Code with <span class="serif">clarity,</span> not confusion.',
     lead: 'Live tutoring and code reviews across web development, software engineering, mobile apps, databases, networking and machine learning. Your tutor explains the concepts, debugs with you and helps you build it right.',
@@ -165,7 +193,7 @@ const SERVICES = [
       ['Can you help me understand code I have been given?', 'Yes. Your tutor can walk you through starter code, a framework or a codebase line by line until it makes sense.'],
       ['Do you teach machine learning?', 'Yes. We teach machine learning in Python and R, from the fundamentals through to building, evaluating and explaining models.'],
     ] },
-  { slug: 'engineering-software-training', name: 'Engineering Software Training', menu: 'Engineering Software', icon: 'gear', opt: 'Engineering Software', img: 'subj-engineering', tools: 'mech',
+  { slug: 'engineering-software-training', name: 'Engineering Software Help', menu: 'Engineering Software', icon: 'gear', opt: 'Engineering Software Help', img: 'subj-engineering', tools: 'mech',
     short: 'SolidWorks, CATIA, AutoCAD, ANSYS, MATLAB and Simulink.',
     h1: 'Master the software <span class="serif">engineers</span> actually use.',
     lead: 'Practical training in SolidWorks, CATIA, AutoCAD, ANSYS, MATLAB and Simulink from engineers who use them every day. Model, simulate and analyse with confidence.',
@@ -203,7 +231,7 @@ const SERVICES = [
       ['Which platform do you use?', 'Zoom or Google Meet, so there is nothing new to install.'],
       ['Can I keep the same tutor?', 'Yes. Many students book regular sessions with the same tutor for a whole module or project.'],
     ] },
-  { slug: 'presentation-viva-coaching', name: 'Presentation & Viva Coaching', menu: 'Presentation & Viva', icon: 'slides', opt: 'Presentation Coaching', img: 'svc-presentations-posters',
+  { slug: 'presentation-viva-coaching', name: 'Presentation & Viva Help', menu: 'Presentation & Viva', icon: 'slides', opt: 'Presentation & Viva Help', img: 'svc-presentations-posters',
     short: 'Design better slides and present with confidence.',
     h1: 'Present and defend your work <span class="serif">with confidence.</span>',
     lead: 'Learn to turn your research into clear slides and posters, then rehearse with an expert until your delivery, timing and answers are sharp.',
@@ -222,7 +250,7 @@ const SERVICES = [
       ['Do you run mock vivas?', 'Yes. Your coach reads your work in advance and runs a realistic mock viva with follow up feedback.'],
       ['Can you help group presentations?', 'Yes. We can coach the whole group together, including timing and handovers.'],
     ] },
-  { slug: 'career-readiness', name: 'CV & Interview Coaching', menu: 'CV & Interview Coaching', icon: 'user', opt: 'Career Coaching', img: 'svc-business-plans',
+  { slug: 'career-readiness', name: 'CV & Interview Help', menu: 'CV & Interview Help', icon: 'user', opt: 'CV & Interview Help', img: 'svc-business-plans',
     short: 'ATS ready CVs, LinkedIn and interview practice.',
     h1: 'From graduation to your <span class="serif">first offer.</span>',
     lead: 'ATS friendly CV reviews, LinkedIn profile guidance and realistic interview practice, so you can turn your degree into the job you want.',
@@ -241,7 +269,26 @@ const SERVICES = [
       ['Do you run technical interview practice?', 'Yes. We run technical practice in programming, data, engineering and finance, alongside competency interviews.'],
       ['Can you help international students job hunting abroad?', 'Yes. We coach students on the job markets and graduate routes in the UK, Australia, Canada, Europe and the UAE.'],
     ] },
-  { slug: 'final-year-project-mentoring', name: 'Final Year Project Mentoring', menu: 'Final Year Projects', icon: 'layers', opt: 'Final Year Project Mentoring', india: true, img: 'subj-it', tools: 'code',
+  { slug: 'dba-research-help', name: 'DBA Research & Thesis Help', menu: 'DBA Help', icon: 'case', opt: 'DBA Help', img: 'svc-research-proposals', tools: 'data',
+    short: 'Doctor of Business Administration support, in every subject, for every year.',
+    h1: 'Your DBA, with a <span class="serif">doctoral specialist</span> beside you.',
+    lead: 'The Doctor of Business Administration is now a popular next step after a Master\'s in the UK. A mentor with a doctorate in your field supports you through every year of the programme, from the research proposal to the final viva, in any subject.',
+    incl: [
+      ['target', 'Research proposal', 'Shape a practice based research question with clear aims and a defensible design.'],
+      ['book', 'Literature review', 'Search, evaluate and synthesise the literature behind your business problem.'],
+      ['layers', 'Methodology', 'Choose and justify qualitative, quantitative or mixed methods for applied research.'],
+      ['data', 'Data analysis', 'SPSS, NVivo, SmartPLS, R or Python, taught on your own data.'],
+      ['edit', 'Chapter feedback', 'Detailed comments on each chapter you write: structure, argument and referencing.'],
+      ['award', 'Viva preparation', 'Mock vivas and question practice so you can defend every decision.'],
+    ],
+    levels: ['DBA year 1', 'DBA year 2', 'DBA year 3', 'DBA year 4', 'Professional doctorates'],
+    recv: ['A mentor with a doctorate in your field', 'A plan that covers every year of your DBA', 'Written feedback on every draft you share', 'Live sessions whenever you get stuck', 'Direct WhatsApp access to your coordinator'],
+    faqs: [
+      ['Which DBA subjects do you support?', 'All of them. Strategy, finance, marketing, HRM, operations, healthcare management, IT and any other business area, matched to a mentor with a doctorate in that field.'],
+      ['Can you support me for the whole programme?', 'Yes. Most DBA candidates work with us across the full three to four years, from the proposal and literature review to the thesis chapters and the viva.'],
+      ['I finished my Master\'s in the UK. Is a DBA right for me?', 'If you want a doctorate built around a real business problem while you work, it often is. Your mentor can talk you through the structure and workload in a free consultation.'],
+    ] },
+  { slug: 'final-year-project-mentoring', name: 'Final Year Project Help', menu: 'Final Year Projects', icon: 'layers', opt: 'Final Year Project Help', india: true, img: 'subj-it', tools: 'code',
     short: 'For B.Tech, BE, BCA, MCA, M.Tech, MBA and M.Sc students.',
     h1: 'Final year projects you can <span class="serif">explain line by line.</span>',
     lead: 'Mentoring for students at Indian universities. From choosing a problem statement to your final review and viva, an industry mentor guides you through planning, building, testing and documenting your project, so you understand every part of it.',
@@ -317,7 +364,7 @@ function toolMarquee(R) {
 }
 
 const SUBJECTS = [
-  { slug: 'international-business-management', name: 'International Business Management', short: 'Global strategy, market entry and more', icon: 'globe', opt: 'Int\'l Business Mgmt',
+  { slug: 'international-business-management', name: 'International Business Management', short: 'Global strategy, market entry and more', icon: 'globe', opt: 'International Business Management',
     lead: 'Work with specialists who combine academic theory with real world business insight, from global strategy to cross cultural management.',
     topics: ['Global strategy', 'Market entry', 'Cross cultural management', 'International marketing', 'Supply chain management', 'Human resource management', 'Organisational behaviour', 'Leadership', 'Corporate social responsibility', 'International trade'],
     styles: ['Harvard', 'APA'] },
@@ -364,13 +411,12 @@ const GENERAL_FAQ = [
   ['How does a mentoring plan work?', 'You share your goals, brief and deadline. We match you with a mentor and agree a plan of live sessions, draft feedback and practice, at a pace that suits you.'],
   ['How much does it cost?', 'It depends on the subject, level and how much support you want. Your first consultation is free, and you get a clear, fixed price before anything starts.'],
   ['Is my information kept confidential?', 'Completely. Your personal details, files and conversations are private and are never shared with anyone.'],
-  ['Do you write assignments for students?', 'No. We teach, coach and give feedback, and you produce your own work. That is how real skills are built, and it keeps you on the right side of your university\'s academic integrity policy.'],
 ];
 
 /* ======================= templates ======================= */
-const SVC_OPTS = [...SERVICES.map(s => s.opt), 'Software & Tools Training', 'Not sure yet'];
+const SVC_OPTS = [...SERVICES.map(s => s.opt), 'Software & Tools Help', 'Not sure yet'];
 const SUB_OPTS = [...SUBJECTS.map(s => s.opt), 'Other'];
-const LEVEL_OPTS = ['Undergraduate', 'Master\'s / MBA', 'PhD', 'B.Tech / BE / BCA', 'MCA / M.Tech', 'Working professional', 'Other'];
+const LEVEL_OPTS = ['Undergraduate', 'Master\'s / MBA', 'PhD', 'DBA', 'B.Tech / BE / BCA', 'MCA / M.Tech', 'Working professional', 'Other'];
 const esc = s => s.replace(/&(?!amp;|lt;|gt;|quot;|#)/g, '&amp;');
 const opts = (list, sel) => list.map(o => `<option${o === sel ? ' selected' : ''}>${esc(o)}</option>`).join('');
 
@@ -471,6 +517,12 @@ ${m.home ? LOADER_FLAG + '\n' : ''}${ld.map(o => `<script type="application/ld+j
 `;
 }
 
+const PARTNER_MENU = [
+  ['users', 'Education consultants & agents', 'Referral partnerships for the students you place'],
+  ['globe', 'International student offices', 'A trusted resource for your students'],
+  ['cap', 'Career & academic support centres', 'Extra capacity when demand peaks'],
+  ['layers', 'Colleges & universities in India', 'Project and software help for whole batches'],
+];
 function header(R, active, quoteHref) {
   const mi = (href, icon, b, small) => `<a class="mi" href="${href}"><span class="mic">${ic(icon)}</span><span><b>${esc(b)}</b><small>${esc(small)}</small></span></a>`;
   const megaSvc = MAIN_SVC.map(s => mi(`${R}services/${s.slug}.html`, s.icon, s.menu, s.short)).join('');
@@ -481,6 +533,7 @@ function header(R, active, quoteHref) {
   const megaRes = resCol('Free guides', ['how-to-write-a-dissertation', 'how-to-write-a-literature-review', 'how-to-write-a-research-proposal', 'harvard-referencing', 'apa-citation-guide', 'spss-data-analysis'].filter(s => GM[s]).map(s => rl(`${R}guides/${s}.html`, GM[s].icon, shortTitle(GM[s]).split(':')[0])), [`${R}guides.html`, 'All guides'])
     + resCol('Free tools', require('./content/student-tools.js').map(t => rl(`${R}student-tools/${t.slug}.html`, t.icon, t.name.charAt(0).toUpperCase() + t.name.slice(1))), [`${R}student-tools.html`, 'All free tools'])
     + resCol('Downloads and ideas', [rl(`${R}topic-finder.html`, 'bulb', 'Free topic finder'), rl(`${R}free-kits.html`, 'layers', 'Free PDF starter kits'), rl(`${R}templates.html`, 'doc', 'Free Word templates'), rl(`${R}topics.html`, 'list', 'Dissertation topic ideas'), rl(`${R}topics.html#projects`, 'gear', 'Final year project ideas'), rl(`${R}guides/final-year-project-ideas.html`, 'target', 'How to choose a project'), rl(`${R}guides/viva-questions.html`, 'chat', 'Viva questions')]);
+  const megaPartner = PARTNER_MENU.map(([icon, b, small]) => mi(`${R}partners.html#partner-form`, icon, b, small)).join('');
   const megaSub = SUBJECTS.map(s => mi(`${R}subjects/${s.slug}.html`, s.icon, s.name, s.short)).join('');
   const on = k => active === k ? ' class="on"' : '';
   return `<!--HEADER-->
@@ -488,7 +541,7 @@ function header(R, active, quoteHref) {
 <div class="topbar">
   <div class="wrap">
     <div class="regions"><span><i class="dot"></i><b>Mentors online now</b></span><span class="hide-s">UK · USA · Australia · Dubai · New Zealand · Canada · Europe · India</span></div>
-    <span>First consultation free · <b style="color:#fff">24/7</b> on WhatsApp</span>
+    <span>Free Consultation <b style="color:#fff">24/7</b> on WhatsApp</span>
   </div>
 </div>
 <header class="nav" id="nav">
@@ -503,12 +556,14 @@ function header(R, active, quoteHref) {
 
       <li class="has-mega mega-sub"><a href="${R}subjects.html"${on('subjects')}>Subjects${CARET}</a>
         <div class="mega"><div class="mega-in"><div class="mega-grid">${megaSub}</div>
-          <div class="mega-foot"><span>We cover far more than these ten.</span><div><a href="${R}tutors.html">Find a tutor ${ARR}</a><a href="${R}subjects.html">All subjects ${ARR}</a></div></div></div></div></li>
+          <div class="mega-foot"><span>30+ subjects across these disciplines.</span><div><a href="${R}tutors.html">Find a tutor ${ARR}</a><a href="${R}subjects.html">All subjects ${ARR}</a></div></div></div></div></li>
       <li class="has-mega mega-res"><a href="${R}guides.html"${active === 'guides' || active === 'free' ? ' class="on"' : ''}>Resources${CARET}</a>
         <div class="mega"><div class="mega-in"><div class="res-grid">${megaRes}</div>
           <div class="mega-foot"><span>Free for every student, no sign up needed.</span><div><a href="${R}contact.html#quote">Ask a mentor ${ARR}</a></div></div></div></div></li>
       <li><a href="${R}about.html"${on('about')}>About</a></li>
-      <li><a href="${R}partners.html">Partner with us</a></li>
+      <li class="has-mega mega-partner"><a href="${R}partners.html"${on('partners')}>Become a partner${CARET}</a>
+        <div class="mega"><div class="mega-in"><div class="mega-grid">${megaPartner}</div>
+          <div class="mega-foot"><span>Help for the students you support.</span><div><a href="${R}partners.html#partner-form">Become a partner ${ARR}</a></div></div></div></div></li>
       <li><a href="${R}contact.html"${on('contact')}>Contact</a></li>
     </ul></nav>
     <div class="cta">
@@ -518,7 +573,7 @@ function header(R, active, quoteHref) {
   </div>
 </header>
 <div class="mobile-menu" aria-hidden="true">
-  <a href="${R}services.html">Services</a><a href="${R}services.html#india">India programmes</a><a href="${R}tools.html">Software</a><a href="${R}courses.html">Courses</a><a href="${R}guides.html">Free guides</a><a href="${R}student-tools.html">Free tools</a><a href="${R}topic-finder.html">Free topic finder</a><a href="${R}free-kits.html">Free starter kits</a><a href="${R}topics.html">Topic ideas</a><a href="${R}subjects.html">Subjects</a><a href="${R}tutors.html">Find a tutor</a><a href="${R}partners.html">Partner with us</a><a href="${R}become-a-mentor.html">Become a mentor</a><a href="${R}about.html">About</a><a href="${R}contact.html">Contact</a>
+  <a href="${R}services.html">Services</a><a href="${R}services.html#india">India programmes</a><a href="${R}tools.html">Software</a><a href="${R}courses.html">Courses</a><a href="${R}guides.html">Free guides</a><a href="${R}student-tools.html">Free tools</a><a href="${R}topic-finder.html">Free topic finder</a><a href="${R}free-kits.html">Free starter kits</a><a href="${R}topics.html">Topic ideas</a><a href="${R}subjects.html">Subjects</a><a href="${R}tutors.html">Find a tutor</a><a href="${R}partners.html">Become a partner</a><a href="${R}become-a-mentor.html">Become a mentor</a><a href="${R}about.html">About</a><a href="${R}contact.html">Contact</a>
   <a href="${quoteHref}" class="btn btn-primary">Book a free consultation</a>
 </div>
 <!--/HEADER-->`;
@@ -534,8 +589,8 @@ function footer(R) {
         <p style="max-width:320px">Mentoring, tutoring and software training for university students across the UK, USA, Australia, Dubai, New Zealand, Canada, Europe and India.</p>
       </div>
       <div><h4>Services</h4><ul>${SERVICES.map(s => `<li><a href="${R}services/${s.slug}.html">${esc(s.menu)}</a></li>`).join('')}</ul></div>
-      <div><h4>Subjects</h4><ul>${SUBJECTS.map(s => `<li><a href="${R}subjects/${s.slug}.html">${esc(s.name === 'International Business Management' ? 'International Business' : s.name)}</a></li>`).join('')}</ul></div>
-      <div><h4>Company</h4><ul><li><a class="f-hi" href="${R}partners.html">Partner with us</a></li><li><a href="${R}about.html">About us</a></li><li><a href="${R}tools.html">Tools we teach</a></li><li><a href="${R}courses.html">Software courses</a></li><li><a href="${R}tutors.html">Find a tutor</a></li><li><a href="${R}universities.html">Universities we support</a></li><li><a href="${R}become-a-mentor.html">Become a mentor</a></li><li><a href="${R}contact.html">Contact</a></li></ul></div>
+      <div><h4>Subjects</h4><ul>${SUBJECTS.map(s => `<li><a href="${R}subjects/${s.slug}.html">${esc(s.name)}</a></li>`).join('')}</ul></div>
+      <div><h4>Company</h4><ul><li><a class="f-hi" href="${R}partners.html">Become a partner</a></li><li><a href="${R}about.html">About us</a></li><li><a href="${R}tools.html">Tools & technologies covered</a></li><li><a href="${R}courses.html">Software courses</a></li><li><a href="${R}tutors.html">Find a tutor</a></li><li><a href="${R}universities.html">Universities we support</a></li><li><a href="${R}become-a-mentor.html">Become a mentor</a></li><li><a href="${R}contact.html">Contact</a></li></ul></div>
       <div><h4>Free resources</h4><ul><li><a href="${R}guides.html">Study guides</a></li><li><a href="${R}student-tools.html">Student tools</a></li><li><a href="${R}templates.html">Templates</a></li><li><a href="${R}free-kits.html">Starter kits</a></li><li><a href="${R}topic-finder.html">Topic finder</a></li><li><a href="${R}topics.html">Dissertation topics</a></li></ul></div>
       <div class="f-contact"><h4>Talk to us</h4>
         <a href="#">${WA}WhatsApp: add number</a>
@@ -565,30 +620,33 @@ function scripts(R) {
 `;
 }
 
+// client change 4: "Plagiarism and AI free" stands out wherever it appears
+const PAI = '<mark class="pai">Plagiarism and AI free</mark>';
 const CHECK_CHIP = t => `<span>${ic('check', 3)}${t}</span>`;
 
 const BRIEF_FIELD = `<div class="field"><label for="q-brief">What would you like help with?</label><textarea id="q-brief" name="brief" rows="3" placeholder="Your goals, topic, tools or anything else your mentor should know"></textarea></div>`;
 
 // two tabs: academic mentoring, or software & tools training
-const TOOLS_OPT = 'Software & Tools Training';
+const TOOLS_OPT = 'Software & Tools Help';
 function quoteForm(svc = SERVICES[0].opt, sub = SUB_OPTS[0], title = 'Book a free consultation') {
-  const toolsTab = svc === TOOLS_OPT || ['Data Analysis Training', 'Programming Tutoring', 'Engineering Software'].includes(svc);
+  const toolsTab = svc === TOOLS_OPT || ['Data Analysis Help', 'Programming Help', 'Engineering Software Help'].includes(svc);
   return `<form class="quote" id="quote">
         <h3>${title}</h3>
-        <p class="qsub">Tell us what you need and a mentor will reply with a plan and a clear price.</p>
-        <div class="tabs" data-i="${toolsTab ? 1 : 0}" role="tablist"><button type="button" data-svc="${esc(SERVICES[0].opt)}"${toolsTab ? '' : ' class="on"'}>${ic('cap', 2)}Mentoring</button><button type="button" data-svc="${TOOLS_OPT}"${toolsTab ? ' class="on"' : ''}>${ic('monitor', 2)}Software training</button></div>
+        <p class="qsub">Share your requirements, and a mentor will respond with a tailored plan and transparent pricing.</p>
+        <div class="tabs" data-i="${toolsTab ? 1 : 0}" role="tablist"><button type="button" data-svc="${esc(SERVICES[0].opt)}"${toolsTab ? '' : ' class="on"'}>${ic('cap', 2)}Academic help</button><button type="button" data-svc="${TOOLS_OPT}"${toolsTab ? ' class="on"' : ''}>${ic('monitor', 2)}Software help</button></div>
         <div class="field"><label for="q-svc">Service</label><select id="q-svc" name="service" data-default="${esc(toolsTab ? SERVICES[0].opt : svc)}">${opts(SVC_OPTS, svc)}</select></div>
         <div class="row2">
           <div class="field"><label for="q-sub">Subject</label><select id="q-sub" name="subject">${opts(SUB_OPTS, sub)}</select></div>
-          <div class="field"><label for="q-level">Level</label><select id="q-level" name="level">${opts(LEVEL_OPTS, LEVEL_OPTS[0])}</select></div>
+          <div class="field"><label for="q-level">Level</label><select id="q-level" name="level">${opts(LEVEL_OPTS, /DBA/.test(svc) ? 'DBA' : LEVEL_OPTS[0])}</select></div>
         </div>
         <div class="row2">
-          <div class="field"><label for="q-date">Start by</label><input id="q-date" name="deadline" type="date"></div>
-          <div class="field"><label for="q-contact">WhatsApp / Email</label><input id="q-contact" name="contact" type="text" autocomplete="email" placeholder="Your contact"></div>
+          <div class="field"><label for="q-wa">WhatsApp number</label><input id="q-wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="+44 7700 900123" required></div>
+          <div class="field"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
         </div>
+        <div class="field"><label for="q-date">Start by</label><input id="q-date" name="deadline" type="date"></div>
         ${BRIEF_FIELD}
         <button class="btn btn-primary" type="submit">Book my free consultation <span class="arr">${ARR}</span></button>
-        <div class="fine"><span>${ic('check', 2.5)}Free first session</span><span>${ic('check', 2.5)}100% confidential</span><span>${ic('check', 2.5)}Matched to a mentor</span></div>
+        <div class="fine"><span>${ic('check', 2.5)}Free first session</span><span>${ic('check', 2.5)}<b class="pai-t">Plagiarism & AI free</b></span><span>${ic('check', 2.5)}100% confidential</span></div>
       </form>`;
 }
 
@@ -608,7 +666,7 @@ function pageHero({ crumbs, eyebrow, h1, lead, side, solo, ctas = true, R, bg })
         <a href="#quote" class="btn btn-primary magnetic">Book a free consultation <span class="arr">${ARR}</span></a>
         <a href="#" class="btn btn-ghost magnetic">${WA.replace('<svg', '<svg width="18" height="18"')}Chat on WhatsApp</a>
       </div>` : ''}
-      <div class="ph-chips ph-in">${CHECK_CHIP('Specialist mentors')}${CHECK_CHIP('1:1 and live')}${CHECK_CHIP('Integrity first')}${CHECK_CHIP('Confidential')}</div>
+      <div class="ph-chips ph-in">${CHECK_CHIP('Specialist mentors')}${CHECK_CHIP('1:1 and live')}${CHECK_CHIP('<b class="pai-t">Plagiarism & AI free</b>')}${CHECK_CHIP('Confidential')}</div>
     </div>
     ${side ? `<div class="hero-visual">${side}</div>` : ''}
   </div>
@@ -634,8 +692,8 @@ const STATS = `<section class="stats">
     <div class="stats-grid reveal-group">
       <div class="stat"><div class="num"><span class="count" data-to="5000">0</span><em>+</em></div><p>Students mentored</p><small>Over the last 5 years</small></div>
       <div class="stat"><div class="num"><span class="count" data-to="${ALL_TOOLS.length}">0</span><em>+</em></div><p>Tools & technologies</p><small>Taught by practitioners</small></div>
-      <div class="stat"><div class="num"><span class="count" data-to="10">0</span><em>+</em></div><p>Subjects covered</p><small>From nursing to networking</small></div>
-      <div class="stat"><div class="num"><span class="count" data-to="8">0</span></div><p>Regions served</p><small>Support in every time zone</small></div>
+      <div class="stat"><div class="num"><span class="count" data-to="30">0</span><em>+</em></div><p>Subjects covered</p><small>From nursing to networking</small></div>
+      <div class="stat"><div class="num"><span class="count" data-to="8">0</span></div><p>Regions we operate in</p><small>Support in every time zone</small></div>
     </div>
   </div>
 </section>`;
@@ -651,8 +709,8 @@ const PROCESS = `<section class="sec process" id="process">
       <div class="rail"><i></i></div>
       ${STEP('01', 'chat', 'Tell us your goals', 'Share your course, brief, tools and deadline through the form or WhatsApp.', 'Takes 2 minutes')}
       ${STEP('02', 'users', 'Meet your mentor', 'A free consultation with a specialist in your subject to map out a plan.', 'First session free')}
-      ${STEP('03', 'video', 'Learn by doing', 'Live sessions, guided practice and detailed feedback on your own drafts and code.', '1:1 and live')}
-      ${STEP('04', 'award', 'Submit with confidence', 'You produce work you understand and can defend, and skills that last.', 'Skills that stay')}
+      ${STEP('03', 'video', 'Get required help', 'Share your drafts in advance, get detailed feedback and make the required changes before final submission.', 'Feedback before you submit')}
+      ${STEP('04', 'award', 'Submit with confidence', 'We help you produce work you understand and can defend, along with skills that last forever.', 'Skills that stay')}
     </div>
   </div>
 </section>`;
@@ -705,7 +763,7 @@ function toolsBlock(R, keys, compact) {
   const groups = keys ? TOOLS.filter(g => keys.includes(g.key)) : TOOLS;
   const head = compact
     ? `<div class="sec-head"><div><span class="eyebrow">Software & tools</span><h2 class="split">${ALL_TOOLS.length}+ tools, taught by <span class="serif">practitioners.</span></h2></div><p class="lead reveal">Hands on training in the software your course and career depend on. <a href="${R}tools.html" class="more-link">See every tool we teach</a></p></div>`
-    : `<div class="sec-head"><div><span class="eyebrow">Tools we teach</span><h2 class="split">Learn it in the software <span class="serif">you actually use.</span></h2></div><p class="lead reveal">Screen shared sessions in the tools your course uses, with practice on your own files. <a href="${R}tools.html" class="more-link">See all ${ALL_TOOLS.length}+ tools</a></p></div>`;
+    : `<div class="sec-head"><div><span class="eyebrow">Tools & technologies covered</span><h2 class="split">Learn it in the software <span class="serif">you actually use.</span></h2></div><p class="lead reveal">Screen shared sessions in the tools your course uses, with practice on your own files. <a href="${R}tools.html" class="more-link">See all ${ALL_TOOLS.length}+ tools</a></p></div>`;
   const body = compact ? toolMarquee(R) : `<div class="tool-groups reveal-group">${groups.map(g => `<div class="tg"><div class="tg-h"><span class="tg-ic">${ic(g.icon)}</span><div><h3>${esc(g.name)}</h3><p>${esc(g.blurb)}</p></div></div><div class="tl-grid">${g.items.map(t => toolTile(R, t)).join('')}</div></div>`).join('')}</div>`;
   return `<section class="sec tools-sec">
   <div class="wrap">
@@ -838,66 +896,66 @@ ${cta(R)}`;
     ld: [serviceLD(s.name, s.lead, `/services/${s.slug}`), crumbLD([['Home', '/'], ['Services', '/services'], [s.menu, `/services/${s.slug}`]]), faqLD([...s.faqs, ...GENERAL_FAQ.slice(0, 3)])] }) + header(R, s.india ? 'india' : 'services', '#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
 });
 
-// subject pages
+// subject pages, laid out like the client's medical page: short hero with three facts and the form,
+// "What we cover", every module, "Your mentor" checks with the pledge, FAQ and a closing call to action
+const SUBJ_DETAIL = require('./content/subjects-detail.js');
+SUBJECTS.forEach(x => { x.lead = SUBJ_DETAIL[x.slug].lead; });
 SUBJECTS.forEach((s0) => {
   const s = { ...s0, name: s0.disp || s0.name };
+  const d = SUBJ_DETAIL[s0.slug];
   const R = '../';
   const others = SUBJECTS.filter(o => o !== s0);
-  const body = `${pageHero({ R, crumbs: [['Home', R + 'index.html'], ['Subjects', R + 'subjects.html'], [esc(s.name)]], eyebrow: `${esc(s.name)} mentors`, h1: `${esc(s.name)} tutoring from <span class="serif">real specialists.</span>`, lead: s.lead, side: quoteForm(SERVICES[1].opt, s.opt), bg: `${R}assets/img/subj-${s0.slug}.webp` })}
-${STATS}
-<section class="sec" style="padding-top:40px">
+  const nm = s.name.toLowerCase() === 'it' ? 'IT' : s.name;
+  const facts = `<div class="sp-facts ph-in"><div><b>${esc(d.qual)}</b><span>Mentor qualifications</span></div><div><b>1:1</b><span>Live video sessions</span></div><div><b>24/7</b><span>WhatsApp support</span></div></div>`;
+  const hero = pageHero({ R, crumbs: [['Home', R + 'index.html'], ['Subjects', R + 'subjects.html'], [esc(s.name)]], eyebrow: `${esc(s.name)} mentors`, h1: `${esc(s.name)} help from <span class="serif">real specialists.</span>`, lead: d.lead, side: quoteForm(SERVICES[1].opt, s.opt), bg: `${R}assets/img/subj-${s0.slug}.webp` })
+    .replace(/<div class="ph-chips ph-in">[\s\S]*?<\/div>\n/, facts + '\n');
+  const sfaq = [[`Who will my ${nm} mentor be?`, `A specialist with a degree in ${esc(d.field)}, usually at Master's or PhD level, who knows the conventions and expectations of your field.`],
+    [`Do you help with DBA research in ${nm}?`, `Yes. DBA candidates work with a doctoral level mentor in their field across every year of the programme, from the research proposal and literature review to methodology, analysis, feedback on each chapter and viva preparation.`], ...GENERAL_FAQ];
+  const body = `${hero}
+<section class="sec sp-sec sp-cream">
   <div class="wrap">
-    <div class="sec-head">
-      <div><span class="eyebrow">Topics we cover</span><h2 class="split">Deep expertise across <span class="serif">${esc(s.name)}.</span></h2></div>
-      <p class="lead reveal">These are some of the topics our ${esc(s.name.toLowerCase() === 'it' ? 'IT' : s.name)} mentors teach most often. If yours isn't listed, just ask.</p>
-    </div>
-    <div class="topic-grid reveal-group">
-      ${s.topics.map((t, i) => `<div class="topic"><span>${String(i + 1).padStart(2, '0')}</span><b>${esc(t)}</b></div>`).join('\n      ')}
-    </div>
-    ${TUTORS.some(t => t.subj === s0.slug) ? `<p class="lead reveal" style="margin:36px 0 16px;font-size:15px">Looking for a specific tutor?</p><div class="chips reveal-group">${TUTORS.filter(t => t.subj === s0.slug).map(t => `<a href="${R}tutors/${t.slug}.html">${ic(t.icon)}Online ${esc(t.name.toLowerCase())}</a>`).join('')}</div>` : ''}
-  </div>
-</section>
-<section class="sec" style="background:#fff">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><span class="eyebrow">Services</span><h2 class="split">Every service, <span class="serif">in ${esc(s.name.toLowerCase() === 'it' ? 'IT' : s.name)}.</span></h2></div>
-      <p class="lead reveal">From a single tutoring session to mentoring through a full doctoral thesis, every service is available with a specialist in your subject.</p>
-    </div>
-    <div class="svc-grid three">
-      ${MAIN_SVC.slice(0, 6).map((o, i) => svcCard(R, o, i)).join('\n      ')}
+    <div class="sp-head"><span class="sp-eye">What we cover</span><h2>${esc(d.coverH)}</h2><p>${esc(d.coverP)}</p></div>
+    <div class="sp-cover reveal">
+      ${d.cover.map(([h, p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('\n      ')}
     </div>
   </div>
 </section>
-<section class="sec">
-  <div class="wrap split2">
+<section class="sec sp-sec">
+  <div class="wrap">
+    <div class="sp-head"><span class="sp-eye">Modules and topics</span><h2>${d.modules.length}+ ${esc(nm)} modules, and more on request</h2><p>These are the modules students ask us about most. If yours is not listed, just ask and we will match you with the right specialist.</p></div>
+    <ul class="sp-mods reveal">${d.modules.map(m => `<li>${ic('check', 3)}${esc(m)}</li>`).join('')}</ul>
+    ${TUTORS.some(t => t.subj === s0.slug) ? `<p class="sp-note">Looking for a specific tutor? ${TUTORS.filter(t => t.subj === s0.slug).map(t => `<a href="${R}tutors/${t.slug}.html">Online ${esc(t.name.toLowerCase())}</a>`).join(' · ')}</p>` : ''}
+  </div>
+</section>
+<section class="sec sp-sec sp-sand">
+  <div class="wrap sp-mentor">
     <div>
-      <span class="eyebrow">Referencing</span>
-      <h2 class="split" style="margin-top:18px">The styles your <span class="serif">faculty</span> expects.</h2>
-      <p class="lead reveal">Our ${esc(s.name === 'IT' ? 'IT' : s.name)} mentors teach the referencing styles most used in your field, and any other style your module requires.</p>
-      <div class="chips reveal-group">${s.styles.map(l => `<span><i class="dot"></i>${l}</span>`).join('')}<span><i class="dot"></i>Any other style</span></div>
+      <div class="sp-head"><span class="sp-eye">Your mentor</span><h2>Matched to a specialist in your exact field</h2></div>
+      <ul class="sp-checks reveal">
+        <li>${ic('check', 3)}Mentors hold ${esc(d.field)} degrees, often with teaching experience</li>
+        <li>${ic('check', 3)}Sessions are live, 1:1 and screen shared</li>
+        <li>${ic('check', 3)}Undergraduate, Master's, PhD and DBA levels</li>
+        <li>${ic('check', 3)}Strictly confidential, every session</li>
+      </ul>
+      <p class="sp-note">Referencing in ${s.styles.join(', ')} or any style your module requires.</p>
     </div>
-    <div class="recv reveal">
-      <h3>Why students choose our ${esc(s.name === 'IT' ? 'IT' : s.name)} mentors</h3>
-      <ul><li><i></i>Specialists with degrees in ${esc(s.name === 'IT' ? 'IT' : s.name)}</li><li><i></i>Live 1:1 sessions at a time that suits you</li><li><i></i>Detailed feedback on your own drafts</li><li><i></i>Training in the software your course uses</li><li><i></i>WhatsApp support around the clock</li></ul>
-      <a href="#quote" class="btn btn-primary magnetic">Book a free consultation <span class="arr">${ARR}</span></a>
+    <div class="sp-pledge reveal">
+      <h3>Our integrity pledge</h3>
+      <p>We promise ${PAI} help and ${K('tutoring')}, tailored exactly to your requirements, so everything you hand in is genuinely yours.</p>
+      <div class="sp-svc">${MAIN_SVC.slice(0, 6).map(o => `<a href="${R}services/${o.slug}.html">${esc(o.menu)}</a>`).join('')}</div>
     </div>
   </div>
 </section>
-${PROCESS}
-${faq([[`Who will my ${s.name === 'IT' ? 'IT' : s.name} mentor be?`, `A specialist with a degree in ${s.name === 'IT' ? 'IT' : s.name}, usually at Master's or PhD level, who knows the conventions and expectations of your field.`], ...GENERAL_FAQ])}
-<section class="sec" style="padding-bottom:0">
+${faq(sfaq)}
+<section class="sec sp-sec" style="padding-bottom:0">
   <div class="wrap">
-    <div class="sec-head">
-      <div><span class="eyebrow">Other subjects</span><h2 class="split">Studying <span class="serif">something else?</span></h2></div>
-      <p class="lead reveal">We cover far more than ten subjects. These are the most popular.</p>
-    </div>
+    <div class="sp-head"><span class="sp-eye">Other subjects</span><h2>Studying something else?</h2><p>We cover 30+ subjects. These are the most popular disciplines.</p></div>
     <div class="chips reveal-group">${others.map(o => `<a href="${R}subjects/${o.slug}.html">${ic(o.icon)}${esc(o.name)}</a>`).join('')}</div>
   </div>
 </section>
-${cta(R)}`;
-  pages.push([`subjects/${s.slug}.html`, head(R, `${s.name} Tutoring & Mentoring | EducationMent`, esc(s.lead), { path: `/subjects/${s0.slug}`, og: `subj-${s0.slug}`, priority: 0.8,
-    ld: [serviceLD(`${s.name} tutoring and mentoring`, s.lead, `/subjects/${s0.slug}`), crumbLD([['Home', '/'], ['Subjects', '/subjects'], [s.name, `/subjects/${s0.slug}`]]),
-      faqLD([[`Who will my ${s.name} mentor be?`, `A specialist with a degree in ${s.name}, usually at Master's or PhD level, who knows the conventions and expectations of your field.`], ...GENERAL_FAQ])] }) + header(R, 'subjects', '#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
+${cta(R, `Ready to work with ${/^[AEIOU]/.test(nm) ? 'an' : 'a'} <span class="serif">${esc(nm === 'IT' ? 'IT' : nm.toLowerCase())} mentor?</span>`)}`;
+  pages.push([`subjects/${s.slug}.html`, head(R, `${s.name} Tutoring & Mentoring | EducationMent`, esc(d.lead.replace(/[\u0001\u0002]/g, '')), { path: `/subjects/${s0.slug}`, og: `subj-${s0.slug}`, priority: 0.8,
+    ld: [serviceLD(`${s.name} tutoring and mentoring`, d.lead.replace(/[\u0001\u0002]/g, ''), `/subjects/${s0.slug}`), crumbLD([['Home', '/'], ['Subjects', '/subjects'], [s.name, `/subjects/${s0.slug}`]]), faqLD(sfaq)] }) + header(R, 'subjects', '#quote') + `\n<main id="top">\n${body}\n</main>\n` + footer(R) + scripts(R)]);
 });
 
 // tools page
@@ -940,16 +998,39 @@ ${cta(R)}`;
     ['layers', 'Colleges & universities in India', 'Campus partner', 'Structured final year project mentoring, software workshops and research methodology training for whole batches, built around your university\'s review and viva calendar.', ['Mentoring for whole batches', 'Practical tool workshops', 'Simple reports for faculty', 'Research methods for PhD scholars']],
   ];
   const pcard = ([icon, h, tag, p, pts]) => '<div class="partner-card tilt"><div class="pc-top"><span class="ic">' + ic(icon) + '</span><span class="pc-tag">' + tag + '</span></div><h3>' + esc(h) + '</h3><p>' + esc(p) + '</p><ul>' + pts.map(x => '<li>' + ic('check', 3) + esc(x) + '</li>').join('') + '</ul></div>';
-  const side = '<div class="ph-card"><h3>Why partners choose us</h3><div class="ph-stats"><div><b>5k<em>+</em></b><span>Students mentored</span></div><div><b>' + ALL_TOOLS.length + '<em>+</em></b><span>Tools we teach</span></div><div><b>8</b><span>Regions served</span></div><div><b>0</b><span>Ghostwriting, ever</span></div></div></div>';
+  const why = '<div class="ph-card pwhy"><h3>Why Work with Us</h3><div class="ph-stats"><div><b>5k<em>+</em></b><span>Students mentored</span></div><div><b>' + ALL_TOOLS.length + '<em>+</em></b><span>Tools & Technologies covered</span></div><div><b>8</b><span>Regions we operate in</span></div></div></div>';
+  // 15: the partner form sits at the top of the page, with email and WhatsApp as separate required fields
+  const side = `<form class="quote pform" id="partner-form">
+        <h3>Become a partner</h3>
+        <p class="qsub">Tell us about your organisation and the students you support. We reply within one working day to arrange an intro call.</p>
+        <div class="row2">
+          <div class="field"><label for="c-name">Your name</label><input id="c-name" type="text" autocomplete="name" placeholder="Full name"></div>
+          <div class="field"><label for="p-org">Organisation</label><input id="p-org" type="text" autocomplete="organization" placeholder="Company, university or college"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="p-type">Partnership type</label><select id="p-type">${opts(PARTNER_TYPES.map(t => t[1]).concat('Something else'), PARTNER_TYPES[0][1])}</select></div>
+          <div class="field"><label for="p-country">Country</label><select id="p-country">${opts(['United Kingdom', 'United States', 'Australia', 'UAE', 'New Zealand', 'Canada', 'Europe', 'India', 'Other'], 'India')}</select></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="p-email">Work email</label><input id="p-email" name="email" type="email" autocomplete="email" placeholder="you@organisation.com" required></div>
+          <div class="field"><label for="p-wa">WhatsApp number</label><input id="p-wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" required></div>
+        </div>
+        <div class="field"><label for="p-role">Your role</label><input id="p-role" type="text" placeholder="e.g. Director, Student Success Manager"></div>
+        <div class="field"><label for="p-msg">What would you like to achieve?</label><textarea id="p-msg" rows="3" placeholder="The students you support and what a successful partnership would look like"></textarea></div>
+        <button class="btn btn-primary" type="submit">Send partner enquiry <span class="arr">${ARR}</span></button>
+        <div class="fine"><span>${ic('check', 2.5)}No obligation</span><span>${ic('check', 2.5)}Reply within one working day</span></div>
+      </form>`;
   const STEPP = (n, icon, h, p, tag) => '<div class="step"><div class="node">' + n + '</div><div class="card"><span class="big" aria-hidden="true">' + n + '</span><span class="sic">' + ic(icon) + '</span><h3>' + h + '</h3><p>' + p + '</p><span class="tag">' + ic('check', 3) + tag + '</span></div></div>';
   const PFAQ = [
-    ['What does a pilot cohort look like?', 'Typically 15 to 40 students over one term or semester. We agree goals with you up front, run workshops and 1:1 sessions, and share a short impact summary at the end so you can decide whether to continue.'],
-    ['How do you protect academic integrity?', 'We never write papers, theses, code or assignments for submission. Tutors teach the method, explain gaps and mark up students\' own drafts. We are happy to align our session guidelines with your institution\'s honour code.'],
+    ['What does a pilot cohort look like?', 'Typically 5 to 50 students over one term or semester. We agree goals with you up front, run workshops and 1:1 sessions, and share a short impact summary at the end so you can decide whether to continue.'],
     ['How do referral arrangements work for agents?', 'We agree a simple referral arrangement with each partner, track every student you introduce and keep you updated on their progress, with the student\'s consent.'],
     ['Can you run workshops on campus or online?', 'Online workshops are available in every region we serve. On campus sessions can be arranged in India and selected cities; tell us your location and we will confirm.'],
     ['Is student information kept confidential?', 'Yes. We share progress information with partners only with the student\'s consent, and never share files or conversations.'],
   ];
-  const body = pageHero({ R, crumbs: [['Home', 'index.html'], ['Partners']], eyebrow: 'Partner with EducationMent', h1: 'Let\'s help your students <span class="serif">succeed, together.</span>', lead: 'We partner with education consultants, international student offices, support centres and colleges to give students integrity first tutoring, mentoring and software training, from arrival through graduation.', side, ctas: false }) + `
+  const body = pageHero({ R, crumbs: [['Home', 'index.html'], ['Partners']], eyebrow: 'Become a partner', h1: 'Let\'s help your students <span class="serif">succeed, together.</span>', lead: 'We partner with education consultants, international student offices, support centres and colleges to give students integrity first tutoring, mentoring and software training, from arrival through graduation.', side, ctas: false }) + `
+<section class="sec pwhy-sec">
+  <div class="wrap">${why}</div>
+</section>
 <section class="sec" style="padding-top:60px">
   <div class="wrap">
     <div class="sec-head">
@@ -1013,35 +1094,15 @@ ${cta(R)}`;
     </div>
   </div>
 </section>
-<section class="sec" id="partner-form" style="padding-top:clamp(90px,10vw,130px)">
+<section class="sec" style="padding-top:clamp(70px,8vw,110px)">
   <div class="wrap contact-wrap">
-    <form class="contact-form cf">
-      <h2>Become a partner</h2>
-      <p>Tell us about your organisation and the students you support. We will reply within one working day to arrange an intro call.</p>
-      <div class="cf-grid">
-        <div><label for="c-name">Your name</label><input id="c-name" type="text" placeholder="Full name"></div>
-        <div><label for="p-org">Organisation</label><input id="p-org" type="text" placeholder="Company, university or college"></div>
-        <div><label for="p-type">Partnership type</label><select id="p-type">${opts(PARTNER_TYPES.map(t => t[1]).concat('Something else'), PARTNER_TYPES[0][1])}</select></div>
-        <div><label for="p-role">Your role</label><input id="p-role" type="text" placeholder="e.g. Director, Student Success Manager"></div>
-        <div><label for="p-country">Country</label><select id="p-country">${opts(['United Kingdom', 'United States', 'Australia', 'UAE', 'New Zealand', 'Canada', 'Europe', 'India', 'Other'], 'India')}</select></div>
-        <div><label for="p-size">Students per year</label><select id="p-size">${opts(['Under 50', '50 to 200', '200 to 1,000', 'Over 1,000'], 'Under 50')}</select></div>
-        <div class="full"><label for="c-contact">Work email or WhatsApp</label><input id="c-contact" name="contact" type="text" autocomplete="email" placeholder="How should we reach you?"></div>
-        <div class="full"><label for="p-msg">What would you like to achieve?</label><textarea id="p-msg" placeholder="The students you support, the challenges they face and what a successful partnership would look like"></textarea></div>
-      </div>
-      <div class="cf-foot">
-        <small>No obligation · Reply within one working day</small>
-        <button class="btn btn-primary" type="submit">Send partner enquiry <span class="arr">${ARR}</span></button>
-      </div>
-    </form>
-    <div class="side-stack">
-      <div class="side-card dark"><h3>Prefer to talk first?</h3><p>Message our partnerships team on WhatsApp or email and we will set up a short intro call at a time that suits you.</p><div class="hours"><i></i>Typical reply within one working day</div></div>
-      <div class="side-card"><h3>Every partnership includes</h3><ul><li>A dedicated partner coordinator</li><li>Integrity first session guidelines</li><li>Progress updates, with student consent</li><li>Flexible online or on campus delivery</li><li>An impact summary for every cohort</li></ul></div>
-    </div>
+    <div class="side-card dark"><h3>Prefer to talk first?</h3><p>Message our partnerships team on WhatsApp or email and we will set up a short intro call at a time that suits you.</p><div class="hours"><i></i>Typical reply within one working day</div></div>
+    <div class="side-card"><h3>Every partnership includes</h3><ul><li>A dedicated partner coordinator</li><li>${PAI} session guidelines</li><li>Progress updates, with student consent</li><li>Flexible online or on campus delivery</li><li>An impact summary for every cohort</li></ul></div>
   </div>
 </section>
 ${faq(PFAQ, 'Partnership questions, <span class="serif">answered.</span>')}
 ${cta(R, 'Let\'s run a <span class="serif">pilot cohort</span> together.', '#partner-form').replace('Book a free consultation with a mentor in your subject. No obligation and no pressure, just a clear plan to help you succeed.', 'Start small, measure the results and grow from there. Tell us about your students and we will design a pilot around them.').replace('>Book a free consultation <', '>Become a partner <')}`;
-  pages.push(['partners.html', head(R, 'Partner With Us | EducationMent', 'Partner with EducationMent: integrity first tutoring, mentoring and software training for the students you support. For education consultants, international student offices, support centres and colleges.', { path: '/partners', og: 'partners', priority: 0.8, ld: [crumbLD([['Home', '/'], ['Partners', '/partners']]), faqLD(PFAQ)] }) + header(R, 'partners', '#partner-form') + '\n<main id="top">\n' + body + '\n</main>\n' + footer(R) + scripts(R)]);
+  pages.push(['partners.html', head(R, 'Become a Partner | EducationMent', 'Become a partner of EducationMent: integrity first tutoring, mentoring and software training for the students you support. For education consultants, international student offices, support centres and colleges.', { path: '/partners', og: 'partners', priority: 0.8, ld: [crumbLD([['Home', '/'], ['Partners', '/partners']]), faqLD(PFAQ)] }) + header(R, 'partners', '#partner-form') + '\n<main id="top">\n' + body + '\n</main>\n' + footer(R) + scripts(R)]);
 }
 
 // services overview
@@ -1101,8 +1162,8 @@ ${cta(R)}`;
         <div class="ph-stats">
           <div><b>5<em>+</em></b><span>Years of experience</span></div>
           <div><b>5k<em>+</em></b><span>Students mentored</span></div>
-          <div><b>${ALL_TOOLS.length}<em>+</em></b><span>Tools we teach</span></div>
-          <div><b>8</b><span>Regions served</span></div>
+          <div><b>${ALL_TOOLS.length}<em>+</em></b><span>Tools & technologies covered</span></div>
+          <div><b>8</b><span>Regions we operate in</span></div>
         </div>
       </div>`;
   const VAL = (k, h, p) => `<div class="incl tilt"><span class="ic">${ic(k)}</span><h3>${h}</h3><p>${p}</p></div>`;
@@ -1171,10 +1232,11 @@ ${cta(R, 'Join thousands of students who <span class="serif">aim higher.</span>'
   <div class="wrap contact-wrap">
     <form class="contact-form cf">
       <h2>Book a free consultation</h2>
-      <p>Tell us what you are working on and where you need help. The more you share, the better we can match your mentor.</p>
+      <p>Share your requirements, and a mentor will respond with a tailored plan and transparent pricing.</p>
       <div class="cf-grid">
         <div><label for="c-name">Your name</label><input id="c-name" type="text" placeholder="Full name"></div>
-        <div><label for="c-contact">WhatsApp or email</label><input id="c-contact" type="text" placeholder="How should we reach you?"></div>
+        <div><label for="c-wa">WhatsApp number</label><input id="c-wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="+44 7700 900123" required></div>
+        <div><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
         <div><label for="c-svc">Service</label><select id="c-svc">${opts(SVC_OPTS, SERVICES[0].opt)}</select></div>
         <div><label for="c-sub">Subject</label><select id="c-sub">${opts(SUB_OPTS, SUB_OPTS[0])}</select></div>
         <div><label for="c-level">Level</label><select id="c-level">${opts(LEVEL_OPTS, LEVEL_OPTS[0])}</select></div>
@@ -1185,7 +1247,7 @@ ${cta(R, 'Join thousands of students who <span class="serif">aim higher.</span>'
         <label class="cf-drop full">${ic('upload', 2)}<span><b style="color:var(--ink)">Attach your course outline or rubric</b><br>PDF, Word or images. Optional.</span><input type="file" multiple hidden></label>
       </div>
       <div class="cf-foot">
-        <small>${'Free first session · 100% confidential · Matched to a mentor'}</small>
+        <small>Free first session · <b class="pai-t">Plagiarism & AI free</b> · 100% confidential</small>
         <button class="btn btn-primary" type="submit">Book a free consultation <span class="arr">${ARR}</span></button>
       </div>
     </form>
@@ -1261,8 +1323,9 @@ SUBJECTS.forEach(s => {
   const open = `<a class="sub" href="subjects/${s.slug}.html">`;
   if (home.includes(open) && !home.includes(`subj-${s.slug}-sm.webp`)) home = home.replace(open, `${open}<span class="sub-bg" style="background-image:url('assets/img/subj-${s.slug}-sm.webp')" aria-hidden="true"></span>`);
 });
-if (!home.includes('class="photo-band"')) {
-  home = home.replace('<!-- ================= PROCESS ================= -->', photoBand('assets/img/home-library.webp', 'Real research. Real sources. <span class="serif">Real experts.</span>', ['10+ subjects', '8 regions', '5 years of mentoring']) + '\n\n<!-- ================= PROCESS ================= -->');
+home = home.replace(/<section class="photo-band">[\s\S]*?<\/section>\s*/, '');
+{
+  home = home.replace('<!-- ================= PROCESS ================= -->', photoBand('assets/img/home-library.webp', 'Real research. Real sources. <span class="serif">Real experts.</span>', ['30+ subjects', '8 regions', 'Plagiarism & AI free']) + '\n\n<!-- ================= PROCESS ================= -->');
 }
 // homepage quote form: requirements box above the submit button
 if (!home.includes('name="brief"')) {
@@ -1289,16 +1352,17 @@ const HOME_FAQ = [
   ['What are live sessions?', 'Live sessions are 1:1 video calls with a subject mentor. Use them to understand a difficult topic, get feedback on your own draft, learn a piece of software or prepare for an exam or viva.'],
   ['Which software and tools do you teach?', 'More than ' + ALL_TOOLS.length + ', including SPSS, R, Python, Power BI, Tableau, Excel, Java, React, Node.js, MySQL, MongoDB, Cisco, Kali Linux, SolidWorks, CATIA, AutoCAD, ANSYS and MATLAB.'],
   ['Do you support students at Indian universities?', 'Yes. We run dedicated final year project mentoring for B.Tech, BE, BCA, MCA, M.Tech, MBA and M.Sc students, and research and publication guidance for PhD scholars.'],
-  GENERAL_FAQ[2], GENERAL_FAQ[3], GENERAL_FAQ[4],
+  GENERAL_FAQ[2], GENERAL_FAQ[3],
 ];
 {
   // hero copy
   home = home.replace(/<span class="line"><span>Academic work,<\/span><\/span>\s*<span class="line"><span>done to a<\/span><\/span>\s*<span class="line"><span><span class="serif">distinction(<svg[\s\S]*?<\/svg>)<\/span> standard\.<\/span><\/span>/,
     '<span class="line"><span>Learn from experts.</span></span>\n        <span class="line"><span>Do your own</span></span>\n        <span class="line"><span><span class="serif">best$1</span> work.</span></span>');
-  home = home.replace(/<p class="lead h-fade">[\s\S]*?<\/p>/, '<p class="lead h-fade">1:1 mentoring for assignments, dissertations, final year projects and PhD research, plus tutoring in <b>10+ subjects</b>, training in ' + ALL_TOOLS.length + '+ software tools and career prep. Real experts, live sessions, and work you can proudly call your own.</p>');
+  home = home.replace(/<p class="lead h-fade">[\s\S]*?<\/p>/, '<p class="lead h-fade">1:1 help for assignments, dissertations, final year projects, DBA and PhD research, with ' + K('tutoring') + ' available in <b>30+ subjects</b>, ' + K('training') + ' in ' + ALL_TOOLS.length + '+ software tools and career prep. ' + PAI + ' support for work you can proudly call your own.</p>');
   home = home.replace(/(<div class="hero-ctas h-fade">\s*<a href="#quote" class="btn btn-primary magnetic">)[^<]*/, '$1Book a free consultation ');
-  home = home.replace(/<div class="hero-proof h-fade">[\s\S]*?<\/div>\s*<\/div>\s*<div class="hero-visual"/, '<div class="hero-proof h-fade">\n        <div><b>5k<em>+</em></b><span>Students mentored</span></div>\n        <div><b>' + ALL_TOOLS.length + '<em>+</em></b><span>Tools we teach</span></div>\n        <div><b>24<em>/7</em></b><span>WhatsApp support</span></div>\n      </div>\n    </div>\n    <div class="hero-visual"');
-  home = home.replace(/<div><b>Written 100% by humans<\/b><span>Zero AI\. Zero recycling\.<\/span><\/div>/, '<div><b>Integrity first</b><span>We teach. You create.</span></div>');
+  home = home.replace(/<div class="hero-proof h-fade">[\s\S]*?<\/div>\s*<\/div>\s*<div class="hero-visual"/, '<div class="hero-proof h-fade">\n        <div><b>5k<em>+</em></b><span>Students mentored</span></div>\n        <div><b>' + ALL_TOOLS.length + '<em>+</em></b><span>Tools & technologies covered</span></div>\n        <div><b>24<em>/7</em></b><span>WhatsApp support</span></div>\n      </div>\n    </div>\n    <div class="hero-visual"');
+  // client change 19: no "Integrity first" floating card over the form
+  home = home.replace(/\s*<div class="float-card fc-human">[\s\S]*?<\/div>\s*<\/div>/, '');
   home = home.replace(/<form class="quote"[\s\S]*?<\/form>/, quoteForm().replace(' id="quote"', '').replace(/\n {8}/g, '\n        '));
   home = home.replace('<span class="lbl">Your project <em>On track</em></span><strong id="stage">Brief reviewed</strong>', '<span class="lbl">Your progress <em>On track</em></span><strong id="stage">Goals mapped</strong>');
   home = home.split(encodeURIComponent("Hi EducationMent, I'd like a quote for my assignment.").replace(/'/g, "'")).join(encodeURIComponent(WA_TEXT));
@@ -1313,11 +1377,13 @@ const HOME_FAQ = [
   { const m = SEC('STATEMENT'), a = home.indexOf(m); if (a >= 0) { const s = home.indexOf('<section class="statement"', a); if (s > -1 && home.slice(a + m.length, s).trim() === '') { const z = home.indexOf('</section>', s) + '</section>'.length; home = home.slice(0, a + m.length) + '\n' + home.slice(z).replace(/^\s*\n/, '\n'); } } }
 
   swapSection('PROCESS', PROCESS);
+  // client change 10: more modules under every discipline
+  swapSection('SUBJECTS', '<section class="sec subjects" id="subjects">\n  <div class="wrap">\n    <div class="sec-head">\n      <div><span class="eyebrow">Subjects</span><h2 class="split">Specialists for <span class="serif">every</span> discipline.</h2></div>\n      <p class="lead reveal">30+ subjects and hundreds of modules, each with a mentor who holds a degree in the field and knows what examiners look for.</p>\n    </div>\n    <div class="sub-grid reveal-group">\n      ' + SUBJECTS.map(x => { const m = SUBJ_DETAIL[x.slug].modules; return '<a class="sub" href="subjects/' + x.slug + '.html"><span class="sub-bg" style="background-image:url(\'assets/img/subj-' + x.slug + '-sm.webp\')" aria-hidden="true"></span><span class="emo">' + ic(x.icon) + '</span><h3>' + esc(x.name) + '</h3><ul>' + m.slice(0, 6).map(t => '<li>' + esc(t) + '</li>').join('') + '</ul><span class="sub-more">+' + (m.length - 6) + ' more modules</span></a>'; }).join('\n      ') + '\n    </div>\n    <div class="sub-foot reveal">\n      <p>Don\'t see your subject? <b>We cover 30+ subjects, including DBA research.</b> Ask us.</p>\n      <a href="#quote" class="btn btn-dark">Check your subject <span class="arr">' + ARR + '</span></a>\n    </div>\n  </div>\n</section>');
   home = home.replace("<p class=\"lead reveal\">Your work is only ever handled by an expert with a degree in your field, who knows its conventions, its sources and what examiners look for.</p>", "<p class=\"lead reveal\">You learn from a mentor with a degree in your field, who knows its conventions, its sources and what examiners look for.</p>");
 
   const seal = (home.match(/<svg class="seal"[\s\S]*?<\/svg>/) || [''])[0].split('PASS GUARANTEE').join('INTEGRITY FIRST');
   const why = (k, h, p) => '<div class="why-item"><span class="ic">' + ic(k) + '</span><h3>' + h + '</h3><p>' + p + '</p></div>';
-  swapSection('WHY', '<section class="sec why" id="why">\n  <div class="wrap why-grid">\n    <div class="why-left">\n      <span class="eyebrow">Why EducationMent</span>\n      <h2 class="split" style="margin-top:18px">Mentoring you can <span class="serif">trust,</span> by design.</h2>\n      <p class="lead reveal">Students and parents choose us because we are clear about what we do, and what we never do. Five years, thousands of students across eight regions, and one standard we never lower: <b class="acc-line">we teach, you create.</b></p>\n      <div class="guarantee reveal">\n        ' + seal + '\n        <h3>Our integrity promise</h3>\n        <p>We teach, coach and give feedback. We never write work for you to submit, so everything you hand in is genuinely yours.</p>\n      </div>\n    </div>\n    <div class="why-list reveal-group">\n      ' + [
+  swapSection('WHY', '<section class="sec why" id="why">\n  <div class="wrap why-grid">\n    <div class="why-left">\n      <span class="eyebrow">Why EducationMent</span>\n      <h2 class="split" style="margin-top:18px">Mentoring you can <span class="serif">trust,</span> by design.</h2>\n      <p class="lead reveal">Students and parents choose us because we are clear about what we do, and what we never do. Five years, thousands of students across eight regions, and one standard we never lower: <b class="acc-line">we teach, you create.</b></p>\n      <div class="guarantee reveal">\n        ' + seal + '\n        <h3>Our integrity promise</h3>\n        <p>We promise ' + PAI + ' help and ' + K('tutoring') + ', tailored exactly to your requirements, so everything you hand in is genuinely yours.</p>\n      </div>\n    </div>\n    <div class="why-list reveal-group">\n      ' + [
     why('award', 'Real specialists', 'Mentors with Master\'s and PhD degrees, matched to your exact subject and level.'),
     why('video', 'Live and 1:1', 'Screen shared sessions where you learn by doing, at a time that suits your time zone.'),
     why('monitor', ALL_TOOLS.length + '+ tools', 'From SPSS and Python to SolidWorks and Cisco, taught by people who use them every day.'),
@@ -1336,7 +1402,7 @@ bodyRest = bodyRest.slice(0, bodyRest.indexOf('<script src=')).trimEnd() + '\n' 
 home = head('', 'EducationMent | Academic Mentoring, Tutoring & Software Training',
   `Dissertation mentoring, writing coaching and hands on training in ${ALL_TOOLS.length}+ tools, from SPSS and Python to SolidWorks, with subject specialists. Final year project and PhD publication guidance for Indian universities.`,
   { path: '/', og: 'default', priority: 1.0, home: true, ld: [WEBSITE_LD, faqLD(homeFaq)] }) + bodyRest.replace(/^\n+/, '');
-fs.writeFileSync(path.join(ROOT, 'index.html'), sizeImages(finalize(home)));
+fs.writeFileSync(path.join(ROOT, 'index.html'), sizeImages(dewords(finalize(home), 'index.html')));
 
 /* ======================= 404 page (served by Vercel for any unknown address) ======================= */
 {
@@ -1349,7 +1415,7 @@ fs.writeFileSync(path.join(ROOT, 'index.html'), sizeImages(finalize(home)));
       <a href="/contact.html#quote" class="btn btn-primary magnetic">Book a free consultation <span class="arr">${ARR}</span></a>
     </div>
     <h2 class="nf-h">Popular services</h2>
-    <div class="chips reveal-group"><a href="/tools.html">${ic('monitor')}Tools we teach</a>${SERVICES.map(s => `<a href="/services/${s.slug}.html">${ic(s.icon)}${esc(s.menu)}</a>`).join('')}</div>
+    <div class="chips reveal-group"><a href="/tools.html">${ic('monitor')}Tools & technologies covered</a>${SERVICES.map(s => `<a href="/services/${s.slug}.html">${ic(s.icon)}${esc(s.menu)}</a>`).join('')}</div>
     <h2 class="nf-h">Subjects</h2>
     <div class="chips reveal-group">${SUBJECTS.map(s => `<a href="/subjects/${s.slug}.html">${ic(s.icon)}${esc(s.name)}</a>`).join('')}</div>
   </div>
@@ -1424,9 +1490,9 @@ ${COUNTRIES.map(k => `* [${k.name}](${SITE}/locations/${k.slug}): ${k.title}`).j
 ## Company
 
 * [About EducationMent](${SITE}/about): story, values and the regions served
-* [Tools we teach](${SITE}/tools): every software package and technology, grouped by field
+* [Tools & technologies covered](${SITE}/tools): every software package and technology, grouped by field
 * [Become a mentor](${SITE}/become-a-mentor): online tutoring jobs for subject experts, researchers and software trainers; teaching and feedback only, never writing students' work
-* [Partner with us](${SITE}/partners): partnerships for education consultants, international student offices, support centres and colleges
+* [Become a partner](${SITE}/partners): partnerships for education consultants, international student offices, support centres and colleges
 * [Contact](${SITE}/contact): book a free consultation or message the team
 * [Privacy policy](${SITE}/privacy)
 * [Terms and conditions](${SITE}/terms)
@@ -1485,11 +1551,11 @@ if (process.argv.includes('--og')) (async () => {
   }
   await card('default', 'Mentoring & tutoring', 'Better grades start with the right mentor.', 'assets/img/home-library.webp');
   await card('services', 'Our services', 'Every kind of academic work, handled by a specialist.', 'assets/img/svc-research-papers.webp');
-  await card('subjects', '10+ subjects', 'Specialists for every discipline.', 'assets/img/subj-mathematics.webp');
+  await card('subjects', '30+ subjects', 'Specialists for every discipline.', 'assets/img/subj-mathematics.webp');
   await card('about', 'About EducationMent', 'Five years of mentoring, one student at a time.', 'assets/img/about-campus.webp');
   await card('contact', 'Contact us', 'Book a free consultation with a mentor.', 'assets/img/svc-live-sessions.webp');
   for (const s of SERVICES) await card(`svc-${s.slug}`, s.name, strip(s.h1), `assets/img/${s.img}.webp`);
-  await card('partners', 'Partner with us', 'Let\'s help your students succeed, together.', 'assets/img/about-campus.webp');
+  await card('partners', 'Become a partner', 'Let\'s help your students succeed, together.', 'assets/img/about-campus.webp');
   await card('tools', 'Software & tools training', `${ALL_TOOLS.length}+ tools, taught by people who use them.`, 'assets/img/subj-computer-science.webp');
   await card('free-tools', 'Free student tools', 'CGPA, degree and WAM calculators, plus a free reference generator.', 'assets/img/subj-mathematics.webp', 'Use them free');
   await card('topics', 'Free topic ideas', '400+ dissertation topics and final year project ideas.', 'assets/img/svc-research-proposals.webp', 'Browse ideas');

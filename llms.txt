@@ -1,27 +1,28 @@
 # EducationMent
 
-> EducationMent provides academic mentoring, tutoring and software training for university students. Subject specialists coach students through dissertations, research and writing, and teach 43+ tools from SPSS and Python to SolidWorks. Students are served in the United Kingdom, United States, Australia, Dubai (UAE), New Zealand, Canada, Europe and India, with dedicated final year project and PhD publication programmes for Indian universities.
+> EducationMent provides academic and software help for university students. Subject specialists coach students through dissertations, research and writing, and teach 43+ tools from SPSS and Python to SolidWorks. Students are served in the United Kingdom, United States, Australia, Dubai (UAE), New Zealand, Canada, Europe and India, with dedicated final year project and PhD publication programmes for Indian universities.
 
 Key facts:
 
 * 5,000+ students mentored over the last 5 years
-* Live 1:1 sessions, written feedback on students' own drafts, and hands on software training
+* Live 1:1 sessions, written feedback on students' own drafts, and hands on software help
 * Students always produce and submit their own work; EducationMent does not write assignments, theses or papers for submission
 * First consultation free
 * Support on WhatsApp 24/7
 
 ## Services
 
-* [Dissertation & Thesis Mentoring](https://educationment.com/services/dissertation-mentoring): A specialist mentor beside you from proposal to submission.
-* [Research & Writing Coaching](https://educationment.com/services/research-writing-coaching): Learn to write papers, essays and reports that score.
+* [Dissertation & Thesis Help](https://educationment.com/services/dissertation-mentoring): A specialist mentor beside you from proposal to submission.
+* [Research & Writing](https://educationment.com/services/research-writing-coaching): Learn to write papers, essays and reports that score.
 * [Research Proposal Guidance](https://educationment.com/services/research-proposal-guidance): Shape a proposal with clear aims and a sound method.
-* [Data Analysis & Statistics Training](https://educationment.com/services/data-analysis-training): SPSS, R, Python, Power BI, Tableau and more, made clear.
-* [Programming & Software Tutoring](https://educationment.com/services/programming-tutoring): Web, software, mobile, databases, networking and machine learning.
-* [Engineering Software Training](https://educationment.com/services/engineering-software-training): SolidWorks, CATIA, AutoCAD, ANSYS, MATLAB and Simulink.
+* [Data Analysis & Statistics Help](https://educationment.com/services/data-analysis-training): SPSS, R, Python, Power BI, Tableau and more, made clear.
+* [Programming & Software Help](https://educationment.com/services/programming-tutoring): Web, software, mobile, databases, networking and machine learning.
+* [Engineering Software Help](https://educationment.com/services/engineering-software-training): SolidWorks, CATIA, AutoCAD, ANSYS, MATLAB and Simulink.
 * [1:1 Live Tutoring](https://educationment.com/services/live-sessions): Video sessions with an expert in your exact subject.
-* [Presentation & Viva Coaching](https://educationment.com/services/presentation-viva-coaching): Design better slides and present with confidence.
-* [CV & Interview Coaching](https://educationment.com/services/career-readiness): ATS ready CVs, LinkedIn and interview practice.
-* [Final Year Project Mentoring](https://educationment.com/services/final-year-project-mentoring): For B.Tech, BE, BCA, MCA, M.Tech, MBA and M.Sc students.
+* [Presentation & Viva Help](https://educationment.com/services/presentation-viva-coaching): Design better slides and present with confidence.
+* [CV & Interview Help](https://educationment.com/services/career-readiness): ATS ready CVs, LinkedIn and interview practice.
+* [DBA Research & Thesis Help](https://educationment.com/services/dba-research-help): Doctor of Business Administration support, in every subject, for every year.
+* [Final Year Project Help](https://educationment.com/services/final-year-project-mentoring): For B.Tech, BE, BCA, MCA, M.Tech, MBA and M.Sc students.
 * [PhD & Publication Guidance](https://educationment.com/services/phd-publication-guidance): Research design, manuscript feedback and Scopus journal selection.
 
 ## Subjects
@@ -99,22 +100,22 @@ Key facts:
 
 ## Locations
 
-* [Universities and colleges](https://educationment.com/universities): independent coaching for students at universities and colleges across the UK, Canada, Australia, USA, UAE and New Zealand (not affiliated)
+* [Universities and colleges](https://educationment.com/universities): independent help for students at universities and colleges across the UK, Canada, Australia, USA, UAE and New Zealand (not affiliated)
 * [All locations](https://educationment.com/locations): every country and city we serve, all online
-* [United Kingdom](https://educationment.com/locations/uk): Dissertation Help and Online Tutoring in the UK
-* [United States](https://educationment.com/locations/usa): Online Tutoring and Thesis Coaching for US College Students
-* [Australia](https://educationment.com/locations/australia): Assignment Coaching and Online Tutoring in Australia
-* [Canada](https://educationment.com/locations/canada): Online Tutoring and Research Coaching for Students in Canada
-* [United Arab Emirates](https://educationment.com/locations/uae): Tutoring, Dissertation Mentoring and Software Training in Dubai and the UAE
-* [New Zealand](https://educationment.com/locations/new-zealand): Online Tutoring and Assignment Coaching in New Zealand
-* [India](https://educationment.com/locations/india): Final Year Project Guidance, PhD Support and Online Tutoring in India
+* [United Kingdom](https://educationment.com/locations/uk): Dissertation and Online Help in the UK
+* [United States](https://educationment.com/locations/usa): Online and Thesis Help for US College Students
+* [Australia](https://educationment.com/locations/australia): Assignment and Online Help in Australia
+* [Canada](https://educationment.com/locations/canada): Online and Research Help for Students in Canada
+* [United Arab Emirates](https://educationment.com/locations/uae): Help, Dissertation and Software Help in Dubai and the UAE
+* [New Zealand](https://educationment.com/locations/new-zealand): Online and Assignment Help in New Zealand
+* [India](https://educationment.com/locations/india): Final Year Project Guidance, PhD Support and Online Help in India
 
 ## Company
 
 * [About EducationMent](https://educationment.com/about): story, values and the regions served
-* [Tools we teach](https://educationment.com/tools): every software package and technology, grouped by field
-* [Become a mentor](https://educationment.com/become-a-mentor): online tutoring jobs for subject experts, researchers and software trainers; teaching and feedback only, never writing students' work
-* [Partner with us](https://educationment.com/partners): partnerships for education consultants, international student offices, support centres and colleges
+* [Tools & technologies covered](https://educationment.com/tools): every software package and technology, grouped by field
+* [Become a mentor](https://educationment.com/become-a-mentor): online help jobs for subject experts, researchers and software trainers; teaching and feedback only, never writing students' work
+* [Become a partner](https://educationment.com/partners): partnerships for education consultants, international student offices, support centres and colleges
 * [Contact](https://educationment.com/contact): book a free consultation or message the team
 * [Privacy policy](https://educationment.com/privacy)
 * [Terms and conditions](https://educationment.com/terms)

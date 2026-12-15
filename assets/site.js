@@ -104,6 +104,10 @@ function validate(f){
       : /@/.test(v) ? (EMAIL_RE.test(v) ? '' : 'That email address looks incomplete.')
       : (/^[+()\d\s.]+$/.test(v) && digits.length>=8 && digits.length<=15) ? '' : 'Enter a WhatsApp number with country code, or an email.');
   }
+  // WhatsApp and email are separate fields, and both are required
+  const wa=$('input[name=whatsapp]',f), em=$('input[name=email]',f);
+  if(wa){ const v=wa.value.trim(), d=v.replace(/\D/g,''); chk(wa, !v ? 'Add your WhatsApp number.' : (/^[+()\d\s.-]+$/.test(v) && d.length>=8 && d.length<=15) ? '' : 'Enter your WhatsApp number with country code, e.g. +44 7700 900123.'); }
+  if(em){ const v=em.value.trim(); chk(em, !v ? 'Add your email address.' : EMAIL_RE.test(v) ? '' : 'That email address looks incomplete.'); }
   if(date) chk(date, date.dataset.iso ? '' : 'Choose when you would like to start.');
   if(words && words.value) chk(words, (+words.value<1 || +words.value>200000) ? 'Enter a word count between 1 and 200,000.' : '');
   if(bad.length) bad[0].focus();
@@ -165,7 +169,8 @@ function sendModal(lines, mode='choose'){
 }
 async function emailBrief(f, lines){
   const val=re=>{ const l=lines.find(x=>re.test(x)); return l ? l.split(': ').slice(1).join(': ') : ''; };
-  const contact=val(/^(WhatsApp or email|WhatsApp \/ Email|Work email or WhatsApp): /);
+  const wa=val(/^(WhatsApp number|WhatsApp): /), email=val(/^(Email|Work email): /);
+  const contact=[wa,email].filter(Boolean).join(' · ')||val(/^(WhatsApp or email|WhatsApp \/ Email|Work email or WhatsApp): /);
   const ptype=val(/^Partnership type: /);
   const payload={
     access_key:CONTACT.web3key,
@@ -176,8 +181,8 @@ async function emailBrief(f, lines){
     message:lines.join('\n'),
     botcheck:$('input[name=botcheck]',f)?.checked||false,
   };
-  if(/@/.test(contact)) payload.replyto=contact;
-  toSheet({type:ptype?'Partner enquiry':val(/^Applying to teach: /)?'Mentor application':'Consultation request',name:payload.name,contact,page:location.pathname,message:payload.message});
+  if(email) { payload.email=email; payload.replyto=email; } else if(/@/.test(contact)) payload.replyto=contact;
+  toSheet({type:ptype?'Partner enquiry':val(/^Applying to teach: /)?'Mentor application':'Consultation request',name:payload.name,contact,email,whatsapp:wa,page:location.pathname,message:payload.message});
   const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)});
   const j=await r.json().catch(()=>({}));
   if(!r.ok || !j.success) throw new Error(j.message||'send failed');
@@ -524,12 +529,10 @@ if (window.gsap && !reduced) {
       .to(ul,{strokeDashoffset:0,duration:1,ease:'power3.inOut'},'-=.6')
       .from('.h-fade',{y:30,opacity:0,duration:1,stagger:.08},'-=1')
       .from('.quote',{y:60,opacity:0,duration:1.2},'-=1')
-      .from('.fc-human',{x:-40,opacity:0,duration:1},'-=.8')
       .from('.fc-track',{y:40,opacity:0,duration:1},'-=.85')
       .from('.marquee',{opacity:0,duration:1},'-=.8');
     Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,600))]).then(()=>tl.play());
     if(!lite){
-      gsap.to('.fc-human',{y:-12,duration:3,repeat:-1,yoyo:true,ease:'sine.inOut',delay:3});
       gsap.to('.fc-track',{y:10,duration:3.6,repeat:-1,yoyo:true,ease:'sine.inOut',delay:3});
     }
     gsap.matchMedia().add('(min-width:1101px)',()=>{

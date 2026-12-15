@@ -422,7 +422,7 @@ ${cta(R)}`;
       [`Which referencing style does ${short} use?`, `Most courses use ${REF[k.slug].replace(/\.$/, '')}, but always check your module handbook. Your mentor works to whatever your course requires.`],
     ];
     const facts = [['cap', ...levels[0]], ['award', ...levels[1]], ['quote', 'Referencing', REF[k.slug]], ['clock', 'Session times', 'Live online sessions scheduled in your time zone, including evenings and weekends, so they fit around classes and work.']];
-    const body = `${pageHero({ R, crumbs: [['Home', R + 'index.html'], ['Universities', R + 'universities.html'], [esc(short)]], eyebrow: `${k.flag} ${esc(TYPE_LABEL[type])} · ${esc(cityLabel)}`, h1: `Assignment coaching and tutors for <span class="serif">${esc(short)}</span> students.`, lead, side: quoteForm('Writing Coaching') })}
+    const body = `${pageHero({ R, crumbs: [['Home', R + 'index.html'], ['Universities', R + 'universities.html'], [esc(short)]], eyebrow: `${k.flag} ${esc(TYPE_LABEL[type])} · ${esc(cityLabel)}`, h1: `Assignment coaching and tutors for <span class="serif">${esc(short)}</span> students.`, lead, side: quoteForm('Research & Writing') })}
 <section class="sec" style="padding-top:70px">
   <div class="wrap">
     ${secHead(`Studying at ${esc(short)}`, `Support for every <span class="serif">level.</span>`, note ? esc(note) : `Whether you are in your first year or writing your master's dissertation, your mentor works to your ${esc(short)} module handbook and marking criteria.`)}
@@ -477,7 +477,8 @@ ${cta(R)}`;
 ${COUNTRIES.filter(k => (INST[k.slug] || []).length).map((k, i) => `<section class="sec"${i % 2 ? ' style="background:#fff"' : (i === 0 ? ' style="padding-top:70px"' : '')}>
   <div class="wrap">
     ${secHead(`${k.flag} ${esc(k.name)}`, `Universities and colleges in <span class="serif">${esc(inK(k))}.</span>`, `<a class="more-link" href="locations/${k.slug}.html">Students in ${esc(inK(k))}</a>`)}
-    <div class="chips reveal-group">${INST[k.slug].map(o => `<a href="universities/${o[0]}.html">${esc(o[1])}</a>`).join('')}</div>
+    <div class="chips uni-chips reveal-group">${(INST_ALL[k.slug] || []).map(o => LIVE.has(o[0]) ? `<a href="universities/${o[0]}.html">${esc(o[1])}</a>` : `<span>${esc(o[1])}</span>`).join('')}</div>
+    <p class="uni-count">${(INST_ALL[k.slug] || []).length} universities and colleges in ${esc(inK(k))}, and more on request.</p>
   </div>
 </section>`).join('\n')}
 ${cta(R)}`;

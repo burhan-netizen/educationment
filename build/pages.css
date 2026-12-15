@@ -803,3 +803,62 @@ p .more-link{display:flex;width:max-content;max-width:100%;margin:14px 0 0}
   .m-cta .m-book svg{width:16px;height:16px;color:var(--orange)}
 }
 @media (max-width:359px){.m-cta .m-txt small{display:none}}
+
+/* ===== client changes, Dec 2026 ===== */
+/* "Plagiarism and AI free": eye catching wherever it appears */
+mark.pai{display:inline;padding:.08em .38em;border-radius:8px;color:#fff;font-weight:800;background:linear-gradient(120deg,var(--orange) 0%,#ff9b4e 100%);box-shadow:0 6px 18px -8px rgba(245,124,31,.7);-webkit-box-decoration-break:clone;box-decoration-break:clone;white-space:nowrap}
+.pai-t{color:var(--orange);font-weight:800}
+.quote .fine .pai-t,.cf-foot .pai-t{color:var(--orange)}
+.ph-chips .pai-t,.pb-cap .pai-t{color:var(--orange-2)}
+/* Become a partner dropdown */
+.mega-partner .mega{width:min(640px,calc(100vw - 48px))}
+.mega-partner .mega-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* homepage subject tiles: more modules */
+.sub ul{gap:3px}
+.sub-more{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--orange)}
+/* universities: plain name chips next to linked ones */
+.uni-chips span{display:inline-flex;align-items:center;padding:11px 18px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line);font-weight:600;font-size:14.5px;color:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none}
+.uni-count{margin-top:18px;font-size:14px;color:var(--muted)}
+/* partner page: form first, stats card below the hero */
+.pform h3{font-size:24px}
+.pwhy-sec{padding:50px 0 0}
+.pwhy-sec .pwhy{max-width:760px;margin:0 auto;background:#fff;box-shadow:0 0 0 1px var(--line),0 30px 60px -40px rgba(8,26,58,.35);color:var(--ink)}
+.pwhy-sec .pwhy h3{color:var(--ink)}
+.pwhy-sec .ph-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pwhy-sec .ph-stats b{color:var(--ink)}
+.pwhy-sec .ph-stats span{color:var(--muted)}
+@media (max-width:640px){.pwhy-sec .ph-stats{grid-template-columns:1fr}}
+
+/* subject pages: calm, easy to read layout (based on the client's medical page) */
+.sp-facts{display:flex;flex-wrap:wrap;gap:16px 38px;margin-top:34px}
+.sp-facts b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--orange-2)}
+.sp-facts span{display:block;margin-top:4px;font-size:13.5px;color:rgba(255,255,255,.6)}
+.sec.sp-sec{padding:clamp(64px,8vw,104px) 0}
+.sp-cream{background:var(--paper)}
+.sp-sand{background:var(--paper-2)}
+.sp-head{max-width:720px;margin-bottom:34px}
+.sp-eye{display:block;font-size:14px;font-weight:700;color:var(--orange);margin-bottom:10px}
+.sp-head h2{font-size:clamp(28px,3.2vw,40px);font-weight:700;letter-spacing:-.025em;line-height:1.15;color:var(--ink)}
+.sp-head p{margin-top:14px;font-size:17px;line-height:1.7;color:var(--muted)}
+.sp-cover{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px;padding:clamp(26px,3.4vw,44px);background:#fff;border-radius:22px;box-shadow:0 0 0 1px var(--line)}
+.sp-cover h3{font-size:18px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.sp-cover p{margin-top:8px;font-size:15.5px;line-height:1.65;color:var(--muted)}
+.sp-mods{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 28px}
+.sp-mods li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.5;color:var(--ink);padding:12px 0;border-bottom:1px solid var(--line)}
+.sp-mods svg{flex:none;width:15px;height:15px;margin-top:4px;color:var(--orange)}
+.sp-note{margin-top:26px;font-size:15px;line-height:1.7;color:var(--muted)}
+.sp-note a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:rgba(245,124,31,.5);text-underline-offset:3px}
+.sp-mentor{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);align-items:start}
+.sp-checks{list-style:none;display:grid;gap:14px}
+.sp-checks li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.55;color:var(--ink)}
+.sp-checks svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--orange)}
+.sp-pledge{background:#fff;border-radius:22px;padding:clamp(26px,3vw,38px);box-shadow:0 0 0 1px var(--line),0 30px 60px -40px rgba(8,26,58,.3)}
+.sp-pledge h3{font-size:22px;font-weight:700;color:var(--ink)}
+.sp-pledge p{margin-top:12px;font-size:16.5px;line-height:1.75;color:var(--muted)}
+.sp-svc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.sp-svc a{padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--ink);background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);transition:background .3s,color .3s}
+.sp-svc a:hover{background:var(--ink);color:#fff}
+@media (max-width:1100px){.sp-mods{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.sp-cover{grid-template-columns:1fr 1fr}.sp-mentor{grid-template-columns:1fr}.sp-mods{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.sp-cover{grid-template-columns:1fr;gap:26px}.sp-mods{grid-template-columns:1fr 1fr;gap:0 16px}.sp-mods li{font-size:14px;padding:10px 0}.sp-facts{gap:14px 26px}.sp-facts b{font-size:22px}}
+@media (max-width:640px){.uni-chips{gap:8px}.uni-chips a,.uni-chips span{padding:8px 13px;font-size:13px;gap:6px}}
