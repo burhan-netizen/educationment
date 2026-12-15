@@ -1140,7 +1140,7 @@ section[style*="background:#fff"] .uc{background:var(--paper)}
 .unis.is-live .ud-g:not(.open) .uc-grid>li:nth-child(n+9){display:none}
 .uc-more{display:block;margin:16px auto 0;height:44px;padding:0 22px;border:0;border-radius:999px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;color:var(--navy-900);background:#fff;box-shadow:inset 0 0 0 1.5px var(--navy-900);transition:background .25s,color .25s}
 .uc-more:hover{background:var(--navy-900);color:#fff}
-.ud-g.open .uc-more{display:none}
+.uc-more .b,.ud-g.open .uc-more .a{display:none}.ud-g.open .uc-more .b{display:inline}
 .unis.searching [data-off]{display:block}
 .unis.searching .ud-g h3{display:flex}
 .unis.searching .uw-panel .ud-tabs,.unis.searching .uc-more{display:none}
@@ -1157,3 +1157,9 @@ section[style*="background:#fff"] .uc{background:var(--paper)}
 @media (max-width:900px){.uw-bar{margin-top:10px}}
 @media (max-width:640px){.um-pin b{display:none}.um-pin.on b{display:block}.um-pin[data-c="uk"] b,.um-pin[data-c="uae"] b{position:relative}}
 .unis.searching .uw-tabs button.on{background:transparent;color:var(--navy-800);box-shadow:inset 0 0 0 1px var(--line)}.unis.searching .uw-tabs button.on .n{background:var(--orange-soft);color:var(--orange)}
+/* pins: anchor on the dot itself, not the dot plus label */
+.um-pin{transform:translate(-5px,-50%)}
+.um-pin[data-c="new-zealand"]{transform:translate(calc(-100% + 5px),-50%)}
+@media (max-width:640px){.um-pin{transform:translate(-3.5px,-50%)}.um-pin[data-c="new-zealand"]{transform:translate(calc(-100% + 3.5px),-50%)}}
+@media (min-width:901px){.uw-bar{margin-top:-4px}}
+.sec.unis{padding-bottom:30px}

@@ -481,12 +481,14 @@ ${cta(R)}`;
     const firstCity = c => /^London, Ontario/.test(c) ? 'London, Ontario' : /^Sydney, Nova Scotia/.test(c) ? 'Sydney, Nova Scotia' : /^(Multiple campuses|London and other cities)$/.test(c) ? '' : c.split(/,\s*| and /)[0].replace(/^near /, '');
     const groups = new Map();
     list.forEach(o => { const c = firstCity(o[3] || ''); const g = groups.get(c) || []; g.push(o); groups.set(c, g); });
-    const big = [...groups].filter(([c, g]) => c && g.length > 2).sort((x, y) => y[1].length - x[1].length || x[0].localeCompare(y[0]));
-    const rest = [...groups].filter(([c, g]) => !c || g.length <= 2).flatMap(([, g]) => g).sort((x, y) => x[1].localeCompare(y[1]));
+    const liveN = g => g.filter(o => LIVE.has(o[0])).length;
+    const ranked = [...groups].filter(([c]) => c).sort((x, y) => y[1].length - x[1].length || liveN(y[1]) - liveN(x[1]) || x[0].localeCompare(y[0]));
+    const big = ranked.length <= 7 ? ranked : ranked.slice(0, 5);
+    const rest = [...ranked.slice(5).flatMap(([, g]) => g), ...(groups.get('') || [])].sort((x, y) => x[1].localeCompare(y[1]));
     const groupsAll = [...big, ...(rest.length ? [[big.length ? 'Other cities' : 'All cities', rest]] : [])];
     const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
     const card = o => { const live = LIVE.has(o[0]); const tag = TYPE_LBL[o[5]] ? '<em>' + TYPE_LBL[o[5]] + '</em>' : ''; const href = live ? 'universities/' + o[0] + '.html' : 'contact.html?uni=' + encodeURIComponent(o[1]) + '#quote'; return '<li data-t="' + TYPE_TAB(o[5]) + '" data-q="' + esc((o[1] + ' ' + o[2] + ' ' + (o[3] || '')).toLowerCase()) + '"><a class="uc' + (live ? ' live' : '') + '" href="' + href + '">' + tag + '<b>' + esc(o[1]) + '</b><span class="uc-city">' + PIN + esc(o[3] || k.short) + '</span><span class="uc-go">' + (live ? 'Student help' : '<span class="uc-l">Ask about this university</span><span class="uc-s">Ask us</span>') + ' <i>' + ARR + '</i></span></a></li>'; };
-    const block = ([title, g], i) => '<div class="ud-g" data-g="' + i + '"' + (i ? ' data-off' : '') + '><h3>' + esc(title) + ' <span>' + g.length + '</span></h3><ul class="uc-grid">' + g.map(card).join('') + '</ul>' + (g.length > 8 ? '<button type="button" class="uc-more">Show all ' + g.length + ' in ' + esc(title) + '</button>' : '') + '</div>';
+    const block = ([title, g], i) => '<div class="ud-g" data-g="' + i + '"' + (i ? ' data-off' : '') + '><h3>' + esc(title) + ' <span>' + g.length + '</span></h3><ul class="uc-grid">' + g.map(card).join('') + '</ul>' + (g.length > 8 ? '<button type="button" class="uc-more" aria-expanded="false"><span class="a">Show all ' + g.length + ' in ' + esc(title) + '</span><span class="b">Show less</span></button>' : '') + '</div>';
     return '<div class="udir" data-udir>\n      <div class="ud-tabs" role="group" aria-label="Cities in ' + esc(inK(k)) + '">' + groupsAll.map(([c, g], i) => '<button type="button" data-g="' + i + '" aria-pressed="' + (i ? 'false' : 'true') + '"' + (i ? '' : ' class="on"') + '>' + esc(c) + ' <span>' + g.length + '</span></button>').join('') + '</div>\n      <div class="ud-cols">' + groupsAll.map(block).join('') + '</div>\n    </div>';
   };
   {
