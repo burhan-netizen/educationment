@@ -1324,3 +1324,76 @@ mark.pai{display:inline;padding:.08em .38em;border-radius:8px;color:#fff;font-we
 
 /* the client asked to remove the soft blurred blobs behind the heroes */
 .orb{display:none}
+
+/* ===== homepage visuals (Dec 2026): photos, step scenes, live session panel; all text kept ===== */
+/* service cards: photo strip on top, icon tile overlapping it */
+.svc.has-photo:not(.feature){padding-top:0}
+.svc-photo{display:block;height:128px;margin:0 -26px 0;background-size:cover;background-position:center;border-radius:var(--r) var(--r) 0 0;position:relative}
+.svc-photo::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(8,26,58,0) 40%,rgba(8,26,58,.35))}
+.svc.has-photo:not(.feature) .ic{margin-top:-28px;position:relative;z-index:2;box-shadow:0 0 0 4px #fff}
+.svc.has-photo:not(.feature) .idx{z-index:2;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.svc.has-photo:not(.feature) .live-pill{z-index:2}
+.svc.feature .svc-photo{position:absolute;inset:0;height:auto;margin:0;border-radius:inherit;opacity:.32;z-index:0}
+.svc.feature .svc-photo::after{display:block;background:linear-gradient(100deg,var(--navy-900) 35%,rgba(8,26,58,.55))}
+.svc.feature>.ic,.svc.feature>h3,.svc.feature>p,.svc.feature>ul,.svc.feature>.tags,.svc.feature>.more{position:relative;z-index:1}
+.svc.feature .idx{z-index:1}
+
+/* step scenes */
+.vig{position:relative;height:104px;width:100%;margin-bottom:22px;border-radius:16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);padding:14px;overflow:hidden}
+.vig i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.28)}
+.vig svg{width:14px;height:14px}
+.step .card .vig{z-index:1}
+.vig-chat{display:flex;flex-direction:column;gap:5px;padding:10px 12px}
+.vig-chat .b{display:flex;flex-direction:column;gap:4px;padding:6px 10px;border-radius:12px;width:62%}
+.vig-chat .in{background:rgba(255,255,255,.1);border-bottom-left-radius:4px}
+.vig-chat .out{align-self:flex-end;background:#25D366;border-bottom-right-radius:4px;width:48%}
+.vig-chat .out i{background:rgba(255,255,255,.75)}
+.vig-chat .file{flex-direction:row;align-items:center;gap:8px;color:var(--orange-2);width:54%}
+.vig-match{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:10px;align-content:center}
+.vig-match .av{grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff}
+.vig-match .av svg{width:20px;height:20px}
+.vig-match .ln{display:flex;flex-direction:column;gap:6px;justify-content:center}
+.vig-match .pill{justify-self:start;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;color:#fff;background:rgba(37,211,102,.22)}
+.vig-match .pill svg{width:12px;height:12px;color:#25D366}
+.vig-doc{display:grid;grid-template-columns:1fr 44%;gap:10px}
+.vig-doc .pg,.vig-done .pg{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:8px;background:rgba(255,255,255,.92)}
+.vig-doc .pg i,.vig-done .pg i{background:#D5DBE5}
+.vig-doc .pg i.hl{background:rgba(245,124,31,.55)}
+.vig-doc .cm{display:flex;flex-direction:column;gap:6px;padding:9px 10px;border-radius:8px;background:rgba(255,255,255,.1);border-left:3px solid var(--orange);align-self:center}
+.vig-doc .cm b{width:16px;height:16px;border-radius:50%;background:var(--orange)}
+.vig-done{display:flex;align-items:center;gap:14px}
+.vig-done .pg{flex:1;max-width:52%}
+.vig-done .ok{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;flex:none}
+.vig-done .ok svg{width:20px;height:20px}
+.vig-done .bar{position:absolute;left:14px;right:14px;bottom:12px;height:5px;border-radius:3px;background:rgba(255,255,255,.1)}
+.vig-done .bar i{height:100%;width:100%;background:var(--orange)}
+
+/* live 1:1 session panel in Why EducationMent */
+.why-item.session{padding:0;overflow:hidden;background:var(--navy-900);color:#fff;display:block}
+.ss-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ss-live{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700}
+.ss-live i{width:8px;height:8px;border-radius:50%;background:#ef4444}
+.ss-dots{display:flex;gap:6px}.ss-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18)}
+.ss-body{display:grid;grid-template-columns:1fr 132px;gap:12px;padding:14px 16px}
+.ss-screen{position:relative;border-radius:12px;background:#fff;padding:16px;min-height:190px}
+.ss-chart{position:absolute;left:16px;right:46%;bottom:16px;top:28px;display:flex;align-items:flex-end;gap:8px;border-bottom:1px solid #D5DBE5}
+.ss-chart i{flex:1;border-radius:4px 4px 0 0;background:#CBD4E2}
+.ss-chart i.on{background:var(--orange)}
+.ss-note{position:absolute;right:16px;top:28px;width:38%;display:flex;flex-direction:column;gap:7px;padding:10px 12px;border-radius:10px;background:var(--orange-soft);border-left:3px solid var(--orange)}
+.ss-note b{width:18px;height:18px;border-radius:50%;background:var(--orange)}
+.ss-note i{display:block;height:6px;border-radius:3px;background:rgba(245,124,31,.35)}
+.ss-cursor{position:absolute;left:58%;top:48%;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--navy-900);color:#fff}
+.ss-cursor svg{width:14px;height:14px}
+.ss-side{display:grid;grid-template-rows:1fr 1fr;gap:12px}
+.ss-tile{position:relative;border-radius:12px;background:#17396E;display:grid;place-items:center}
+.ss-tile.you{background:#244C8C}
+.ss-tile span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14)}
+.ss-tile svg{width:20px;height:20px}
+.ss-tile small{position:absolute;left:10px;bottom:8px;font-size:11px;font-weight:700;color:rgba(255,255,255,.8)}
+.ss-bar{display:flex;justify-content:center;gap:10px;padding:4px 16px 16px}
+.ss-bar span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08)}
+.ss-bar span.on{background:var(--orange)}
+.ss-bar span.end{background:rgba(255,255,255,.08)}
+.ss-bar svg{width:17px;height:17px}
+@media (max-width:560px){.ss-body{grid-template-columns:1fr}.ss-side{grid-template-columns:1fr 1fr;grid-template-rows:84px}.ss-screen{min-height:160px}.vig{height:96px}}
+.step .card:has(.vig) .big{display:none}
