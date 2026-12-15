@@ -155,6 +155,26 @@
       "source": "/services/presentations-posters.html",
       "destination": "/services/presentation-viva-coaching",
       "permanent": true
+    },
+    {
+      "source": "/academic-integrity",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/academic-integrity.html",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/refund-policy",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/refund-policy.html",
+      "destination": "/terms",
+      "permanent": true
     }
   ]
 }

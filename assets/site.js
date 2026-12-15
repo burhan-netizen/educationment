@@ -812,7 +812,7 @@ addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passi
     for(var i=0;i<data.d.length;i++){ var d=data.d[i], c=d[2], m=mix[i];
       var target=c&&c===sel?1:0; m+=(target-m)*0.08; mix[i]=m;
       var a=c?0.30:0.16, tv=tw[i]; if(!still&&tv){ var ph=Math.sin(t*tv[0]+tv[1]); if(ph>0.92) a+= (ph-0.92)*4; }
-      var R=8+237*m, G=26+98*m, B=58-27*m; ctx.fillStyle='rgba('+(R|0)+','+(G|0)+','+(B|0)+','+(a+m*0.62).toFixed(3)+')';
+      var R=8+237*m, G=26+98*m, B=58-27*m; ctx.fillStyle='rgba('+(R|0)+','+(G|0)+','+(B|0)+','+(a+m*0.34).toFixed(3)+')';
       ctx.beginPath(); ctx.arc(d[0]*sx,d[1]*sy,r*(1+m*0.25),0,6.283); ctx.fill(); }
     // arcs from the selected country to the others, with a light travelling along each
     var from=xy(LL[sel]); for(var k=1;k<=6;k++){ if(k===sel) continue; var to=xy(LL[k]), mx=(from[0]+to[0])/2, my=(from[1]+to[1])/2-Math.min(140,Math.hypot(to[0]-from[0],to[1]-from[1])*0.32);
