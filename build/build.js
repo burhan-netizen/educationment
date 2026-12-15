@@ -1526,7 +1526,10 @@ if (process.argv.includes('--og')) (async () => {
   const wrap = (text, font, size, max) => { const out = []; let line = ''; for (const w of text.split(' ')) { const t = line ? line + ' ' + w : w; if (font.getAdvanceWidth(t, size) > max && line) { out.push(line); line = w; } else line = t; } if (line) out.push(line); return out; };
   const textPath = (str, font, x, y, size, fill, track = 0) => { if (!track) return `<path d="${font.getPath(str, x, y, size).toPathData(2)}" fill="${fill}"/>`; let d = '', cx = x; for (const ch of str) { d += font.getPath(ch, cx, y, size).toPathData(2); cx += font.getAdvanceWidth(ch, size) + track; } return `<path d="${d}" fill="${fill}"/>`; };
   const logo = await sharp(rd('assets/educationment-logo-horizontal-reversed.svg'), { density: 300 }).resize({ height: 92 }).png().toBuffer();
+  // same word rules as the pages, so the cards match the client's wording; & goes through as an entity
+  const T = t => dewords(t.replace(/&/g, '&amp;'), 'og').replace(/&amp;/g, '&');
   async function card(name, eyebrow, title, photo, cta = 'Free consultation') {
+    eyebrow = T(eyebrow); title = T(title);
     const bw = Math.round(F700.getAdvanceWidth(cta, 22) + 68);
     let size = 70, lines = wrap(title, F800, size, 760);
     while (lines.length > 3 && size > 50) { size -= 4; lines = wrap(title, F800, size, 760); }
@@ -1539,7 +1542,7 @@ if (process.argv.includes('--og')) (async () => {
       ${textPath(eyebrow.toUpperCase(), F700, 72, top - size - 18, 22, '#F57C1F', 3)}
       ${lines.map((l, i) => textPath(l, F800, 72, top + i * lh, size, '#FFFFFF')).join('')}
       <rect x="72" y="${H0 - 92}" width="300" height="2" fill="rgba(255,255,255,0.15)"/>
-      ${textPath('Specialist mentors  ·  1:1 and live  ·  Integrity first', F700, 72, H0 - 54, 22, 'rgba(255,255,255,0.75)')}
+      ${textPath('Specialist mentors  ·  1:1 and live  ·  Plagiarism & AI free', F700, 72, H0 - 54, 22, 'rgba(255,255,255,0.75)')}
       <rect x="${W0 - 72 - bw}" y="${H0 - 92}" width="${bw}" height="56" rx="28" fill="#F57C1F"/>
       ${textPath(cta, F700, W0 - 72 - bw + 34, H0 - 56, 22, '#FFFFFF')}
     </svg>`;
@@ -1549,14 +1552,14 @@ if (process.argv.includes('--og')) (async () => {
     const out = await sharp(base).composite([{ input: Buffer.from(svg) }, { input: logo, left: 56, top: 40 }]).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
     wr(`assets/og/${name}.jpg`, out);
   }
-  await card('default', 'Mentoring & tutoring', 'Better grades start with the right mentor.', 'assets/img/home-library.webp');
-  await card('services', 'Our services', 'Every kind of academic work, handled by a specialist.', 'assets/img/svc-research-papers.webp');
+  await card('default', 'Academic & software help', 'Better grades start with the right mentor.', 'assets/img/home-library.webp');
+  await card('services', 'Our services', 'Expert help for every stage of your degree.', 'assets/img/svc-research-papers.webp');
   await card('subjects', '30+ subjects', 'Specialists for every discipline.', 'assets/img/subj-mathematics.webp');
-  await card('about', 'About EducationMent', 'Five years of mentoring, one student at a time.', 'assets/img/about-campus.webp');
+  await card('about', 'About EducationMent', 'Five years of guiding students, one at a time.', 'assets/img/about-campus.webp');
   await card('contact', 'Contact us', 'Book a free consultation with a mentor.', 'assets/img/svc-live-sessions.webp');
   for (const s of SERVICES) await card(`svc-${s.slug}`, s.name, strip(s.h1), `assets/img/${s.img}.webp`);
   await card('partners', 'Become a partner', 'Let\'s help your students succeed, together.', 'assets/img/about-campus.webp');
-  await card('tools', 'Software & tools training', `${ALL_TOOLS.length}+ tools, taught by people who use them.`, 'assets/img/subj-computer-science.webp');
+  await card('tools', 'Software & tools help', `${ALL_TOOLS.length}+ tools, taught by people who use them.`, 'assets/img/subj-computer-science.webp');
   await card('free-tools', 'Free student tools', 'CGPA, degree and WAM calculators, plus a free reference generator.', 'assets/img/subj-mathematics.webp', 'Use them free');
   await card('topics', 'Free topic ideas', '400+ dissertation topics and final year project ideas.', 'assets/img/svc-research-proposals.webp', 'Browse ideas');
   await card('topic-finder', 'Free topic finder', 'Get 3 topic ideas from a mentor, free.', 'assets/img/svc-research-papers.webp', 'Get my ideas');
@@ -1565,10 +1568,10 @@ if (process.argv.includes('--og')) (async () => {
   await card('guides', 'Free study guides', 'Clear, practical guides for every stage of your degree.', 'assets/img/home-library.webp', 'Read free');
   await card('tutors', 'Online tutors', 'Expert tutors for maths, coding, nursing, law and more.', 'assets/img/svc-live-sessions.webp');
   await card('courses', 'Software courses', 'Hands on courses in Python, SQL, Power BI and more.', 'assets/img/subj-computer-science.webp');
-  await card('locations', 'Students worldwide', 'Online mentoring for students in 8 regions.', 'assets/img/about-campus.webp');
-  await card('universities', 'Independent support', 'Mentoring for students at your university or college.', 'assets/img/about-campus.webp');
+  await card('locations', 'Students worldwide', 'Online help for students in 8 regions.', 'assets/img/about-campus.webp');
+  await card('universities', 'Independent support', 'Help for students at your university or college.', 'assets/img/about-campus.webp');
   await card('become-a-mentor', 'Teach with us', 'Mentor students in the subject you know best.', 'assets/img/svc-presentations-posters.webp', 'Apply to teach');
-  for (const s of SUBJECTS) await card(`subj-${s.slug}`, `${s.disp || s.name} experts`, `${s.disp || s.name} support from real specialists.`, `assets/img/subj-${s.slug}.webp`);
+  for (const s of SUBJECTS) await card(`subj-${s.slug}`, `${s.disp || s.name} experts`, `${s.disp || s.name} help from real specialists.`, `assets/img/subj-${s.slug}.webp`);
   // app icons from the navy rounded square icon
   const iconFile = path.join(ROOT, '../educationment-logos/final/png/educationment-icon-app-1024px.png');
   const icon = fs.existsSync(iconFile) ? fs.readFileSync(iconFile) : null;
