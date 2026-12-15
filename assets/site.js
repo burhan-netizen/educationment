@@ -769,14 +769,62 @@ addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passi
   apply();
 })();
 
-/* universities directory: type tabs and a search box filter the city groups in place */
+
+
+/* contact form: a university card without its own page links here with ?uni=, so the message starts with it */
+(function(){ var m=location.search.match(/[?&]uni=([^&]+)/); if(!m) return; var uni; try{ uni=decodeURIComponent(m[1].replace(/\+/g,' ')).slice(0,120); }catch(e){ return; } var t=document.getElementById('c-msg')||document.querySelector('form textarea'); if(t&&!t.value) t.value='I study at '+uni+'. '; })();
+
+/* universities page: country tabs, city tabs, two rows of cards, one search across every country,
+   and a live dotted world map behind it as decoration (the tabs do the work; the map follows them) */
 (function(){
-  [].forEach.call(document.querySelectorAll('[data-udir]'),function(d){
-    var inp=d.querySelector('input'), tabs=[].slice.call(d.querySelectorAll('.ud-tabs button')), groups=[].slice.call(d.querySelectorAll('.ud-g')), none=d.querySelector('.ud-none'), t='all';
-    function run(){ var q=inp.value.trim().toLowerCase(), any=false;
-      groups.forEach(function(g){ var n=0; [].forEach.call(g.querySelectorAll('li'),function(li){ var ok=(t==='all'||li.dataset.t===t)&&(!q||li.dataset.q.indexOf(q)>-1||g.querySelector('h3').textContent.toLowerCase().indexOf(q)>-1); li.hidden=!ok; if(ok) n++; }); g.hidden=!n; var c=g.querySelector('h3 span'); if(c) c.textContent=n; if(n) any=true; });
-      [].forEach.call(d.querySelectorAll('.ud-small'),function(w){ w.hidden=!w.querySelector('.ud-g:not([hidden])'); }); none.hidden=any; if(window.ScrollTrigger) ScrollTrigger.refresh(); }
-    inp.addEventListener('input',run);
-    tabs.forEach(function(b){ b.addEventListener('click',function(){ t=b.dataset.t; tabs.forEach(function(x){ var on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); }); run(); }); });
+  var root=document.querySelector('.unis'); if(!root) return;
+  root.classList.add('is-live');
+  var ctabs=[].slice.call(root.querySelectorAll('.uw-tabs button')), panels=[].slice.call(root.querySelectorAll('.uw-panel')), inp=root.querySelector('.uw-bar input'), none=root.querySelector('.ud-none'), pins=[].slice.call(root.querySelectorAll('.um-pin'));
+  var ORDER=['uk','canada','australia','usa','uae','new-zealand'], cur=ctabs[0]&&ctabs[0].dataset.c;
+  function press(list,btn){ list.forEach(function(x){ var on=x===btn; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); }); }
+  function refresh(){ if(window.ScrollTrigger) requestAnimationFrame(function(){ ScrollTrigger.refresh(); }); }
+  function setCountry(c){ cur=c; panels.forEach(function(p){ p.toggleAttribute('data-off',p.dataset.c!==c); }); press(ctabs,ctabs.filter(function(b){return b.dataset.c===c;})[0]); pins.forEach(function(p){ p.classList.toggle('on',p.dataset.c===c); }); if(map) map.select(ORDER.indexOf(c)+1); refresh(); }
+  ctabs.forEach(function(b){ b.addEventListener('click',function(){ if(inp.value){ inp.value=''; search(); } setCountry(b.dataset.c); }); });
+  pins.forEach(function(p){ p.addEventListener('click',function(){ setCountry(p.dataset.c); }); });
+  panels.forEach(function(p){
+    var tabs=[].slice.call(p.querySelectorAll('.ud-tabs button')), groups=[].slice.call(p.querySelectorAll('.ud-g'));
+    tabs.forEach(function(b){ b.addEventListener('click',function(){ press(tabs,b); groups.forEach(function(g){ g.toggleAttribute('data-off',g.dataset.g!==b.dataset.g); g.classList.remove('open'); }); refresh(); }); });
+    [].forEach.call(p.querySelectorAll('.uc-more'),function(m){ m.addEventListener('click',function(){ m.closest('.ud-g').classList.add('open'); refresh(); }); });
   });
+  function search(){
+    var q=inp.value.trim().toLowerCase(); root.classList.toggle('searching',!!q); var any=false;
+    panels.forEach(function(p){ var pn=0; [].forEach.call(p.querySelectorAll('.ud-g'),function(g){ var n=0, city=g.querySelector('h3').textContent.toLowerCase();
+      [].forEach.call(g.querySelectorAll('li'),function(li){ var ok=!q||li.dataset.q.indexOf(q)>-1||city.indexOf(q)>-1; li.hidden=!ok; if(ok) n++; });
+      g.classList.toggle('nomatch',!!q&&!n); pn+=n; }); p.classList.toggle('nomatch',!!q&&!pn); if(pn) any=true; });
+    none.hidden=!q||any; var first=panels.filter(function(p){return !p.classList.contains('nomatch');})[0]; if(q&&first&&map){ map.select(ORDER.indexOf(first.dataset.c)+1); pins.forEach(function(p){ p.classList.toggle('on',p.dataset.c===first.dataset.c); }); } else if(!q) setCountry(cur); else refresh();
+  }
+  inp.addEventListener('input',search);
+
+  /* the map */
+  var map=null, cv=root.querySelector('.um-map'); if(!cv||!cv.getContext) { setCountry(cur); return; }
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches, ctx=cv.getContext('2d'), data=null, sel=1, mix=[], tw=[], W=0, H=0, dpr=1, t0=performance.now(), vis=true, raf=0;
+  var LL={1:[53.5,-2],2:[50,-97],3:[-26,134],4:[39,-98],5:[24.4,54.4],6:[-41,174]};
+  function size(){ var r=cv.getBoundingClientRect(); dpr=Math.min(2,window.devicePixelRatio||1); W=r.width; H=r.height; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  function xy(ll){ return [ (ll[1]+180)/360*W, (76-ll[0])/360*data.W/data.H*H ]; }
+  function draw(now){
+    if(!data) return; var t=(now-t0)/1000, sx=W/data.W, sy=H/data.H, r=Math.max(1.1,Math.min(2.2,W/560));
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<data.d.length;i++){ var d=data.d[i], c=d[2], m=mix[i];
+      var target=c&&c===sel?1:0; m+=(target-m)*0.08; mix[i]=m;
+      var a=c?0.30:0.16, tv=tw[i]; if(!still&&tv){ var ph=Math.sin(t*tv[0]+tv[1]); if(ph>0.92) a+= (ph-0.92)*4; }
+      var R=8+237*m, G=26+98*m, B=58-27*m; ctx.fillStyle='rgba('+(R|0)+','+(G|0)+','+(B|0)+','+(a+m*0.62).toFixed(3)+')';
+      ctx.beginPath(); ctx.arc(d[0]*sx,d[1]*sy,r*(1+m*0.25),0,6.283); ctx.fill(); }
+    // arcs from the selected country to the others, with a light travelling along each
+    var from=xy(LL[sel]); for(var k=1;k<=6;k++){ if(k===sel) continue; var to=xy(LL[k]), mx=(from[0]+to[0])/2, my=(from[1]+to[1])/2-Math.min(140,Math.hypot(to[0]-from[0],to[1]-from[1])*0.32);
+      ctx.strokeStyle='rgba(245,124,31,.28)'; ctx.lineWidth=1.2; ctx.setLineDash([3,5]); ctx.lineDashOffset=still?0:-t*14; ctx.beginPath(); ctx.moveTo(from[0],from[1]); ctx.quadraticCurveTo(mx,my,to[0],to[1]); ctx.stroke(); ctx.setLineDash([]);
+      if(!still){ var u=((t*0.22)+k*0.17)%1, ix=(1-u)*(1-u)*from[0]+2*(1-u)*u*mx+u*u*to[0], iy=(1-u)*(1-u)*from[1]+2*(1-u)*u*my+u*u*to[1]; var gr=ctx.createRadialGradient(ix,iy,0,ix,iy,7); gr.addColorStop(0,'rgba(245,124,31,.95)'); gr.addColorStop(1,'rgba(245,124,31,0)'); ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(ix,iy,7,0,6.283); ctx.fill(); } }
+  }
+  function loop(now){ draw(now); if(!still&&vis) raf=requestAnimationFrame(loop); else raf=0; }
+  function kick(){ if(!raf) raf=requestAnimationFrame(loop); }
+  map={ select:function(i){ sel=i; if(still){ for(var k=0;k<mix.length;k++) mix[k]=data&&data.d[k][2]===i?1:0; requestAnimationFrame(draw); } else kick(); } };
+  var base=(document.querySelector('script[src*="site.js"]')||{}).getAttribute?document.querySelector('script[src*="site.js"]').getAttribute('src').replace(/assets\/site\.js.*$/,''):'';
+  fetch(base+'assets/world-dots.json').then(function(r){return r.json();}).then(function(j){ data=j; for(var i=0;i<j.d.length;i++){ mix.push(j.d[i][2]===sel?1:0); tw.push(Math.random()<0.18?[0.6+Math.random()*1.6,Math.random()*6.28]:0); } size(); if(still) draw(performance.now()); else kick(); }).catch(function(){});
+  addEventListener('resize',function(){ if(data){ size(); still?draw(performance.now()):kick(); } });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ vis=e[0].isIntersecting; if(vis&&!still) kick(); }).observe(cv);
+  setCountry(cur);
 })();
