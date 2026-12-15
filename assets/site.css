@@ -1397,3 +1397,17 @@ mark.pai{display:inline;padding:.08em .38em;border-radius:8px;color:#fff;font-we
 .ss-bar svg{width:17px;height:17px}
 @media (max-width:560px){.ss-body{grid-template-columns:1fr}.ss-side{grid-template-columns:1fr 1fr;grid-template-rows:84px}.ss-screen{min-height:160px}.vig{height:96px}}
 .step .card:has(.vig) .big{display:none}
+
+/* ===== subject cards motion (Dec 2026): photo sits on its own layer so it can zoom without moving the icon ===== */
+.stile-img{overflow:hidden;isolation:isolate}
+.stile-ph{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;transform-origin:50% 60%;transition:transform 1.6s cubic-bezier(.16,1,.3,1),filter 1.2s ease}
+.stile-img::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,26,58,0) 45%,rgba(8,26,58,.28));transition:opacity .9s ease}
+.stile:hover .stile-ph{transform:scale(1.07);filter:saturate(1.08)}
+.stile:hover .stile-img::after{opacity:.4}
+.stile-img .emo{transition:background .5s,color .5s,transform .7s cubic-bezier(.34,1.56,.64,1)}
+.stile:hover .stile-img .emo{transform:translateY(-3px)}
+.stile li{transition:background .45s ease,color .45s ease}
+.stile:hover li:not(.more){background:#ECEFF4;color:var(--navy-800)}
+.stile:hover li:nth-child(2){transition-delay:.04s}.stile:hover li:nth-child(3){transition-delay:.08s}.stile:hover li:nth-child(4){transition-delay:.12s}.stile:hover li:nth-child(5){transition-delay:.16s}.stile:hover li:nth-child(6){transition-delay:.2s}
+.stile:hover li.more{background:var(--orange);color:#fff}
+@media (prefers-reduced-motion:reduce){.stile-ph,.stile-img .emo,.stile li{transition:none}.stile:hover .stile-ph{transform:none}}
