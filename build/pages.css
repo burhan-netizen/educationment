@@ -895,3 +895,6 @@ mark.pai{display:inline;padding:.08em .38em;border-radius:8px;color:#fff;font-we
 }
 .stile li .n-m{display:none}
 @media (max-width:560px){.stile li .n-d{display:none}.stile li .n-m{display:inline}}
+
+/* the client asked to remove the soft blurred blobs behind the heroes */
+.orb{display:none}
