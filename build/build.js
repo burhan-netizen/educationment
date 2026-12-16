@@ -347,7 +347,7 @@ const TOOLS = [
 const TOOL_SETS = { data: ['data', 'ml'], code: ['web', 'software', 'mobile', 'db', 'network', 'ml'], mech: ['mech'] };
 const LOGO_EXT = { jamovi: 'png', orangedm: 'png', simulink: 'png' };
 // tiles with no image file: a lettered badge (EViews) or a line icon (penetration testing)
-const LOGO_BADGE = { eviews: ['EV', '#245F88'], stata: ['St', '#1A5F91'], nvivo: ['Nv', '#0F8B8D'], smartpls: ['PLS', '#3B4A9C'] };
+const LOGO_BADGE = { eviews: ['EV', '#245F88'], stata: ['St', '#1A5F91'], nvivo: ['Nv', '#0B6E70'], smartpls: ['PLS', '#3B4A9C'] };
 const LOGO_ICON = { pentest: 'shield' };
 function logo(R, k, label) {
   if (LOGO_BADGE[k]) return `<span class="tl-badge" style="background:${LOGO_BADGE[k][1]}" aria-hidden="true">${LOGO_BADGE[k][0]}</span>`;
@@ -592,11 +592,11 @@ function footer(R) {
         <a href="${R}index.html" class="logo"><img src="${R}assets/educationment-logo-horizontal-reversed.svg" alt="EducationMent"></a>
         <p style="max-width:320px">Mentoring, tutoring and software training for university students across the UK, USA, Australia, Dubai, New Zealand, Canada, Europe and India.</p>
       </div>
-      <div><h4>Services</h4><ul>${SERVICES.map(s => `<li><a href="${R}services/${s.slug}.html">${esc(s.menu)}</a></li>`).join('')}</ul></div>
-      <div><h4>Subjects</h4><ul>${SUBJECTS.map(s => `<li><a href="${R}subjects/${s.slug}.html">${esc(s.name)}</a></li>`).join('')}</ul></div>
-      <div><h4>Company</h4><ul><li><a class="f-hi" href="${R}partners.html">Become a partner</a></li><li><a href="${R}about.html">About us</a></li><li><a href="${R}tools.html">Tools & technologies covered</a></li><li><a href="${R}courses.html">Software courses</a></li><li><a href="${R}tutors.html">Find a tutor</a></li><li><a href="${R}universities.html">Universities we support</a></li><li><a href="${R}become-a-mentor.html">Become a mentor</a></li><li><a href="${R}contact.html">Contact</a></li></ul></div>
-      <div><h4>Free resources</h4><ul><li><a href="${R}guides.html">Study guides</a></li><li><a href="${R}student-tools.html">Student tools</a></li><li><a href="${R}templates.html">Templates</a></li><li><a href="${R}free-kits.html">Starter kits</a></li><li><a href="${R}topic-finder.html">Topic finder</a></li><li><a href="${R}topics.html">Dissertation topics</a></li></ul></div>
-      <div class="f-contact"><h4>Talk to us</h4>
+      <div><h2 class="f-h">Services</h2><ul>${SERVICES.map(s => `<li><a href="${R}services/${s.slug}.html">${esc(s.menu)}</a></li>`).join('')}</ul></div>
+      <div><h2 class="f-h">Subjects</h2><ul>${SUBJECTS.map(s => `<li><a href="${R}subjects/${s.slug}.html">${esc(s.name)}</a></li>`).join('')}</ul></div>
+      <div><h2 class="f-h">Company</h2><ul><li><a class="f-hi" href="${R}partners.html">Become a partner</a></li><li><a href="${R}about.html">About us</a></li><li><a href="${R}tools.html">Tools & technologies covered</a></li><li><a href="${R}courses.html">Software courses</a></li><li><a href="${R}tutors.html">Find a tutor</a></li><li><a href="${R}universities.html">Universities we support</a></li><li><a href="${R}become-a-mentor.html">Become a mentor</a></li><li><a href="${R}contact.html">Contact</a></li></ul></div>
+      <div><h2 class="f-h">Free resources</h2><ul><li><a href="${R}guides.html">Study guides</a></li><li><a href="${R}student-tools.html">Student tools</a></li><li><a href="${R}templates.html">Templates</a></li><li><a href="${R}free-kits.html">Starter kits</a></li><li><a href="${R}topic-finder.html">Topic finder</a></li><li><a href="${R}topics.html">Dissertation topics</a></li></ul></div>
+      <div class="f-contact"><h2 class="f-h">Talk to us</h2>
         <a href="#">${WA}WhatsApp: add number</a>
         <a href="#">${ic('mail', 2)}Email: add address</a>
         <p style="margin-top:6px">Support available 24/7</p>
@@ -634,9 +634,9 @@ const TOOLS_OPT = 'Software & Tools Help';
 function quoteForm(svc = SERVICES[0].opt, sub = '', title = 'Book a free consultation') {
   const toolsTab = svc === TOOLS_OPT || ['Data Analysis Help', 'Programming Help', 'Engineering Software Help'].includes(svc);
   return `<form class="quote" id="quote">
-        <h3>${title}</h3>
+        <h2 class="q-title">${title}</h2>
         <p class="qsub">Share your requirements, and a mentor will respond with a tailored plan and transparent pricing.</p>
-        <div class="tabs" data-i="${toolsTab ? 1 : 0}" role="tablist"><button type="button" data-svc="${esc(SERVICES[0].opt)}"${toolsTab ? '' : ' class="on"'}>${ic('cap', 2)}Academic help</button><button type="button" data-svc="${TOOLS_OPT}"${toolsTab ? ' class="on"' : ''}>${ic('monitor', 2)}Software help</button></div>
+        <div class="tabs" data-i="${toolsTab ? 1 : 0}" role="group" aria-label="Type of help"><button type="button" data-svc="${esc(SERVICES[0].opt)}"${toolsTab ? '' : ' class="on"'}>${ic('cap', 2)}Academic help</button><button type="button" data-svc="${TOOLS_OPT}"${toolsTab ? ' class="on"' : ''}>${ic('monitor', 2)}Software help</button></div>
         <div class="field"><label for="q-svc">Service</label><select id="q-svc" name="service" data-default="${esc(toolsTab ? SERVICES[0].opt : svc)}">${opts(SVC_OPTS, svc)}</select></div>
         <div class="row2">
           <div class="field"><label for="q-sub">Subject</label><select id="q-sub" name="subject">${optsP(SUB_OPTS, sub)}</select></div>
@@ -1433,7 +1433,7 @@ const HOME_FAQ = [
   const feat = MAIN_SVC[0];
   // the DBA card shares its page photo with Research Proposal; give it a different one on the homepage only
   const photo = s => { const im = s.slug === 'dba-research-help' ? 'svc-case-studies' : s.img; const sm = 'assets/img/' + im + '-sm.webp'; return fs.existsSync(path.join(ROOT, sm)) ? sm : 'assets/img/' + im + '.webp'; };
-  const card = (s, i) => '<article class="svc tilt has-photo">\n        <span class="svc-photo" style="background-image:url(\'' + photo(s) + '\')" aria-hidden="true"></span>\n        <span class="idx">' + String(i + 1).padStart(2, '0') + '</span>' + (s.live ? '\n        <span class="live-pill">LIVE</span>' : '') + '\n        <span class="ic">' + ic(s.icon) + '</span>\n        <h3>' + esc(s.name) + '</h3>\n        <p>' + esc(s.short) + '</p>\n        <a class="more" href="services/' + s.slug + '.html">' + (s.live ? 'Book a session' : 'Learn more') + ' <i>' + ARR + '</i></a>\n      </article>';
+  const card = (s, i) => '<article class="svc tilt has-photo">\n        <span class="svc-photo" style="background-image:url(\'' + photo(s) + '\')" aria-hidden="true"></span>\n        <span class="idx">' + String(i + 1).padStart(2, '0') + '</span>' + (s.live ? '\n        <span class="live-pill">LIVE</span>' : '') + '\n        <span class="ic">' + ic(s.icon) + '</span>\n        <h3>' + esc(s.name) + '</h3>\n        <p>' + esc(s.short) + '</p>\n        <a class="more" href="services/' + s.slug + '.html">' + (s.live ? 'Book a session' : 'Learn more') + '<span class="sr-only"> about ' + esc(s.name) + '</span> <i>' + ARR + '</i></a>\n      </article>';
   swapSection('SERVICES', '<section class="sec services" id="services" style="background:var(--paper)">\n  <div class="wrap">\n    <div class="sec-head">\n      <div><span class="eyebrow">What we do</span><h2 class="split">Expert guidance for <span class="serif">every</span> stage of your degree.</h2></div>\n      <p class="lead reveal">Mentoring, tutoring and software training from a specialist in your exact subject. You stay the author of your work; we help you make it the best it can be.</p>\n    </div>\n    <div class="svc-grid">\n      <article class="svc feature tilt">\n        <span class="idx">01</span>\n        <span class="ic">' + ic(feat.icon) + '</span>\n        <h3>' + esc(feat.name) + '</h3>\n        <p>A mentor with a PhD or Master\'s in your field guides you from proposal to viva: shaping your question and method, training you in your analysis software and giving detailed feedback on every chapter you write.</p>\n        <ul class="chapters" aria-hidden="true">\n          <li class="ok"><i></i>Research question agreed<small>Done</small></li>\n          <li class="ok"><i></i>Literature map reviewed<small>Done</small></li>\n          <li class="ok"><i></i>Methodology session<small>Done</small></li>\n          <li class="now"><i></i>SPSS analysis training<small>This week</small></li>\n          <li><i></i>Mock viva<small>Next</small></li>\n        </ul>\n        <div class="tags"><span>Undergraduate</span><span>Master\'s</span><span>PhD</span><span>Viva prep</span></div>\n        <a class="more" href="services/' + feat.slug + '.html" style="margin-top:26px">Meet your mentor <i>' + ARR + '</i></a>\n      </article>\n      ' + MAIN_SVC.slice(1).map((s, i) => card(s, i + 1)).join('\n      ') + '\n    </div>\n  </div>\n</section>\n\n' + indiaBlock(''));
 
   // 'Our standard' line now lives in the Why us intro; drop its own section
@@ -1459,7 +1459,7 @@ const HOME_FAQ = [
     why('shield', 'Strictly confidential', 'Your identity, files and conversations stay private and are never shared.'),
     why('edit', 'Feedback that teaches', 'Detailed comments on your own drafts and code, with clear next steps.'),
     why('chat', '24/7 support', 'Real people on WhatsApp around the clock, in every time zone we serve.'),
-  ].join('\n      ') + '\n      <div class="why-item wide">\n        <span class="ic">' + ic('check') + '</span>\n        <table class="compare">\n          <thead><tr><th></th><th>EducationMent</th><th>Typical sites</th></tr></thead>\n          <tbody>\n            <tr><td>Mentor in your subject</td><td>Always</td><td>Generalists</td></tr>\n            <tr><td>Live 1:1 teaching</td><td>Included</td><td>Rarely</td></tr>\n            <tr><td>You stay the author</td><td>Always</td><td>Not always</td></tr>\n            <tr><td>Direct WhatsApp access</td><td>24/7</td><td>Ticket queues</td></tr>\n          </tbody>\n        </table>\n      </div>\n    </div>\n  </div>\n</section>');
+  ].join('\n      ') + '\n      <div class="why-item wide">\n        <span class="ic">' + ic('check') + '</span>\n        <table class="compare">\n          <thead><tr><th scope="row"></th><th scope="col">EducationMent</th><th scope="col">Typical sites</th></tr></thead>\n          <tbody>\n            <tr><th scope="row">Mentor in your subject</th><td>Always</td><td>Generalists</td></tr>\n            <tr><th scope="row">Live 1:1 teaching</th><td>Included</td><td>Rarely</td></tr>\n            <tr><th scope="row">You stay the author</th><td>Always</td><td>Not always</td></tr>\n            <tr><th scope="row">Direct WhatsApp access</th><td>24/7</td><td>Ticket queues</td></tr>\n          </tbody>\n        </table>\n      </div>\n    </div>\n  </div>\n</section>');
 
   swapSection('FAQ', faq(HOME_FAQ).replace('<a href="#" class="btn btn-dark', '<a href="' + WA_URL + '" target="_blank" rel="noopener" class="btn btn-dark'));
   swapSection('CTA', cta('').replace(' style="padding-top:clamp(90px,10vw,130px)"', '').replace('<a href="#" class="btn btn-ghost', '<a href="' + WA_URL + '" target="_blank" rel="noopener" class="btn btn-ghost'));
@@ -1682,6 +1682,8 @@ if (process.argv.includes('--og')) (async () => {
   for (const p of htmls) {
     const h = fs.readFileSync(p, 'utf8');
     let n = h.replace(/(assets\/site\.(css|js))(\?v=[a-f0-9]+)?"/g, (m, file, ext) => `${file}?v=${v[ext]}"`);
+    // heading order: side cards and calculator subheads sit directly under the page h1
+    n = n.replace(/(<div class="ph-card[^"]*"[^>]*>\s*)<h3([^>]*)>([\s\S]*?)<\/h3>/g, '$1<h2 class="ph-h"$2>$3</h2>').replace(/(<div class="kit[ "][^>]*>[\s\S]{0,400}?)<h3>([\s\S]*?)<\/h3>/g, '$1<h2 class="kit-h">$2</h2>').replace(/(<form class="quote pform"[^>]*>(?:<input[^>]*>)*\s*)<h3>([\s\S]*?)<\/h3>/, '$1<h2 class="q-title">$2</h2>').replace(/<h3 class="calc-sub">([\s\S]*?)<\/h3>/g, '<h2 class="calc-sub">$1</h2>');
     // without JavaScript, every enquiry form posts to the form service (with JavaScript the script sends it and this is ignored)
     n = n.replace(/<form class="((?:quote|contact-form|lead-form|lf-grid)[^"]*)"([^>]*)>/g, (m, cls, rest) => /action=/.test(rest) ? m : `<form class="${cls}"${rest} method="post" action="https://api.web3forms.com/submit"><input type="hidden" name="access_key" value="${WEB3_KEY}"><input type="hidden" name="subject" value="Website enquiry (sent without JavaScript)"><input type="hidden" name="from_name" value="EducationMent website">`);
     // a consultation button on a page without the form goes to the contact page form

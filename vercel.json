@@ -68,6 +68,24 @@
           "value": "public, max-age=3600"
         }
       ]
+    },
+    {
+      "source": "/assets/(site.css|site.js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*).svg",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
     }
   ],
   "redirects": [

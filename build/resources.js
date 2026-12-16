@@ -40,7 +40,7 @@ module.exports = function resources(x, h) {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': SITE + '/#org' } });
   const helpBox = (R, svc, text) => `<div class="tool-help reveal">
       <span class="gc-ic">${ic(svc.icon)}</span>
-      <div><h3>${text}</h3><p>${esc(svc.short)} Live, one to one, with a mentor in your subject.</p></div>
+      <div><h2 class="th-h">${text}</h2><p>${esc(svc.short)} Live, one to one, with a mentor in your subject.</p></div>
       <a href="${R}services/${svc.slug}.html" class="btn btn-primary">${esc(svc.menu)} <span class="arr">${ARR}</span></a>
     </div>`;
 
@@ -213,6 +213,7 @@ ${cta(R, 'Found an idea? <span class="serif">Plan it with a mentor.</span>')}`;
     const body = `${pageHero({ R, crumbs: [['Home', 'index.html'], ['Free templates']], eyebrow: 'Free downloads', h1: 'Free dissertation and CV <span class="serif">templates.</span>', lead: 'Word templates with the structure, headings and guidance notes students ask us for most: a full dissertation, a research proposal, a literature review matrix and an ATS friendly CV.', solo: true, ctas: false })}
 <section class="sec" style="padding-top:70px">
   <div class="wrap dl-grid">
+    <h2 class="sr-only">The templates</h2>
     <div class="svc-grid two">${TEMPLATES.map((t, i) => `<div class="svc">
         <span class="idx">${String(i + 1).padStart(2, '0')}</span>
         <span class="ic">${ic(t.icon)}</span>

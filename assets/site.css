@@ -988,7 +988,7 @@ footer{color:rgba(255,255,255,.72)}
 .avatars.flags .flag{position:relative;width:32px;height:32px;padding:0;overflow:visible;background:#0B1630;border:0;box-shadow:0 0 0 2px #fff,0 4px 10px -2px rgba(0,0,0,.5);margin-left:-7px;transition:margin .35s var(--ease),transform .35s var(--ease)}
 .avatars.flags .flag:first-child{margin-left:0}
 .avatars.flags .flag svg{width:100%;height:100%;border-radius:50%;display:block}
-.avatars.flags .flag.more{background:var(--orange);font-size:11px;font-weight:800;color:#fff}
+.avatars.flags .flag.more{background:#A84B06;font-size:11px;font-weight:800;color:#fff}
 .avatars.flags:hover .flag{margin-left:5px}
 .avatars.flags:hover .flag:first-child{margin-left:0}
 .avatars.flags .flag:hover{transform:translateY(-3px);z-index:2}
@@ -1122,11 +1122,12 @@ p .more-link{display:flex;width:max-content;max-width:100%;margin:14px 0 0}
   .f-grid.f6{grid-template-columns:1fr;gap:0}
   .f-grid.f6>div:first-child{margin-bottom:18px}
   .f-grid.f6>div:not(:first-child):not(.f-contact){border-top:1px solid var(--line-d)}
-  .f-grid.f6>div:not(:first-child):not(.f-contact) h4{display:flex;justify-content:space-between;align-items:center;margin:0;padding:16px 0;cursor:pointer}
-  .f-grid.f6>div:not(:first-child):not(.f-contact) h4::after{content:"+";font-size:22px;font-weight:400;color:var(--orange-2);transition:transform .3s}
-  .f-grid.f6>div.open h4::after{transform:rotate(45deg)}
+  .f-grid.f6>div:not(:first-child):not(.f-contact) .f-h{margin:0}
+  .f-tog{display:flex;width:100%;justify-content:space-between;align-items:center;padding:16px 0;cursor:pointer;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-align:left}
+  .f-tog::after{content:"+";font-size:22px;font-weight:400;color:var(--orange-2);transition:transform .3s}
+  .f-grid.f6>div.open .f-tog::after{transform:rotate(45deg)}
   .f-grid.f6>div:not(:first-child):not(.f-contact) ul{display:none;padding-bottom:14px}
-  .f-grid.f6>div.open ul{display:block}
+  .f-grid.f6>div.open:not(:first-child):not(.f-contact) ul{display:block}
   .f-grid.f6 li a{display:inline-block;padding:7px 0}
   .f-grid.f6>.f-contact{border-top:1px solid var(--line-d);padding-top:20px}
   .f-legal a{padding:6px 0}
@@ -1305,7 +1306,7 @@ mark.pai{display:inline;padding:.08em .38em;border-radius:8px;color:#fff;font-we
 .stile:hover h3 i{background:var(--orange);color:#fff;box-shadow:none;transform:rotate(-45deg)}
 .stile ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .stile li{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--paper);color:var(--muted);white-space:nowrap}
-.stile li.more{background:var(--orange-soft);color:var(--orange)}
+.stile li.more{background:var(--orange-soft);color:#A84B06}
 @media (max-width:900px){.stile-grid{grid-template-columns:1fr}}
 @media (max-width:560px){.stile{grid-template-columns:1fr}.stile-img{height:110px}.stile-body{padding:18px 18px 20px}.stile li{font-size:12px}}
 @media (max-width:560px){
@@ -1418,14 +1419,14 @@ mark.pai{display:inline;padding:.08em .38em;border-radius:8px;color:#fff;font-we
 .bcard-img .emo{position:absolute;left:22px;bottom:22px;z-index:1;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:#fff;color:var(--navy-800)}
 .bcard-img .emo svg{width:24px;height:24px}
 .bcard-body{padding:36px 40px;display:flex;flex-direction:column;min-width:0}
-.bcard-n{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--orange)}
-.bcard-n i{font-style:normal;color:#B8C0CC}
+.bcard-n{font-size:13px;font-weight:800;letter-spacing:.08em;color:#A84B06}
+.bcard-n i{font-style:normal;color:#6B7686}
 .bcard h3{font-size:clamp(24px,2.3vw,32px);letter-spacing:-.02em;margin:8px 0 10px}
 .bcard h3 a{color:inherit}
 .bcard p{color:var(--muted);font-size:15px;line-height:1.55;max-width:560px}
 .bcard ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 0}
 .bcard li{font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--paper);color:var(--muted);white-space:nowrap}
-.bcard li.more{background:var(--orange-soft);color:var(--orange)}
+.bcard li.more{background:var(--orange-soft);color:#A84B06}
 .bcard li .n-m{display:none}
 .bcard-go{margin-top:auto;align-self:flex-start}
 @media (max-width:1100px){.sstack{grid-template-columns:1fr}.sstack-idx{display:none}}
@@ -1663,3 +1664,22 @@ a.tl{text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s,
 a.tl:hover{transform:translateY(-2px);border-color:rgba(255,122,26,.45);box-shadow:0 12px 26px -16px rgba(8,26,58,.35)}
 .tl-miss{margin:0 0 26px;padding:16px 20px;border-radius:16px;background:#fff;border:1px dashed rgba(255,122,26,.55);color:var(--ink);font-size:15px}
 .tl-miss a{color:var(--orange,#ff7a1a);font-weight:600}
+
+/* headings changed for a correct outline; same look as before */
+footer .f-h{color:#fff;font-size:14px;letter-spacing:.04em;margin-bottom:18px;font-weight:700;line-height:1.3}
+.quote .q-title{font-size:24px;letter-spacing:-.02em;line-height:1.2}
+.compare th[scope=row]{font-weight:inherit;text-align:left}
+@media (min-width:641px){.f-tog{padding:0;cursor:default;pointer-events:none}.f-tog::after{display:none}}
+.ph-card .ph-h{font-size:22px;margin-bottom:18px;letter-spacing:-.01em;line-height:1.25}
+h2.calc-sub{font-size:18px;letter-spacing:0}
+.guide a{color:#A84B06}
+.cf-foot .pai-t{color:#A84B06}
+.kit h2.kit-h{font-size:19px;margin:4px 0 8px;letter-spacing:-.01em;line-height:1.25}
+.uw-tabs button .n,.ud-tabs button span{color:#A84B06}
+.legal-toc a{color:#4A5566}
+/* text contrast: brand orange stays for fills and large type; small orange text on light backgrounds uses a deeper shade */
+:root{--orange-ink:#A84B06}
+.eyebrow,.topic span,.sp-eye,.lf-small a,.why .lead .acc-line,.uc em,.uc.live .uc-go,.tl-miss a,.legal a,.legal-body a,.legal-sec p a{color:var(--orange-ink)}
+.uw-head h2 .serif{color:#C85F12}
+.process .eyebrow,.india-sec .eyebrow,.global-grid .eyebrow,.commit-grid .eyebrow,.lead-form.one .lf-small a,.dl-form .dl-small a{color:var(--orange-2)}
+.tool-help .th-h{color:#fff;font-size:19px;letter-spacing:-.01em;line-height:1.3}

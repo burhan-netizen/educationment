@@ -606,10 +606,9 @@ if (window.gsap && !reduced) {
 
 /* footer lists open on tap on phones */
 (()=>{const mq=matchMedia('(max-width:640px)');
-document.querySelectorAll('.f-grid.f6>div:not(:first-child):not(.f-contact)').forEach(col=>{const h=col.querySelector('h4');if(!h)return;
-  h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-expanded','false');
-  const t=()=>{if(!mq.matches)return;const o=col.classList.toggle('open');h.setAttribute('aria-expanded',o)};
-  h.addEventListener('click',t);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});});})();
+document.querySelectorAll('.f-grid.f6>div:not(:first-child):not(.f-contact)').forEach(col=>{const h=col.querySelector('.f-h');if(!h)return;
+  const b=document.createElement('button');b.type='button';b.className='f-tog';b.setAttribute('aria-expanded','false');b.textContent=h.textContent;h.textContent='';h.appendChild(b);
+  b.addEventListener('click',()=>{if(!mq.matches)return;const o=col.classList.toggle('open');b.setAttribute('aria-expanded',o)});});})();
 
 /* reading progress bar + stacking order for homepage service cards */
 (()=>{const bar=document.createElement('div');bar.className='read-progress';bar.setAttribute('aria-hidden','true');bar.innerHTML='<i></i>';document.body.appendChild(bar);
