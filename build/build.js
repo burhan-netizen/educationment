@@ -544,6 +544,7 @@ function header(R, active, quoteHref) {
 <div class="topbar">
   <div class="wrap">
     <div class="regions"><span><i class="dot"></i><b>Mentors online now</b></span><span class="hide-s">UK · USA · Australia · Dubai · New Zealand · Canada · Europe · India</span></div>
+    <a class="tb-partner" href="${R}partners.html">Become a partner <span class="tb-arr" aria-hidden="true">&rarr;</span></a>
     <span>Free Consultation <b style="color:#fff">24/7</b> on WhatsApp</span>
   </div>
 </div>
