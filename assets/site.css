@@ -1701,3 +1701,6 @@ h2.calc-sub{font-size:18px;letter-spacing:0}
 @keyframes tbShine{0%,55%{left:-60%}85%,100%{left:130%}}
 @keyframes tbNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
 @media (prefers-reduced-motion:reduce){.tb-partner,.tb-partner::after,.tb-partner .tb-arr{animation:none}}
+/* footer column buttons: plain text on every screen size (phones add the + and the tap area) */
+.f-tog{background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;border-radius:0;box-shadow:none;-webkit-appearance:none;appearance:none}
+@media (max-width:640px){.f-grid.f6>div:not(:first-child):not(.f-contact) .f-tog{padding:16px 0}}
